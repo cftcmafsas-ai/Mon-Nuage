@@ -1,0 +1,16 @@
+/* Mode naturel : uniquement les dossiers pastel et leurs icônes ; présentation générale précédente conservée. */
+:root[data-md-palette=nature],:root[data-md-palette=nature] body{--bg:#F8F7F2;--card:#FFFEFA;--text:#304638;--muted:#657363;--line:#E2E5D9;--primary:#40624D;--primary2:#345741;--accent:#54795D;--soft:#E6EEE5;--shadow:0 8px 28px #30463808;--pastel-peach:#F5E5DE;--pastel-sky:#E3EDF3;--pastel-cream:#F6F0D9;--pastel-sage:#E6EEE5}
+:root[data-theme=dark][data-md-palette=nature],:root[data-theme=dark][data-md-palette=nature] body{--bg:#18231C;--card:#223027;--text:#E6EDDE;--muted:#B1C0AA;--line:#3E5040;--primary:#B3CDA8;--primary2:#9FBF9B;--accent:#B3CDA8;--soft:#334735;--pastel-peach:#493C35;--pastel-sky:#30434B;--pastel-cream:#484631;--pastel-sage:#354837}
+:root[data-md-palette=nature] .md-interface .folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0 30px}
+:root[data-md-palette=nature] .md-interface .folder{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;min-height:145px;padding:16px;border:1px solid var(--line);border-radius:19px;box-shadow:none;background:var(--pastel-peach)}
+:root[data-md-palette=nature] .md-interface .folder:nth-child(3n+2){background:var(--pastel-sky)}
+:root[data-md-palette=nature] .md-interface .folder:nth-child(3n){background:var(--pastel-cream)}
+:root[data-md-palette=nature] .md-interface .folder .ficon{display:block;width:40px;height:34px;color:#9F8274}
+:root[data-md-palette=nature] .md-interface .folder:nth-child(3n+2) .ficon{color:#819DA8}
+:root[data-md-palette=nature] .md-interface .folder:nth-child(3n) .ficon{color:#A79E76}
+.folder .ficon svg{display:block;width:40px;height:34px}
+:root[data-md-palette=nature] .md-interface .folder .fname{font-size:13px;line-height:1.4;overflow-wrap:anywhere;flex:1;color:var(--text)}
+:root[data-md-palette=nature] .md-interface .folder .factions{display:flex;justify-content:flex-end;gap:5px;position:static}
+:root[data-md-palette=nature] .md-interface .folder .icon{font-size:13px;min-width:30px;min-height:30px;background:var(--card);border-radius:9px}
+@media(max-width:640px){:root[data-md-palette=nature] .md-interface .folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}:root[data-md-palette=nature] .md-interface .folder{padding:12px;min-height:145px}:root[data-md-palette=nature] .md-interface .folder .fname{font-size:12px}}
+@media(prefers-reduced-motion:reduce){:root[data-md-palette=nature] .md-interface *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

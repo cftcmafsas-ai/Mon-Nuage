@@ -1,18 +1,9 @@
 # Mes Documents
 
-Page vitrine statique pour **Mes Documents**.
+Application Mes Documents, publiée directement depuis GitHub sur Cloudflare :
+https://mes-documents.rodolphetorres.workers.dev
 
-Elle redirige les visiteurs vers l’application Wix Headless existante :
-
-https://headless-aniivsnjbym-guerrisseur-140b.wix-site-host.com/
-
-## Déploiement
-
-Déployez ce dépôt sur Vercel en utilisant le framework **Other** (site statique). Le point d’entrée est `index.html`.
-
-## Contenu
-
-- `index.html` : page d’accueil et bouton d’accès
-- `styles.css` : styles responsives
-
-Le contenu de l’application Wix n’a pas été copié : cette page sert uniquement de porte d’entrée vers l’application existante.
+- Page d'accueil : `index.html`
+- Pages de l'application : `login.html`, `signup.html`, `home.html`, `files.html`, etc.
+- Styles et scripts : dossier `assets/`
+- Connexion et données : Supabase
