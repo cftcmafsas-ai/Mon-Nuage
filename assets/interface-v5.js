@@ -87,7 +87,6 @@ if(page==='index.html'){
   const identity=header?.querySelector('.identity');
   if(header&&identity){
     header.classList.add('md-landing-header');
-    const oldNav=header.querySelector('nav');
-    oldNav?.remove();
+
   }
 }
