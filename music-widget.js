@@ -37,11 +37,11 @@
     `;
     document.head.appendChild(widgetStyle);
 
-    var opener=document.createElement("button");
+    var opener=document.querySelector("[data-music-open]")||document.createElement("button");
     opener.type="button";opener.className="music-float";opener.textContent="♫";
     opener.setAttribute("aria-label","Ouvrir Mon Espace Musique");
     opener.setAttribute("aria-haspopup","dialog");opener.setAttribute("aria-controls","music-modal");opener.setAttribute("aria-expanded","false");
-    document.body.appendChild(opener);
+    if(!opener.isConnected)document.body.appendChild(opener);
 
     var modal=document.createElement("div");
     modal.id="music-modal";modal.className="music-modal";modal.hidden=true;
@@ -52,7 +52,7 @@
     fetch("./assets/reference-album.b64").then(function(r){if(!r.ok)throw new Error("album");return r.text();})
       .then(function(data){album.src="data:image/webp;base64,"+data.trim();}).catch(function(){});
 
-    var openers=[opener].concat(Array.prototype.slice.call(document.querySelectorAll("[data-music-open]")));
+    var openers=[opener].concat(Array.prototype.slice.call(document.querySelectorAll("[data-music-open]")).filter(function(el){return el!==opener;}));
     var lastFocus=null;
     function open(){lastFocus=document.activeElement;modal.hidden=false;document.body.classList.add("music-modal-open");openers.forEach(function(el){el.setAttribute("aria-expanded","true");});modal.querySelector(".music-close").focus();}
     function close(){modal.hidden=true;document.body.classList.remove("music-modal-open");openers.forEach(function(el){el.setAttribute("aria-expanded","false");});if(lastFocus&&lastFocus.focus)lastFocus.focus();}
