@@ -85,17 +85,9 @@ input,textarea,select{background:var(--site-card)!important;color:var(--site-tex
 if(page==='index.html'){
   const header=document.querySelector('header.header');
   const identity=header?.querySelector('.identity');
-  const logo=identity?.querySelector('img');
-  const eyebrow=document.querySelector('.hero-copy > .eyebrow');
-  if(header&&identity&&logo&&eyebrow){
-    const title=node('span','Mes Documents');
-    title.className='md-landing-title';
-    identity.replaceChildren(title,logo);
-    eyebrow.replaceChildren(document.createTextNode('Le plaisir de se retrouver'));
-    header.insertBefore(eyebrow,header.querySelector('nav'));
+  if(header&&identity){
     header.classList.add('md-landing-header');
-    const layout=node('style');
-    layout.textContent=`header.header.md-landing-header{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;padding-top:24px!important;padding-bottom:24px!important;height:auto!important;position:static!important;text-align:center}header.md-landing-header .identity{display:flex!important;flex-direction:column!important;align-items:center!important;gap:16px!important;margin:0!important}header.md-landing-header .md-landing-title{font-size:clamp(26px,5vw,36px);line-height:1.2;font-weight:700}header.md-landing-header .identity img{display:block!important;width:110px!important;height:auto!important;max-width:100%;object-fit:contain}header.md-landing-header>.eyebrow{display:block!important;margin:0!important;text-align:center;font-size:18px}header.md-landing-header>nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}`;
-    document.head.append(layout);
+    const oldNav=header.querySelector('nav');
+    oldNav?.remove();
   }
 }
