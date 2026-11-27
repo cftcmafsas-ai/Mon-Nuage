@@ -1,1 +1,1 @@
-{"name":"Mes Documents","short_name":"Mes Documents","lang":"fr","start_url":"./home.html","scope":"./","display":"standalone","background_color":"#f0faf9","theme_color":"#009ca8","icons":[{"src":"app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"Mon nuage","short_name":"Mon nuage","lang":"fr","start_url":"./home.html","scope":"./","display":"standalone","background_color":"#f0faf9","theme_color":"#009ca8","icons":[{"src":"app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
