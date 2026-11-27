@@ -57,19 +57,20 @@ h1,h2,h3,h4,p,label,li,small,strong,b{color:inherit}p,.muted,.sub,footer{color:v
 a{color:var(--site-text)}.btn,button,.button,.space-btn,.duo-btn{background:var(--site-accent)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
 nav a,.ck{background:var(--site-soft)!important;color:var(--site-text)!important}
 input,textarea,select{background:var(--site-card)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
-#pastel-theme-panel{position:fixed;right:14px;bottom:66px;z-index:9999;width:min(300px,calc(100vw - 28px));box-sizing:border-box;padding:14px;background:var(--site-card);color:var(--site-text);border:1px solid var(--site-border);border-radius:18px;box-shadow:0 12px 36px rgba(50,60,80,.18);font:14px/1.4 system-ui,sans-serif}
+#pastel-theme-panel{position:fixed;right:86px;bottom:82px;z-index:10000;width:min(310px,calc(100vw - 110px));box-sizing:border-box;padding:14px;background:var(--site-card);color:var(--site-text);border:1px solid var(--site-border);border-radius:18px;box-shadow:0 12px 36px rgba(50,60,80,.18);font:14px/1.4 system-ui,sans-serif}
 #pastel-theme-panel .pt-title{font-weight:700;margin:0 0 10px}
-#pastel-theme-panel .pt-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#pastel-theme-panel .pt-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #pastel-theme-panel .pt-colors button{display:flex;align-items:center;gap:7px;width:100%;padding:7px 8px;border:1px solid var(--site-border);border-radius:11px;background:var(--site-soft)!important;color:var(--site-text)!important;font:12px system-ui,sans-serif;cursor:pointer}
 #pastel-theme-panel button[aria-pressed=true]{outline:2px solid var(--site-text);outline-offset:1px}
 #pastel-theme-panel i{display:block;width:19px;height:19px;flex:none;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
-#pastel-theme-toggle{position:fixed;right:14px;bottom:14px;z-index:10000;padding:8px 13px;border:1px solid var(--site-border);border-radius:999px;background:var(--site-accent)!important;color:var(--site-text)!important;font-weight:700;cursor:pointer}
-#pastel-theme-panel button[data-theme=ciel],#pastel-theme-panel button[data-theme=vanille],#pastel-theme-panel button[data-theme=bleu]{grid-column:1/-1;justify-content:center}#pastel-theme-panel button[data-theme=ciel]{font-weight:700}
+#pastel-theme-toggle{position:fixed;right:86px;bottom:18px;z-index:10010;display:grid;place-items:center;width:54px;height:54px;padding:0;border:1px solid var(--site-border);border-radius:50%;background:linear-gradient(135deg,var(--site-soft),var(--site-accent))!important;color:var(--site-text)!important;font-size:23px;box-shadow:0 10px 28px rgba(48,70,56,.18);cursor:pointer}
+#pastel-theme-panel button[data-theme=ciel]{font-weight:700}
+@media(max-width:760px){#pastel-theme-toggle{right:74px;bottom:16px;width:50px;height:50px}#pastel-theme-panel{right:74px;bottom:76px;width:min(300px,calc(100vw - 90px));padding:12px}#pastel-theme-panel .pt-colors{grid-template-columns:1fr 1fr;gap:7px}}
 #pastel-theme-panel[hidden]{display:none!important}
 #pastel-theme-close{float:right;border:0;border-radius:50%;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer;background:var(--site-soft)!important;color:var(--site-text)!important}`;
     document.head.append(style);
     const panel=node('aside');panel.id='pastel-theme-panel';panel.hidden=true;panel.setAttribute('aria-label','Choisir une couleur pastel');
-    const toggle=node('button','🎨 Couleurs pastel');toggle.id='pastel-theme-toggle';toggle.type='button';toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
+    const toggle=node('button','🎨');toggle.id='pastel-theme-toggle';toggle.type='button';toggle.setAttribute('aria-label','Ouvrir les couleurs pastel');toggle.setAttribute('aria-controls',panel.id);toggle.setAttribute('aria-expanded','false');
     function show(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));}
     const close=node('button','×');close.id='pastel-theme-close';close.type='button';close.setAttribute('aria-label','Fermer les couleurs');close.onclick=()=>show(false);
     const title=node('p','Choisissez votre ambiance pastel');title.className='pt-title';
