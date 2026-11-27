@@ -54,9 +54,9 @@ body{background:var(--site-bg)!important;color:var(--site-text)!important;transi
 header,footer,.hero,.feature-card,.box,.c,.card,.duo-card,.spaces-card,.color-system,main,.modal-card,.panel{background-color:var(--site-card)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
 h1,h2,h3,h4,p,label,li,small,strong,b{color:inherit}p,.muted,.sub,footer{color:var(--site-muted)!important}
 a{color:var(--site-text)}.btn,button,.button,.space-btn,.duo-btn{background:var(--site-accent)!important;color:#fff!important;border-color:var(--site-border)!important}
-.cta .primary,.closing .primary,.duo-btn,.md-account-fab,.md-account-actions a,.md-account-actions a+a{background:linear-gradient(135deg,#e6eee5,#d2e6d4)!important;color:#355640!important;border:1px solid #cfdfcf!important;box-shadow:0 6px 16px rgba(72,105,78,.10)!important}
+.cta .primary,.closing .primary,.duo-btn,.md-account-fab,.md-account-actions a,.md-account-actions a+a{background:linear-gradient(135deg,var(--site-soft),var(--site-accent))!important;color:var(--site-text)!important;border:1px solid var(--site-border)!important;box-shadow:0 6px 16px rgba(48,70,56,.16)!important}
 .md-account-fab span{background:#f5e5dc!important;color:#8a6957!important}
-.cta .primary:hover,.closing .primary:hover,.duo-btn:hover,.md-account-fab:hover,.md-account-actions a:hover{background:linear-gradient(135deg,#dcebdc,#c8dfcb)!important;color:#355640!important;filter:none!important}
+.cta .primary:hover,.closing .primary:hover,.duo-btn:hover,.md-account-fab:hover,.md-account-actions a:hover{background:linear-gradient(135deg,var(--site-accent),var(--site-soft))!important;color:var(--site-text)!important;filter:none!important}
 nav a,.ck{background:var(--site-soft)!important;color:var(--site-text)!important}
 input,textarea,select{background:var(--site-card)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
 #pastel-theme-panel{position:fixed;right:86px;bottom:84px;z-index:10015;width:min(330px,calc(100vw - 112px));box-sizing:border-box;padding:0;overflow:hidden;background:linear-gradient(145deg,var(--site-card),var(--site-soft));color:var(--site-text);border:1px solid var(--site-border);border-radius:22px;box-shadow:0 18px 48px rgba(48,70,56,.2);font:14px/1.45 system-ui,sans-serif}
