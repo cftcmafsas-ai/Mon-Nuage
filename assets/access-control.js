@@ -8,7 +8,8 @@ const statusLabels = {
   trial: 'Essai — consultation uniquement',
   pending: 'En attente — consultation uniquement',
   full: 'Accès complet',
-  admin: 'Administrateur'
+  admin: 'Administrateur',
+  blocked: 'Accès suspendu — consultation interdite'
 };
 
 const statusOptions = [
@@ -50,8 +51,10 @@ async function startAccessControl() {
       const banner = el('section');
       banner.className = 'panel account-access-banner';
       banner.setAttribute('role', 'status');
-      banner.textContent = 'Mode ' + (status === 'guest' ? 'Invité' : status === 'pending' ? 'En attente' : 'Essai') +
-        ' : tu peux consulter ton espace, mais les ajouts, modifications et suppressions sont bloqués tant que l’administrateur ne t’accorde pas l’accès complet.';
+      banner.textContent = status === 'blocked'
+        ? 'Ton accès à Mon Nuage est suspendu. Contacte l’administrateur si tu penses qu’il s’agit d’une erreur.'
+        : 'Mode ' + (status === 'guest' ? 'Invité' : status === 'pending' ? 'En attente' : 'Essai') +
+          ' : tu peux consulter ton espace, mais les ajouts, modifications et suppressions sont bloqués tant que l’administrateur ne t’accorde pas l’accès complet.';
       main.prepend(banner);
     }
   }
