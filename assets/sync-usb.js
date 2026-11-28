@@ -9,14 +9,12 @@ if(root){
  if(googleToggle){googleToggle.addEventListener('change',()=>{const details=document.getElementById('settings-storage-options');if(details){details.open=googleToggle.checked;if(googleToggle.checked)details.scrollIntoView({behavior:'smooth',block:'center'});}else{say('Le panneau Google Drive temporaire n’est pas encore chargé. Recharge les paramètres puis réessaie.');}});document.addEventListener('toggle',event=>{if(event.target?.id==='settings-storage-options')googleToggle.checked=event.target.open;},true);}
  let directory=null,busy=false;
  const say=t=>status.textContent=t;
- const safeName=n=>String(n||'fichier').replace(/[\\/\\0]/g,'_').replace(/^\\.+$/,'fichier');
- const kind=f=>f.type?.startsWith('image/')||/\\.(heic|heif|jpe?g|png|gif|webp|avif|tiff?)$/i.test(f.name)?'image':f.type?.startsWith('video/')?'video':f.type?.startsWith('audio/')?'audio':'document';
- async function walk(handle,prefix=''){
+ const safeName=n=>String(n||'fichier').replaceAll('/','_').replaceAll(String.fromCharCode(92),'_').replaceAll(String.fromCharCode(0),'_');
+ const kind=f=>{const ext=String(f.name).toLowerCase().split('.').pop();return f.type?.startsWith('image/')||['heic','heif','jpg','jpeg','png','gif','webp','avif','tif','tiff'].includes(ext)?'image':f.type?.startsWith('video/')?'video':f.type?.startsWith('audio/')?'audio':'document';};
+ async function walk(handle){
   const found=[];
   for await(const entry of handle.values()){
-   if(entry.name.startsWith('.'))continue;
-   if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:prefix+entry.name});}
-   else if(entry.kind==='directory')found.push(...await walk(entry,prefix+entry.name+'/'));
+   if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:entry.name});}
   }
   return found;
  }
@@ -26,7 +24,7 @@ if(root){
  }
  pick.addEventListener('click',async()=>{
   if(!('showDirectoryPicker'in window)){say('Ce navigateur ne permet pas de choisir un dossier USB directement. Essaie Chrome ou Edge sur ordinateur, dans une page sécurisée.');return;}
-  try{directory=await window.showDirectoryPicker({id:'mon-nuage-usb',mode:'readwrite'});folder.textContent='Dossier connecté : '+directory.name;say('Dossier prêt. Coche le ou les sens de transfert puis lance la synchronisation.');run.disabled=false;}
+  try{directory=await window.showDirectoryPicker({id:'mon-nuage-usb',mode:'readwrite'});folder.textContent='Dossier connecté : '+directory.name;say('Dossier prêt. Les fichiers directement à sa racine seront synchronisés ; les sous-dossiers ne sont pas inclus.');run.disabled=false;}
   catch(e){if(e.name!=='AbortError')say('Connexion du dossier impossible : '+e.message);}
  });
  run.addEventListener('click',async()=>{
