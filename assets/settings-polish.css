@@ -27,3 +27,10 @@
 .install-platform ol{padding-left:20px}
 .install-note{padding:12px 14px;border-radius:14px;background:var(--soft,var(--bg));color:var(--text);font-size:13px;line-height:1.55}
 @media(max-width:600px){.md-symbol-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.md-setting-row{align-items:flex-start}.install-platform{padding:13px}}
+
+/* Les groupes de personnalisation doivent rester en blocs/grilles, pas en lignes de formulaire */
+.settings #appearance-extra,.settings #folder-symbols{display:block;width:100%;padding:0;border:0}
+.settings #appearance-extra .md-appearance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.settings #appearance-extra .md-folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.settings #folder-symbols .md-symbol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:9px}
+.settings #appearance-extra h3{display:block;margin:18px 0 8px}
