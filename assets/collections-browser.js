@@ -9,7 +9,7 @@ const root=document.getElementById('collections-app'),id=new URLSearchParams(loc
 let albums=[],allFiles=[],members=[],album,selected=new Set(),tab='accepted',limit=24,busy=false,notice='';
 const url=file=>storageLink(file.storage_path,db);
 const pages=makeQuery=>readAllRows(makeQuery);
-function heading(text){document.querySelector('h1').textContent=text;document.title=text+' — Mes Documents';}
+function heading(text){let h=document.querySelector('main > h1');if(!h){h=make('h1');document.querySelector('main').prepend(h);}h.textContent=text;document.title=text+' — Mes Documents';}
 function image(file){const img=make('img');bindMedia(img,file.storage_path,db);img.alt=file.name;img.loading='lazy';return img;}
 function status(text){const p=make('p',text);p.setAttribute('role','status');return p;}
 function backLink(){const a=make('a','Retour aux collections');a.className='btn';a.href='collections.html';return a;}
