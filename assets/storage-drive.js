@@ -52,12 +52,20 @@ export async function copyStored(path,newPath,name,source=db){
  const copied=await source.storage.from('files').copy(path,newPath);if(copied.error)throw copied.error;return newPath;
 }
 export function providerControl(input,user){
- const label=document.createElement('label');label.textContent='Stockage des nouveaux fichiers';
- const select=document.createElement('select');select.setAttribute('aria-label','Stockage des nouveaux fichiers');
- for(const[value,text]of[['drive','Google Drive (essai temporaire)'],['supabase','Stockage Mon Nuage']]){const option=document.createElement('option');option.value=value;option.textContent=text;select.append(option);}
- try{select.value=localStorage.getItem('md-storage:'+user)==='supabase'?'supabase':'drive';}catch{}
- select.onchange=()=>{try{localStorage.setItem('md-storage:'+user,select.value);}catch{}};
- label.append(select);input.closest('section').prepend(label);return select;
+ const label=document.createElement('label');
+ label.textContent='Stockage des nouveaux fichiers : Mon Nuage';
+ const select=document.createElement('select');
+ select.setAttribute('aria-label','Stockage des nouveaux fichiers');
+ select.hidden=true;
+ const option=document.createElement('option');
+ option.value='supabase';
+ option.textContent='Stockage Mon Nuage';
+ select.append(option);
+ select.value='supabase';
+ try{localStorage.setItem('md-storage:'+user,'supabase');}catch{}
+ label.append(select);
+ input.closest('section').prepend(label);
+ return select;
 }
 export async function uploadDrive(file,job={},progress=()=>{}){
  requireDrive();if(job.driveSaved)return job.driveSaved;
@@ -89,7 +97,7 @@ function mount(){
  script.onload=()=>{client=google.accounts.oauth2.initTokenClient({client_id:CLIENT,scope:SCOPE,callback:async response=>{connecting=false;connect.disabled=false;if(response.error||!response.access_token){say('Connexion Google refusée : '+(response.error||'jeton absent'));return;}if(!(response.scope||'').split(' ').includes(SCOPE)){say('Autorisation Drive non accordée. Reconnectez-vous en autorisant les fichiers utilisés avec Mon nuage.');return;}clearSession();token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in)-30)*1000;connect.textContent='Changer de compte Google Drive';disconnect.hidden=false;say('Drive connecté sur cette page.');window.dispatchEvent(new Event('md-storage-access-changed'));for(const item of bindings){if(!item.node.isConnected){bindings.delete(item);continue;}if(item.node.getBoundingClientRect().top<innerHeight*2)item.show();}await indexDrive();},error_callback:error=>{connecting=false;connect.disabled=false;say('Connexion interrompue : '+error.type);}});connect.disabled=false;connect.textContent='Connecter mon Google Drive';connect.onclick=()=>{if(connecting)return;connecting=true;connect.disabled=true;client.requestAccessToken({prompt:'select_account'});};};if(storageDetails){let loaded=false;storageDetails.addEventListener('toggle',()=>{if(storageDetails.open&&!loaded){loaded=true;document.head.append(script);}});}else{document.head.append(script);}
  window.addEventListener('pageshow',()=>{if(!valid())say('Connectez Google Drive sur cette page avant un envoi Drive.');});
 }
-if(uid&&document.querySelector('main')&&!window.__monNuageStorageMounted){window.__monNuageStorageMounted=true;mount();}
+if(uid&&document.querySelector('main')&&location.pathname.endsWith('/settings.html')&&!window.__monNuageStorageMounted){window.__monNuageStorageMounted=true;mount();}
 export function storageAccessState(provider){
  if(provider==='drive')return{ready:!!uid&&valid(),reason:valid()?'Google Drive prêt.':'Connectez Google Drive sur cette page avant de sélectionner ou réessayer des fichiers.'};
  if(provider==='supabase')return{ready:!!uid,reason:uid?'Stockage actuel prêt pour une tentative d’envoi.':'Connexion à Mon nuage requise.'};
