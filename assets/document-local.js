@@ -1,4 +1,4 @@
-import {fileUrl} from './storage-drive.js?v=content25';
+import {fileUrl} from './storage-drive.js?v=content26';
 const MAX_ARCHIVE=50*1048576,MAX_ENTRY=12*1048576,MAX_TOTAL=80*1048576;
 function crc32(data){const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);table[n]=c>>>0;}let crc=0xffffffff;for(const b of data)crc=table[(crc^b)&255]^(crc>>>8);return(crc^0xffffffff)>>>0;}
 export function zipEntries(bytes){
