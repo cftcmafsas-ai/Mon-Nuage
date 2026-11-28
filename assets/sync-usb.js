@@ -5,6 +5,8 @@ const user=auth.user,root=document.getElementById('usb-sync');
 if(root){
  const pick=root.querySelector('#usb-pick'),run=root.querySelector('#usb-run'),status=root.querySelector('#usb-status'),folder=root.querySelector('#usb-folder');
  const toCloud=root.querySelector('#usb-to-cloud'),toUsb=root.querySelector('#cloud-to-usb');
+ const googleToggle=root.querySelector('#google-temp-toggle');
+ if(googleToggle){googleToggle.addEventListener('change',()=>{const details=document.getElementById('settings-storage-options');if(details){details.open=googleToggle.checked;if(googleToggle.checked)details.scrollIntoView({behavior:'smooth',block:'center'});}else{say('Le panneau Google Drive temporaire n’est pas encore chargé. Recharge les paramètres puis réessaie.');}});document.addEventListener('toggle',event=>{if(event.target?.id==='settings-storage-options')googleToggle.checked=event.target.open;},true);}
  let directory=null,busy=false;
  const say=t=>status.textContent=t;
  const safeName=n=>String(n||'fichier').replace(/[\\/\\0]/g,'_').replace(/^\\.+$/,'fichier');
