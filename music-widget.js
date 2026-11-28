@@ -33,7 +33,7 @@
       .music-modal-link{display:inline-block;padding:11px 24px;border:1px solid var(--site-border,#b3d8f2);border-radius:999px;background:linear-gradient(135deg,var(--site-soft,#dceefa),var(--site-accent,#9fc9e9));color:var(--site-text,#315575);font-weight:650;text-decoration:none}
       .music-modal-link:hover{filter:brightness(.98)}
       body.music-modal-open{overflow:hidden}
-      @media(max-width:760px){.bp-brand-logo{height:78px!important;max-width:78px!important}.music-float{right:14px!important;bottom:16px!important;width:50px!important;height:50px!important}.music-modal{padding:8px!important}.music-modal-card{max-height:94dvh!important;border-radius:18px!important}.music-popup-intro{grid-template-columns:94px 1fr;gap:8px;margin:10px;padding:8px}.music-popup-intro img{width:94px;height:94px}.music-popup-intro p{font-size:1.1rem;padding:6px}.music-modal-slogan{font-size:1.05rem;margin:10px 12px 0}}
+      @media(max-width:760px){.bp-brand-logo{height:78px!important;max-width:78px!important}.music-float{right:20px!important;bottom:160px!important;width:54px!important;height:54px!important}.music-modal{padding:8px!important}.music-modal-card{max-height:94dvh!important;border-radius:18px!important}.music-popup-intro{grid-template-columns:94px 1fr;gap:8px;margin:10px;padding:8px}.music-popup-intro img{width:94px;height:94px}.music-popup-intro p{font-size:1.1rem;padding:6px}.music-modal-slogan{font-size:1.05rem;margin:10px 12px 0}}
     `;
     document.head.appendChild(widgetStyle);
 
