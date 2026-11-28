@@ -15,7 +15,8 @@ const statusOptions = [
   ['guest', 'Invité'],
   ['trial', 'Essai'],
   ['pending', 'En attente'],
-  ['full', 'Accès complet']
+  ['full', 'Accès complet'],
+  ['blocked', 'Bloquer ce compte']
 ];
 
 const el = (tag, text) => {
@@ -36,7 +37,7 @@ async function startAccessControl() {
     .maybeSingle();
 
   const statusNode = document.getElementById('account-access-status');
-  const status = access?.status || 'trial';
+  const status = error ? 'trial' : (access?.status || 'trial');
   if (statusNode) {
     statusNode.textContent = error
       ? 'Impossible de vérifier le statut du compte pour le moment.'
