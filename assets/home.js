@@ -1,5 +1,5 @@
 import {attachDocumentTools} from './document-local.js?v=documents24';
-import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=content25';
+import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=content26';
 import {readAllRows} from './read-all.js?v=refresh22';
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 const {data:ud}=await supabase.auth.getUser();if(!ud.user){location.replace('index.html');throw Error('Connexion requise');}const user=ud.user;
