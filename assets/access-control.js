@@ -58,6 +58,13 @@ async function startAccessControl() {
   const panel = document.getElementById('admin-access-panel');
   if (!panel || status !== 'admin') return;
   panel.hidden = false;
+  const settingsNav = document.querySelector('.settings-page-nav');
+  if (settingsNav && !settingsNav.querySelector('a[href="#admin-access-panel"]')) {
+    const link = el('a', 'Administration des comptes');
+    link.className = 'btn';
+    link.href = '#admin-access-panel';
+    settingsNav.append(link);
+  }
   await loadAccounts();
 }
 
