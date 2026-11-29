@@ -33,6 +33,7 @@
     "assets/storage-drive.js",
     "assets/syntax-check.js",
     "assets/theme-evaluation.js",
-    "assets/vcard-sync.js"
+    "assets/vcard-sync.js",
+    "assets/local-temporary-storage.js"
   ]
 }
