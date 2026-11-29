@@ -17,15 +17,15 @@ if(root){
  async function runPool(items,limit,task){let next=0;const workers=Array.from({length:Math.min(limit,items.length)},async()=>{while(true){const index=next++;if(index>=items.length)return;await task(items[index],index);}});await Promise.all(workers);}
  async function walk(handle){const found=[];for await(const entry of handle.values()){if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:entry.name});}}return found;}
  async function cloudRows(){const rows=[];for(let offset=0;;offset+=1000){const result=await db.from('files').select('id,name,type,size,mime_type,storage_path,folder').eq('user_id',user.id).order('name').range(offset,offset+999);if(result.error)throw result.error;rows.push(...(result.data||[]));if((result.data||[]).length<1000)break;}return rows;}
- async function downloadToUsb(item){
+ async function downloadToUsb(item,onProgress=()=>{}){
   const signed=await db.storage.from('files').createSignedUrl(item.storage_path,3600);
   if(signed.error||!signed.data?.signedUrl)throw signed.error||Error('Lien de téléchargement indisponible');
   const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Téléchargement HTTP '+response.status);
   const handle=await directory.getFileHandle(safeName(item.name),{create:true});
   const writable=await handle.createWritable();let received=0;
   try{
-   if(response.body?.getReader){const reader=response.body.getReader();while(true){const part=await reader.read();if(part.done)break;received+=part.value.byteLength;await writable.write(part.value);}}
-   else{const blob=await response.blob();received=blob.size;await writable.write(blob);}
+   if(response.body?.getReader){const reader=response.body.getReader();while(true){const part=await reader.read();if(part.done)break;received+=part.value.byteLength;await writable.write(part.value);onProgress(received,Number(item.size)||0);}}
+   else{const blob=await response.blob();received=blob.size;await writable.write(blob);onProgress(received,Number(item.size)||0);}
    if(received!==Number(item.size))throw Error('Taille reçue différente : fichier non écrit');
    await writable.close();
   }catch(error){try{await writable.abort(error);}catch{}throw error;}
@@ -66,10 +66,11 @@ if(root){
      if(localItem){skipped++;return false;}
      return true;
     });
-    let finished=0;
+    let finished=0,doneBytes=0;const totalBytes=candidates.reduce((n,item)=>n+(Number(item.size)||0),0),progress=new Map();
+    const updateDownloadStatus=()=>{const active=[...progress.entries()].map(([name,value])=>name+' '+Math.round(value.sent/Math.max(1,value.total)*100)+'%').slice(0,2).join(' · ');const currentBytes=doneBytes+[...progress.values()].reduce((n,value)=>n+value.sent,0);const pct=totalBytes?Math.min(100,Math.round(currentBytes/totalBytes*100)):100;say('Mon Nuage → clé USB : '+finished+'/'+candidates.length+' fichier(s), '+pct+' %'+(active?' — '+active:''));};
     await runPool(candidates,transferLimit('downloads'),async item=>{
-     try{await downloadToUsb(item);received++;finished++;say('Mon Nuage → clé USB : '+finished+'/'+candidates.length+' fichier(s) copié(s).');}
-     catch(error){failed++;finished++;say('Copie USB de « '+item.name+' » impossible : '+error.message);}
+     try{await downloadToUsb(item,(sentBytes,total)=>{progress.set(item.id,{sent:sentBytes,total});updateDownloadStatus();});received++;finished++;doneBytes+=Number(item.size)||0;progress.delete(item.id);updateDownloadStatus();}
+     catch(error){failed++;finished++;progress.delete(item.id);updateDownloadStatus();say('Copie USB de « '+item.name+' » impossible : '+error.message);}
     });
    }
    say('Synchronisation terminée : '+sent+' envoyé(s) vers Mon Nuage, '+received+' copié(s) sur la clé, '+skipped+' ignoré(s) (déjà présent(s), conflit, fichier vide ou source Google), '+failed+' erreur(s). Aucun fichier source n’a été supprimé ni remplacé.');
