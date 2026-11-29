@@ -1,8 +1,8 @@
-import {uploadStoredVerified,catalogFileId,removeStored} from './storage-drive.js?v=content26';
+import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=content26';
 
 const root=document.getElementById('local-temporary-storage');
 if(root){
- const dbName='mon-nuage-local',storeName='temporary-files';
+ const storeName='temporary-files';
  const input=root.querySelector('#local-temporary-input');
  const choose=root.querySelector('#local-temporary-choose');
  const status=root.querySelector('#local-temporary-status');
@@ -12,7 +12,7 @@ if(root){
  const auth=await client.auth.getUser();
  if(auth.error||!auth.data.user){status.textContent='Connectez-vous pour utiliser le stockage provisoire.';choose.disabled=true;}
  else{
-  const user=auth.data.user;
+  const user=auth.data.user,dbName='mon-nuage-local-'+user.id;
   function openDb(){
    return new Promise((resolve,reject)=>{
     const request=indexedDB.open(dbName,1);
@@ -59,8 +59,8 @@ if(root){
   }
   async function transfer(item,control){
    control.disabled=true;status.textContent='Transfert de « '+item.name+' » vers Mon Nuage…';
-   const path=user.id+'/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
    try{
+    const path=user.id+'/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
     const existing=await client.from('files').select('id,storage_path').eq('id',id).eq('user_id',user.id).maybeSingle();
     if(existing.error)throw existing.error;
     if(existing.data&&existing.data.storage_path!==path)throw Error('Conflit de fichier : aucune donnée locale n’a été supprimée.');
