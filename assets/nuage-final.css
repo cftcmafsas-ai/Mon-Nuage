@@ -138,3 +138,14 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
   .top .profile{font-size:10px!important;white-space:normal!important;text-align:right}
   .holo-caption{font-size:24px!important;bottom:5px!important}
 }
+
+
+/* Correction de lisibilité et agrandissement visible du bandeau Mon Nuage */
+.top{min-height:290px!important;height:auto!important;padding:26px 30px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:hidden!important;background-image:linear-gradient(110deg,rgba(18,4,34,.84),rgba(40,5,54,.68)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-size:100% 100%!important;background-position:center!important}
+.top .brand{flex:1 1 auto!important;min-width:0!important;min-height:220px!important;display:flex!important;align-items:center!important;gap:28px!important;padding:24px 30px!important;border:2px solid #ff70dc!important;border-radius:24px!important;background:linear-gradient(110deg,rgba(25,5,42,.86),rgba(54,8,66,.66))!important;box-shadow:0 0 26px #ff149b55,inset 0 0 24px #ff55d822!important}
+.top .brand-logo{width:126px!important;height:126px!important;max-width:126px!important;max-height:126px!important;flex:0 0 126px!important;object-fit:contain!important}
+.top .brand strong{display:block!important;font-size:clamp(42px,5vw,58px)!important;line-height:1.04!important;color:#fff!important}
+.top .brand small{display:block!important;font-size:18px!important;color:#ffe1f8!important;margin-top:8px!important}
+.top .profile{flex:0 0 auto!important;max-width:230px!important;color:#fff!important}
+.cloud-photo-stage .holo-caption{display:block!important;position:absolute!important;z-index:20!important;left:0!important;right:0!important;bottom:4px!important;width:100%!important;margin:0 auto!important;padding:10px 14px!important;text-align:center!important;font-size:clamp(38px,4.8vw,56px)!important;line-height:1.05!important;font-weight:900!important;letter-spacing:.1px!important;color:#fff!important;background:linear-gradient(90deg,transparent,rgba(24,7,43,.86),transparent)!important;text-shadow:0 0 4px #fff,0 0 18px #ff35c8,0 0 34px #7900ff!important;white-space:normal!important;visibility:visible!important;opacity:1!important}
+@media(max-width:700px){.top{min-height:220px!important;padding:14px!important;gap:10px!important;flex-direction:column!important;align-items:stretch!important}.top .brand{min-height:155px!important;padding:16px!important;gap:16px!important}.top .brand-logo{width:82px!important;height:82px!important;max-width:82px!important;max-height:82px!important;flex:0 0 82px!important}.top .brand strong{font-size:36px!important}.top .brand small{font-size:13px!important}.top .profile{max-width:none!important;text-align:right!important}.cloud-photo-stage .holo-caption{font-size:30px!important;bottom:0!important;padding:8px!important}}
