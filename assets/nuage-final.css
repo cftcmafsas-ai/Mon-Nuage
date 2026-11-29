@@ -102,3 +102,39 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 @media(max-width:900px){.holo-stage.cloud-photo-stage{height:440px!important;min-height:440px!important}.holo-core{width:290px!important;height:290px!important}.cloud-photo-stage .holo-orbit{width:370px!important;height:370px!important}.cloud-photo-stage .holo-orbit.two{width:420px!important;height:420px!important}}
 @media(max-width:600px){.holo-stage.cloud-photo-stage{height:340px!important;min-height:340px!important}.cloud-frame-photo{inset:9% 1%!important;border-radius:22px!important}.holo-core{width:215px!important;height:215px!important}.holo-core:before{inset:-15px!important}.holo-core:after{inset:-30px!important}.cloud-photo-stage .holo-orbit{width:270px!important;height:270px!important}.cloud-photo-stage .holo-orbit.two{width:305px!important;height:305px!important}.seven-planets .p1{left:3%!important}.seven-planets .p4{right:2%!important}.seven-planets .p6{left:70%!important}}
 @media(prefers-reduced-motion:reduce){.holo-core,.holo-core:after,.core-white,.seven-planets .planet,.cloud-photo-stage .holo-orbit{animation:none!important}}
+
+
+/* Ajustements demandés — cadre d'accueil Mon Nuage et titre de la sphère */
+.top{
+  min-height:250px!important;
+  padding:30px 34px!important;
+  margin-bottom:22px!important;
+  border:2px solid #ff55d8!important;
+  border-radius:28px!important;
+  background-image:linear-gradient(105deg,rgba(24,7,43,.70),rgba(67,10,74,.48)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  box-shadow:0 20px 58px #0009,0 0 34px #ff149b55,inset 0 1px #ffffff30!important;
+}
+.top .brand{gap:22px!important}
+.top .brand-logo{width:104px!important;height:104px!important;flex:none!important}
+.top .brand strong{font-size:clamp(30px,4vw,42px)!important;line-height:1.05!important;text-shadow:0 0 22px #ff55d899!important}
+.top .brand small{font-size:15px!important;color:#ffe1f8!important}
+.holo-caption{
+  font-size:clamp(25px,3vw,38px)!important;
+  line-height:1.08!important;
+  font-weight:850!important;
+  letter-spacing:.2px!important;
+  color:#fff5ff!important;
+  text-shadow:0 0 12px #fff,0 0 28px #ff35c8,0 0 48px #7900ff!important;
+  bottom:8px!important;
+}
+@media(max-width:700px){
+  .top{min-height:190px!important;padding:22px 18px!important;gap:12px!important;border-radius:22px!important}
+  .top .brand{gap:14px!important}
+  .top .brand-logo{width:76px!important;height:76px!important}
+  .top .brand strong{font-size:30px!important}
+  .top .brand small{font-size:12px!important}
+  .top .profile{font-size:10px!important;white-space:normal!important;text-align:right}
+  .holo-caption{font-size:24px!important;bottom:5px!important}
+}
