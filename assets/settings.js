@@ -69,7 +69,8 @@ const transferRoot=$('transfer-options-controls');
 if(transferRoot){
  const key='transfer-options-v1:'+user.id;
  let transfer={uploads:24,localUploads:24,downloads:24};
- try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}\n if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
+ if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;
  const addSelect=(id,title,field,options,help,unit='transferts simultanés')=>{
   const label=make('label',title);label.className='md-setting-select';
   const select=make('select');select.id=id;
