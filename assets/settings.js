@@ -70,10 +70,10 @@ if(transferRoot){
  const key='transfer-options-v1:'+user.id;
  let transfer={uploads:16,localUploads:16,downloads:8};
  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
- const addSelect=(id,title,field,options,help)=>{
+ const addSelect=(id,title,field,options,help,unit='transferts simultanés')=>{
   const label=make('label',title);label.className='md-setting-select';
   const select=make('select');select.id=id;
-  options.forEach(n=>{const option=make('option',n+' transferts simultanés');option.value=String(n);select.append(option);});
+  options.forEach(n=>{const option=make('option',n+' '+unit);option.value=String(n);select.append(option);});
   select.value=String(transfer[field]);if(!options.includes(Number(select.value)))select.value=String(options[options.length-1]);
   select.addEventListener('change',()=>{transfer[field]=Number(select.value);try{localStorage.setItem(key,JSON.stringify(transfer));$('transfer-settings-status').textContent='Réglages enregistrés sur cet appareil.';}catch{$('transfer-settings-status').textContent='Impossible d’enregistrer ces réglages.';}});
   label.append(select);transferRoot.append(label);
@@ -81,5 +81,5 @@ if(transferRoot){
  };
  addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 envois simultanés pour les essais.');
  addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 transferts locaux simultanés.');
- addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Jusqu’à 24 liens préparés en parallèle. Le navigateur gère ensuite les téléchargements directs.');
+ addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Jusqu’à 24 liens préparés en parallèle. Le navigateur gère ensuite les téléchargements directs.','liens préparés simultanément');
 }
