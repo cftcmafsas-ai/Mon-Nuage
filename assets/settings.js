@@ -68,7 +68,7 @@ if(analysisRoot){
 const transferRoot=$('transfer-options-controls');
 if(transferRoot){
  const key='transfer-options-v1:'+user.id;
- let transfer={uploads:8,localUploads:8};
+ let transfer={uploads:16,localUploads:16,downloads:8};
  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
  const addSelect=(id,title,field,options,help)=>{
   const label=make('label',title);label.className='md-setting-select';
@@ -79,6 +79,7 @@ if(transferRoot){
   label.append(select);transferRoot.append(label);
   if(help){const p=make('p',help);p.className='md-settings-help';transferRoot.append(p);}
  };
- addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,6,8,10,12],'Valeur initiale : 8. Tu peux monter jusqu’à 12 pendant les essais.');
- addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,6,8,10,12],'Valeur initiale : 8. Le nombre choisi s’applique à la file de transferts locaux.');
+ addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 envois simultanés pour les essais.');
+ addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 transferts locaux simultanés.');
+ addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Jusqu’à 24 liens préparés en parallèle. Le navigateur gère ensuite les téléchargements directs.');
 }
