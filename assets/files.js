@@ -81,7 +81,7 @@ $('#del').onclick=async()=>{
  }
  await load();if(warnings.length)await appConfirm(removed+' fiche(s) retirée(s). Vérifications nécessaires : '+warnings.join(' ; '));
 };
-function downloadConcurrency(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.downloads)||8));}catch{return 8;}}
+function downloadConcurrency(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.downloads)||24));}catch{return 24;}}
 async function prepareBatchDownloads(items){
  const dialog=document.createElement('dialog');dialog.className='app-dialog';
  const title=document.createElement('h3');title.textContent='Télécharger plusieurs fichiers';
