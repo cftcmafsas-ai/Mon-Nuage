@@ -140,3 +140,35 @@ dialog{color:#FFF4FC!important;background:linear-gradient(145deg,#211039,#10071F
 dialog::backdrop{background:rgba(8,3,18,.82)!important;backdrop-filter:blur(8px)}
 :focus-visible{outline:2px solid #FF55D8!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Priorité finale : le thème électrique reste sombre même si un ancien thème clair est mémorisé. */
+body,body.app-page,body.dashboard-v2,body[data-theme="light"],body.app-page[data-theme="light"]{
+ color:#FFF4FC!important;
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(121,0,255,.25),transparent 34%),
+  radial-gradient(ellipse at 88% 18%,rgba(255,20,155,.22),transparent 36%),
+  linear-gradient(145deg,#10071F 0%,#180B32 48%,#0D061B 100%)!important;
+ background-attachment:fixed!important;
+}
+body.app-page .panel,body.app-page .auth-card,body.app-page .modal-card,
+body.app-page .md-settings-group,body.app-page .duo-card,body .dash-widget,
+body .app,body .employee-item,body .account,body .folder,body .item,
+body .stat,body .install-platform,body .feature-grid article,body .preview,
+body #presentation,body .control-rail,body .command-hero,
+body[data-theme="light"] .panel,body[data-theme="light"] .auth-card,
+body[data-theme="light"] .dash-widget,body[data-theme="light"] .app,
+body[data-theme="light"] .employee-item,body[data-theme="light"] .account{
+ color:#FFF4FC!important;
+ background:linear-gradient(145deg,rgba(32,14,54,.97),rgba(17,8,33,.98))!important;
+ border-color:rgba(255,85,216,.42)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 24px rgba(121,0,255,.12),inset 0 1px rgba(255,255,255,.07)!important;
+}
+body[data-theme="light"] .panel h1,body[data-theme="light"] .panel h2,
+body[data-theme="light"] .panel h3,body[data-theme="light"] p,
+body[data-theme="light"] small,body[data-theme="light"] label,
+body[data-theme="light"] .muted{color:#E7C8F4!important}
+body[data-theme="light"] .brand strong,body[data-theme="light"] .section-head h2,
+body[data-theme="light"] .app h3,body[data-theme="light"] .access-row strong,
+body[data-theme="light"] .employee-item strong,body[data-theme="light"] .account strong{
+ color:#FFF4FC!important;
+}
