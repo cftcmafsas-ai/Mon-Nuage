@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-29-upload-speed-download-controls",
+  "release": "2026-11-29-usb-parallel-tus-flexbox",
   "scripts": [
     "assets/add.js",
     "assets/app.js",
@@ -21,8 +21,10 @@
     "assets/duplicate-resolution.js",
     "assets/duplicates.js",
     "assets/files.js",
+    "assets/home-floating-controls.js",
     "assets/home.js",
     "assets/interface-v5.js",
+    "assets/local-temporary-storage.js",
     "assets/people.js",
     "assets/photo-compare-local.js",
     "assets/photo-compare-worker.js",
@@ -31,9 +33,9 @@
     "assets/security.js",
     "assets/settings.js",
     "assets/storage-drive.js",
+    "assets/sync-usb.js",
     "assets/syntax-check.js",
     "assets/theme-evaluation.js",
-    "assets/vcard-sync.js",
-    "assets/local-temporary-storage.js"
+    "assets/vcard-sync.js"
   ]
 }
