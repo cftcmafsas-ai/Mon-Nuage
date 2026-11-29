@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-29-usb-parallel-tus-flexbox-v3",
+  "release": "2026-11-29-usb-parallel-tus-flexbox-v4",
   "scripts": [
     "assets/add.js",
     "assets/app.js",
