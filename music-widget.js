@@ -13,7 +13,7 @@
       nav a[data-music-open]{white-space:nowrap}
       .music-float{position:fixed!important;right:12px!important;bottom:calc(6px + env(safe-area-inset-bottom))!important;top:auto!important;z-index:10010!important;display:grid!important;place-items:center!important;width:48px!important;height:48px!important;padding:0!important;border:1px solid var(--site-border,#c8deef)!important;border-radius:50%!important;background:linear-gradient(135deg,var(--site-soft,#e5f2fb),var(--site-accent,#c6e1f3))!important;color:var(--site-text,#315575)!important;font-size:27px!important;line-height:1!important;box-shadow:0 10px 28px rgba(48,91,127,.18)!important;cursor:pointer!important}
       .music-float{background:linear-gradient(135deg,var(--site-soft,#e5f2fb),var(--site-accent,#c6e1f3))!important;color:var(--site-text,#315575)!important;border:1px solid var(--site-border,#c8deef)!important}
-      .music-float:hover{transform:translateY(-2px);filter:brightness(1.05)}
+      .music-float:hover{filter:brightness(1.05)}
       .music-modal[hidden]{display:none!important}
       .music-modal{position:fixed!important;inset:0!important;z-index:10020!important;display:grid!important;place-items:center!important;padding:14px!important}
       .music-backdrop{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:rgba(35,67,100,.5)!important;backdrop-filter:blur(3px);cursor:pointer}
