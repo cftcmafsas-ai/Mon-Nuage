@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-29-upload-speed-popup-alignment",
+  "release": "2026-11-29-upload-speed-download-controls",
   "scripts": [
     "assets/add.js",
     "assets/app.js",
