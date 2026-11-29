@@ -68,8 +68,8 @@ if(analysisRoot){
 const transferRoot=$('transfer-options-controls');
 if(transferRoot){
  const key='transfer-options-v1:'+user.id;
- let transfer={uploads:16,localUploads:16,downloads:8};
- try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
+ let transfer={uploads:24,localUploads:24,downloads:24};
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}\n if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;
  const addSelect=(id,title,field,options,help,unit='transferts simultanés')=>{
   const label=make('label',title);label.className='md-setting-select';
   const select=make('select');select.id=id;
@@ -79,7 +79,7 @@ if(transferRoot){
   label.append(select);transferRoot.append(label);
   if(help){const p=make('p',help);p.className='md-settings-help';transferRoot.append(p);}
  };
- addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 envois simultanés pour les essais.');
- addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 16. Jusqu’à 24 transferts locaux simultanés.');
- addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Jusqu’à 24 liens préparés en parallèle. Le navigateur gère ensuite les téléchargements directs.','liens préparés simultanément');
+ addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Plafond de test actuel : 24 envois simultanés.');
+ addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Plafond de test actuel : 24 transferts locaux simultanés.');
+ addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Jusqu’à 24 liens préparés en parallèle ; le navigateur gère ensuite les téléchargements directs.','liens préparés simultanément');
 }
