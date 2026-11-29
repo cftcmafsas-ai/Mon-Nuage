@@ -107,13 +107,36 @@ export async function catalogFileId(path,user){
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(user+':'+path))),x=>x.toString(16).padStart(2,'0')).join('');
  return hash.slice(0,8)+'-'+hash.slice(8,12)+'-4'+hash.slice(13,16)+'-8'+hash.slice(17,20)+'-'+hash.slice(20,32);
 }
-export async function uploadStoredVerified(path,file,source=db){
+export async function uploadStoredVerified(path,file,source=db,onProgress=()=>{}){
  if(!uid||!String(path).startsWith(uid+'/'))throw Error('Chemin de stockage non autorisé');
+ const bucket=source.storage.from('files');
+ // Standard upload for small files; resumable TUS chunks for files over 6 MB.
+ if(file.size>6*1048576&&window.tus?.Upload){
+  const {data:session,error:sessionError}=await source.auth.getSession();
+  if(sessionError||!session?.session?.access_token)throw sessionError||Error('Session expirée : reconnectez-vous.');
+  const endpoint='https://aosyeewlrzibqaklhcxp.storage.supabase.co/storage/v1/upload/resumable';
+  return await new Promise((resolve,reject)=>{
+   const upload=new window.tus.Upload(file,{
+    endpoint,
+    retryDelays:[0,3000,5000,10000,20000],
+    headers:{authorization:'Bearer '+session.session.access_token,apikey:'sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv','x-upsert':'false'},
+    metadata:{bucketName:'files',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
+    chunkSize:6*1024*1024,
+    uploadDataDuringCreation:true,
+    removeFingerprintOnSuccess:true,
+    fingerprint:async(f)=>'mon-nuage:'+uid+':'+path+':'+f.size+':'+(f.lastModified||0),
+    onError:error=>reject(error),
+    onProgress:(sent,total)=>onProgress(sent,total),
+    onSuccess:()=>resolve({recovered:false,resumable:true})
+   });
+   upload.findPreviousUploads().then(previous=>{if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start();}).catch(reject);
+  });
+ }
  let initial;
- try{const result=await source.storage.from('files').upload(path,file);if(result.error)throw result.error;return{recovered:false};}catch(error){initial=error;}
+ try{const result=await bucket.upload(path,file,{cacheControl:'3600',contentType:file.type||'application/octet-stream',upsert:false});if(result.error)throw result.error;onProgress(file.size,file.size);return{recovered:false};}catch(error){initial=error;}
  try{
   if(file.size>64*1048576)throw Error('Vérification automatique limitée à 64 Mo');
-  const signed=await source.storage.from('files').createSignedUrl(path,300);if(signed.error)throw signed.error;if(!signed.data?.signedUrl)throw Error('Lien de vérification absent');
+  const signed=await bucket.createSignedUrl(path,300);if(signed.error)throw signed.error;if(!signed.data?.signedUrl)throw Error('Lien de vérification absent');
   const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Vérification HTTP '+response.status);const remote=await response.blob();if(remote.size!==file.size)throw Error('Taille différente : aucun fichier remplacé');
   const [a,b]=await Promise.all([file.arrayBuffer(),remote.arrayBuffer()]);const [ha,hb]=await Promise.all([crypto.subtle.digest('SHA-256',a),crypto.subtle.digest('SHA-256',b)]);const left=new Uint8Array(ha),right=new Uint8Array(hb);if(!left.every((value,index)=>value===right[index]))throw Error('Contenu différent : aucun fichier remplacé');
   return{recovered:true};
