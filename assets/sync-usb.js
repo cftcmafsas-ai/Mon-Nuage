@@ -61,6 +61,7 @@ if(root){
    if(toUsb.checked){
     const fresh=await cloudRows();
     const candidates=fresh.filter(item=>{
+     if(item.folder){skipped++;return false;}
      if(String(item.storage_path||'').startsWith('gdrive/')){skipped++;return false;}
      const localItem=localByName.get(item.name);
      if(localItem){skipped++;return false;}
