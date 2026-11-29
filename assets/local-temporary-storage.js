@@ -1,4 +1,4 @@
-import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=content26';
+import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=upload-speed1';
 
 const root=document.getElementById('local-temporary-storage');
 if(root){
@@ -64,7 +64,7 @@ if(root){
     const existing=await client.from('files').select('id,storage_path').eq('id',id).eq('user_id',user.id).maybeSingle();
     if(existing.error)throw existing.error;
     if(existing.data&&existing.data.storage_path!==path)throw Error('Conflit de fichier : aucune donnée locale n’a été supprimée.');
-    if(!existing.data){const file=new File([item.blob],item.name,{type:item.type||item.blob.type||'application/octet-stream',lastModified:item.lastModified||Date.now()});await uploadStoredVerified(path,file,client);}
+    if(!existing.data){const file=new File([item.blob],item.name,{type:item.type||item.blob.type||'application/octet-stream',lastModified:item.lastModified||Date.now()});await uploadStoredVerified(path,file,client,(sent,total)=>{status.textContent='Transfert de « '+item.name+' » : '+Math.round(sent/Math.max(1,total)*100)+' %';});}
     const folder=folderSelect?.value||'';
     const saved=await client.from('files').upsert({id,user_id:user.id,name:item.name,type:item.kind||'document',size:item.size,mime_type:item.type||null,storage_path:path,folder,tags:[],is_favorite:false},{onConflict:'id',ignoreDuplicates:true});
     if(saved.error)throw saved.error;
