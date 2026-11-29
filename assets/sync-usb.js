@@ -1,3 +1,5 @@
+import {uploadStoredVerified} from './storage-drive.js?v=upload-speed2';
+
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 const {data:auth,error:authError}=await db.auth.getUser();
 if(authError||!auth.user){location.replace('index.html');throw Error('Connexion requise');}
@@ -6,21 +8,27 @@ if(root){
  const pick=root.querySelector('#usb-pick'),run=root.querySelector('#usb-run'),status=root.querySelector('#usb-status'),folder=root.querySelector('#usb-folder');
  const toCloud=root.querySelector('#usb-to-cloud'),toUsb=root.querySelector('#cloud-to-usb');
  const googleToggle=root.querySelector('#google-temp-toggle');
+ const say=t=>status.textContent=t;
  if(googleToggle){googleToggle.addEventListener('change',()=>{const details=document.getElementById('settings-storage-options');if(details){details.open=googleToggle.checked;if(googleToggle.checked)details.scrollIntoView({behavior:'smooth',block:'center'});}else{say('Le panneau Google Drive temporaire n’est pas encore chargé. Recharge les paramètres puis réessaie.');}});document.addEventListener('toggle',event=>{if(event.target?.id==='settings-storage-options')googleToggle.checked=event.target.open;},true);}
  let directory=null,busy=false;
- const say=t=>status.textContent=t;
  const safeName=n=>String(n||'fichier').replaceAll('/','_').replaceAll(String.fromCharCode(92),'_').replaceAll(String.fromCharCode(0),'_');
  const kind=f=>{const ext=String(f.name).toLowerCase().split('.').pop();return f.type?.startsWith('image/')||['heic','heif','jpg','jpeg','png','gif','webp','avif','tif','tiff'].includes(ext)?'image':f.type?.startsWith('video/')?'video':f.type?.startsWith('audio/')?'audio':'document';};
- async function walk(handle){
-  const found=[];
-  for await(const entry of handle.values()){
-   if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:entry.name});}
-  }
-  return found;
- }
- async function cloudRows(){
-  const {data,error}=await db.from('files').select('id,name,type,size,mime_type,storage_path,folder').eq('user_id',user.id).order('name').limit(2000);
-  if(error)throw error;return data||[];
+ function transferLimit(field){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p[field])||24));}catch{return 24;}}
+ async function runPool(items,limit,task){let next=0;const workers=Array.from({length:Math.min(limit,items.length)},async()=>{while(true){const index=next++;if(index>=items.length)return;await task(items[index],index);}});await Promise.all(workers);}
+ async function walk(handle){const found=[];for await(const entry of handle.values()){if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:entry.name});}}return found;}
+ async function cloudRows(){const rows=[];for(let offset=0;;offset+=1000){const result=await db.from('files').select('id,name,type,size,mime_type,storage_path,folder').eq('user_id',user.id).order('name').range(offset,offset+999);if(result.error)throw result.error;rows.push(...(result.data||[]));if((result.data||[]).length<1000)break;}return rows;}
+ async function downloadToUsb(item){
+  const signed=await db.storage.from('files').createSignedUrl(item.storage_path,3600);
+  if(signed.error||!signed.data?.signedUrl)throw signed.error||Error('Lien de téléchargement indisponible');
+  const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Téléchargement HTTP '+response.status);
+  const handle=await directory.getFileHandle(safeName(item.name),{create:true});
+  const writable=await handle.createWritable();let received=0;
+  try{
+   if(response.body?.getReader){const reader=response.body.getReader();while(true){const part=await reader.read();if(part.done)break;received+=part.value.byteLength;await writable.write(part.value);}}
+   else{const blob=await response.blob();received=blob.size;await writable.write(blob);}
+   if(received!==Number(item.size))throw Error('Taille reçue différente : fichier non écrit');
+   await writable.close();
+  }catch(error){try{await writable.abort(error);}catch{}throw error;}
  }
  pick.addEventListener('click',async()=>{
   if(!('showDirectoryPicker'in window)){say('Ce navigateur ne permet pas de choisir un dossier USB directement. Essaie Chrome ou Edge sur ordinateur, dans une page sécurisée.');return;}
@@ -36,38 +44,35 @@ if(root){
    const localByName=new Map(local.map(x=>[x.file.name,x]));
    const cloudByName=new Map(cloud.map(x=>[x.name,x]));
    if(toCloud.checked){
-    for(const item of local){
-     const existing=cloudByName.get(item.file.name);
-     if(existing){if(Number(existing.size)!==item.file.size)skipped++;continue;}
-     if(!item.file.size){skipped++;continue;}
+    const candidates=local.filter(item=>{const existing=cloudByName.get(item.file.name);if(existing){skipped++;return false;}if(!item.file.size){skipped++;return false;}return true;});
+    let finished=0,doneBytes=0;const totalBytes=candidates.reduce((n,item)=>n+item.file.size,0),progress=new Map();
+    const updateUploadStatus=()=>{const active=[...progress.entries()].map(([name,value])=>name+' '+value+'%').slice(0,2).join(' · ');const pct=totalBytes?Math.min(100,Math.round(doneBytes/totalBytes*100)):100;say('Clé USB → Mon Nuage : '+finished+'/'+candidates.length+' fichier(s), '+pct+' %'+(active?' — '+active:''));};
+    await runPool(candidates,transferLimit('uploads'),async item=>{
+     const id=crypto.randomUUID(),path=user.id+'/'+id+'-'+safeName(item.file.name);let uploaded=false;
      try{
-      const id=crypto.randomUUID(),path=user.id+'/'+id+'-'+safeName(item.file.name);
-      const uploaded=await db.storage.from('files').upload(path,item.file,{upsert:false,contentType:item.file.type||'application/octet-stream'});
-      if(uploaded.error)throw uploaded.error;
+      await uploadStoredVerified(path,item.file,db,(sentBytes,total)=>{progress.set(item.file.name,Math.round(sentBytes/Math.max(1,total)*100));updateUploadStatus();});
+      uploaded=true;
       const row={id,user_id:user.id,name:item.file.name,type:kind(item.file),size:item.file.size,mime_type:item.file.type||null,storage_path:path,folder:'',tags:[],is_favorite:false};
-      const saved=await db.from('files').insert(row);
-      if(saved.error)throw saved.error;
-      sent++;cloudByName.set(item.file.name,row);
-     }catch(e){failed++;say('Envoi de '+item.file.name+' impossible : '+e.message);}
-    }
+      const saved=await db.from('files').insert(row);if(saved.error)throw saved.error;
+      sent++;cloudByName.set(item.file.name,row);doneBytes+=item.file.size;finished++;progress.delete(item.file.name);updateUploadStatus();
+     }catch(error){failed++;progress.delete(item.file.name);if(uploaded){try{await db.storage.from('files').remove([path]);}catch{}}say('Envoi USB de « '+item.file.name+' » impossible : '+error.message);}
+    });
    }
    if(toUsb.checked){
     const fresh=await cloudRows();
-    for(const item of fresh){
-     if(String(item.storage_path||'').startsWith('gdrive/')){skipped++;continue;}
+    const candidates=fresh.filter(item=>{
+     if(String(item.storage_path||'').startsWith('gdrive/')){skipped++;return false;}
      const localItem=localByName.get(item.name);
-     if(localItem){if(localItem.file.size!==Number(item.size))skipped++;continue;}
-     try{
-      const signed=await db.storage.from('files').createSignedUrl(item.storage_path,300);
-      if(signed.error||!signed.data?.signedUrl)throw signed.error||Error('Lien de téléchargement indisponible');
-      const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Téléchargement HTTP '+response.status);
-      const blob=await response.blob();if(blob.size!==Number(item.size))throw Error('Taille reçue différente : fichier non écrit');
-      const handle=await directory.getFileHandle(safeName(item.name),{create:true});
-      const writable=await handle.createWritable();await writable.write(blob);await writable.close();received++;
-     }catch(e){failed++;say('Copie de '+item.name+' impossible : '+e.message);}
-    }
+     if(localItem){skipped++;return false;}
+     return true;
+    });
+    let finished=0;
+    await runPool(candidates,transferLimit('downloads'),async item=>{
+     try{await downloadToUsb(item);received++;finished++;say('Mon Nuage → clé USB : '+finished+'/'+candidates.length+' fichier(s) copié(s).');}
+     catch(error){failed++;finished++;say('Copie USB de « '+item.name+' » impossible : '+error.message);}
+    });
    }
-   say('Synchronisation terminée : '+sent+' envoyé(s) vers Mon Nuage, '+received+' copié(s) sur la clé, '+skipped+' ignoré(s) (déjà présent(s), conflit ou source Google), '+failed+' erreur(s). Aucun fichier source n’a été supprimé ni remplacé.');
+   say('Synchronisation terminée : '+sent+' envoyé(s) vers Mon Nuage, '+received+' copié(s) sur la clé, '+skipped+' ignoré(s) (déjà présent(s), conflit, fichier vide ou source Google), '+failed+' erreur(s). Aucun fichier source n’a été supprimé ni remplacé.');
   }catch(e){say('Synchronisation interrompue : '+e.message+' — les fichiers déjà copiés restent conservés.');}
   finally{busy=false;run.disabled=false;pick.disabled=false;}
  });
