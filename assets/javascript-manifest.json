@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-28-collection-navigation-audit",
+  "release": "2026-11-29-local-temporary-storage",
   "scripts": [
     "assets/add.js",
     "assets/app.js",
