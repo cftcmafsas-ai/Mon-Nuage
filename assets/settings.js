@@ -70,7 +70,7 @@ if(transferRoot){
  const key='transfer-options-v1:'+user.id;
  let transfer={uploads:24,localUploads:24,downloads:24};
  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
- if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;
+ const migrationKey='transfer-settings-migrated-24:'+user.id;try{if(!localStorage.getItem(migrationKey)){if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;localStorage.setItem(key,JSON.stringify(transfer));localStorage.setItem(migrationKey,'1');}}catch{}
  const addSelect=(id,title,field,options,help,unit='transferts simultanés')=>{
   const label=make('label',title);label.className='md-setting-select';
   const select=make('select');select.id=id;
