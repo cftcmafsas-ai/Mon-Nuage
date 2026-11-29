@@ -57,7 +57,7 @@ if(root){
     status.textContent=rows.length+' fichier(s) provisoire(s), '+fmt(total)+'. Ces fichiers restent dans ce navigateur et ne sont pas synchronisés.'+quota;
    }catch(error){status.textContent='Stockage local indisponible : '+error.message;}
   }
-  let activeTransfers=0;const transferWaiters=[];\n  function localTransferLimit(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.localUploads)||16));}catch{return 16;}
+  let activeTransfers=0;const transferWaiters=[];\n  function localTransferLimit(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.localUploads)||24));}catch{return 24;}
   async function acquireTransferSlot(){
    if(activeTransfers<localTransferLimit()){activeTransfers++;return;}
    await new Promise(resolve=>transferWaiters.push(resolve));
