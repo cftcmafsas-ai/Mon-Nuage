@@ -81,7 +81,40 @@ $('#del').onclick=async()=>{
  }
  await load();if(warnings.length)await appConfirm(removed+' fiche(s) retirée(s). Vérifications nécessaires : '+warnings.join(' ; '));
 };
-$('#download').onclick=()=>runFileAction(async()=>{if(selected.size!==1)return false;const item=files.find(file=>file.id===[...selected][0]);if(!item)throw Error('Sélection expirée : actualisez');return await openStoredDownload(item.storage_path,item.name,supabase);},'Lien préparé : utilisez le bouton Télécharger de la fenêtre.');
+function downloadConcurrency(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.downloads)||8));}catch{return 8;}}
+async function prepareBatchDownloads(items){
+ const dialog=document.createElement('dialog');dialog.className='app-dialog';
+ const title=document.createElement('h3');title.textContent='Télécharger plusieurs fichiers';
+ const note=document.createElement('p');note.setAttribute('role','status');note.textContent='Préparation des liens directs…';
+ const list=document.createElement('div');list.style.cssText='display:grid;gap:10px;max-height:55vh;overflow:auto';
+ const close=document.createElement('button');close.type='button';close.className='btn';close.textContent='Fermer';close.onclick=()=>{dialog.close();dialog.remove();};
+ dialog.append(title,note,list,close);document.body.append(dialog);dialog.showModal();
+ const results=new Array(items.length);let next=0,finished=0;
+ const worker=async()=>{while(true){const index=next++;if(index>=items.length)return;const item=items[index];try{
+  let address;
+  if(item.storage_path?.startsWith('gdrive/'))address=await fileUrl(item.storage_path,supabase);
+  else{const response=await supabase.storage.from('files').createSignedUrl(item.storage_path,3600,{download:true});if(response.error)throw response.error;address=response.data?.signedUrl;}
+  if(!address)throw Error('Lien absent');results[index]={item,address};
+ }catch(error){results[index]={item,error:error.message||'Erreur inconnue'};}
+ finished++;if(dialog.isConnected)note.textContent='Liens préparés : '+finished+' / '+items.length+' ('+downloadConcurrency()+' en parallèle)…';}};
+ await Promise.all(Array.from({length:Math.min(downloadConcurrency(),items.length)},worker));
+ if(!dialog.isConnected)return true;
+ list.replaceChildren();
+ results.forEach(result=>{const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+  const label=document.createElement('span');label.textContent=result.item.name;row.append(label);
+  if(result.address){const link=document.createElement('a');link.className='btn primary';link.href=result.address;link.download=result.item.name;link.rel='noopener';link.textContent='Télécharger';row.append(link);}
+  else{const error=document.createElement('span');error.textContent='Échec : '+result.error;row.append(error);}
+  list.append(row);
+ });
+ const failed=results.filter(x=>x.error).length;
+ note.textContent=(items.length-failed)+' lien(s) prêt(s) sur '+items.length+'. Les fichiers sont téléchargés directement depuis leur stockage ; appuie sur chaque bouton. Ton navigateur gère les téléchargements simultanés.';
+ return true;
+}
+$('#download').onclick=()=>runFileAction(async()=>{
+ const items=files.filter(file=>selected.has(file.id));if(!items.length)return false;
+ if(items.length===1)return await openStoredDownload(items[0].storage_path,items[0].name,supabase);
+ return await prepareBatchDownloads(items);
+},'Liens de téléchargement préparés.');
 $('#share').onclick=async()=>{if(selected.size!==1)return;const it=files.find(f=>f.id===[...selected][0]);try{const link=it.storage_path?.startsWith('gdrive/')?storageLink(it.storage_path,supabase):await fileUrl(it.storage_path,supabase);try{await navigator.clipboard.writeText(link);alert(it.storage_path?.startsWith('gdrive/')?'Lien Drive copié : le destinataire doit disposer de ses propres droits d’accès.':'Lien temporaire copié, valable au plus une heure. Toute personne possédant ce lien peut lire le fichier pendant sa validité.');}catch{await appPrompt('Lien de partage temporaire ou Drive :',link);}}catch(e){alert('Partage impossible : '+e.message);}};
 function openPicker(){const m=$('#picker');const list=$('#picker-folders');list.innerHTML='<button class="pick" data-id="">📁 Racine</button>';folders.forEach(f=>{list.innerHTML+='<button class="pick" data-id="'+f.id+'">📁 '+escapeHtml(f.name)+'</button>'});list.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{const target=b.dataset.id;await runFileAction(async()=>{const ids=[...selected];if(!ids.length)return false;const rows=checkedMutation(await supabase.from('files').update({folder:target}).eq('user_id',user.id).in('id',ids).select('id'));if(rows.length!==ids.length)throw Error(rows.length+' déplacement(s) confirmé(s) sur '+ids.length+' : actualisez avant de réessayer');selected.clear();m.classList.add('hidden');},'Déplacement enregistré.');});m.classList.remove('hidden')}
 $('#close-picker').onclick=()=>$('#picker').classList.add('hidden');
