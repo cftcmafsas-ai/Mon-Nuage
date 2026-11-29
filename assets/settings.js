@@ -80,7 +80,7 @@ if(transferRoot){
   label.append(select);transferRoot.append(label);
   if(help){const p=make('p',help);p.className='md-settings-help';transferRoot.append(p);}
  };
- addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Plafond de test actuel : 24 envois simultanés.');
+ addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. S’applique aux envois depuis Ajouter et à la synchronisation Clé USB → Mon Nuage.');
  addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Plafond de test actuel : 24 transferts locaux simultanés.');
- addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Jusqu’à 24 liens préparés en parallèle ; le navigateur gère ensuite les téléchargements directs.','liens préparés simultanément');
+ addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. S’applique à la préparation des téléchargements groupés et à la copie Mon Nuage → clé USB. Le navigateur gère les téléchargements directs.','liens préparés simultanément');
 }
