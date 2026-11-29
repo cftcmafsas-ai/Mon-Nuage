@@ -14,3 +14,103 @@
 :root[data-md-palette=nature] .md-interface .folder .icon{font-size:13px;min-width:30px;min-height:30px;background:var(--card);border-radius:9px}
 @media(max-width:640px){:root[data-md-palette=nature] .md-interface .folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}:root[data-md-palette=nature] .md-interface .folder{padding:12px;min-height:145px}:root[data-md-palette=nature] .md-interface .folder .fname{font-size:12px}}
 @media(prefers-reduced-motion:reduce){:root[data-md-palette=nature] .md-interface *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Identité rose nuage — interface intérieure soutenue, sans modifier les contenus ni les fonctions. */
+:root[data-md-palette=nature],
+:root[data-md-palette=nature] body{
+  --bg:#f4d9e8;
+  --card:#fff4f9;
+  --text:#55243f;
+  --muted:#87536f;
+  --line:#e7b5cf;
+  --primary:#a72f70;
+  --primary2:#842452;
+  --accent:#c04a88;
+  --soft:#f0c4dc;
+  --shadow:0 10px 30px rgba(111,35,77,.12);
+  --pastel-peach:#f6d5e5;
+  --pastel-sky:#e9d8f1;
+  --pastel-cream:#f8e3ed;
+  --pastel-sage:#f0c4dc;
+}
+:root[data-theme=dark][data-md-palette=nature],
+:root[data-theme=dark][data-md-palette=nature] body{
+  --bg:#35172b;
+  --card:#51213e;
+  --text:#fff0f7;
+  --muted:#e4b7ce;
+  --line:#75405e;
+  --primary:#f08abb;
+  --primary2:#e56da9;
+  --accent:#f29ac5;
+  --soft:#67304f;
+  --shadow:0 10px 30px rgba(12,4,10,.28);
+  --pastel-peach:#63314d;
+  --pastel-sky:#493354;
+  --pastel-cream:#62404f;
+  --pastel-sage:#55314a;
+}
+:root[data-md-palette=nature] body.app-page{
+  background:
+    radial-gradient(ellipse at 8% 12%,rgba(255,247,252,.82) 0 9%,transparent 29%),
+    radial-gradient(ellipse at 94% 16%,rgba(255,245,251,.76) 0 10%,transparent 30%),
+    radial-gradient(ellipse at 5% 68%,rgba(244,190,218,.58) 0 12%,transparent 32%),
+    radial-gradient(ellipse at 96% 72%,rgba(244,190,218,.55) 0 13%,transparent 34%),
+    linear-gradient(180deg,#dcecf8 0%,#f7e5ef 23%,#f4d9e8 58%,#efd0e2 100%)!important;
+  background-attachment:fixed!important;
+}
+:root[data-md-palette=nature] body.app-page .topbar,
+:root[data-md-palette=nature] body.app-page .bottomnav{
+  background:rgba(255,244,249,.91)!important;
+  border-color:#e7b5cf!important;
+  backdrop-filter:blur(16px);
+}
+:root[data-md-palette=nature] body.app-page .panel,
+:root[data-md-palette=nature] body.app-page .modal-card,
+:root[data-md-palette=nature] body.app-page .auth-card{
+  background:rgba(255,244,249,.94)!important;
+  border-color:#e7b5cf!important;
+  box-shadow:0 12px 30px rgba(111,35,77,.11)!important;
+}
+:root[data-md-palette=nature] body.app-page .btn.primary,
+:root[data-md-palette=nature] body.app-page .dashboard-add{
+  background:linear-gradient(135deg,#a72f70,#c04a88)!important;
+  color:#fff!important;
+  border:1px solid #92275f!important;
+  box-shadow:0 7px 18px rgba(167,47,112,.22)!important;
+}
+:root[data-md-palette=nature] body.app-page .bottomnav a.active{
+  background:#f0c4dc!important;color:#842452!important;
+}
+:root[data-md-palette=nature] body.app-page :focus-visible{
+  outline-color:#c04a88!important;
+}
+:root[data-md-palette=nature] body:not(.app-page){
+  background:
+    radial-gradient(ellipse at 7% 22%,rgba(255,249,252,.88) 0 10%,transparent 30%),
+    radial-gradient(ellipse at 94% 24%,rgba(255,248,252,.84) 0 11%,transparent 31%),
+    radial-gradient(ellipse at 4% 72%,rgba(243,190,218,.55) 0 12%,transparent 34%),
+    radial-gradient(ellipse at 97% 74%,rgba(243,190,218,.52) 0 13%,transparent 35%),
+    linear-gradient(180deg,#dcecf8 0%,#f8e9f1 25%,#f4d9e8 100%)!important;
+  background-attachment:fixed!important;
+}
+:root[data-md-palette=nature] body:not(.app-page) .duo-card,
+:root[data-md-palette=nature] body:not(.app-page) .md-contact-zone{
+  background:rgba(255,244,249,.88)!important;
+  border-color:#e7b5cf!important;
+  color:#55243f!important;
+}
+:root[data-md-palette=nature] body:not(.app-page) .duo-card h2,
+:root[data-md-palette=nature] body:not(.app-page) .md-contact-zone h2,
+:root[data-md-palette=nature] body:not(.app-page) .duo-item b{
+  color:#70264e!important;
+}
+:root[data-md-palette=nature] body:not(.app-page) .duo-btn,
+:root[data-md-palette=nature] body:not(.app-page) .cta .primary,
+:root[data-md-palette=nature] body:not(.app-page) .closing .primary{
+  background:linear-gradient(135deg,#a72f70,#c04a88)!important;
+  color:#fff!important;border-color:#92275f!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-md-palette=nature] body{background-attachment:scroll!important}
+}
