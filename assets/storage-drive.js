@@ -110,8 +110,9 @@ export async function catalogFileId(path,user){
 export async function uploadStoredVerified(path,file,source=db,onProgress=()=>{}){
  if(!uid||!String(path).startsWith(uid+'/'))throw Error('Chemin de stockage non autorisé');
  const bucket=source.storage.from('files');
- // Standard upload for small files; resumable TUS chunks for files over 6 MB.
- if(file.size>6*1048576&&window.tus?.Upload){
+ // Supabase's documented optimum: standard multipart up to 6 MB, TUS above 6 MB.
+ if(file.size>6*1048576){
+  if(!window.tus?.Upload)throw Error('Le module de transfert des gros fichiers est indisponible. Rechargez la page puis réessayez.');
   const {data:session,error:sessionError}=await source.auth.getSession();
   if(sessionError||!session?.session?.access_token)throw sessionError||Error('Session expirée : reconnectez-vous.');
   const endpoint='https://aosyeewlrzibqaklhcxp.storage.supabase.co/storage/v1/upload/resumable';
