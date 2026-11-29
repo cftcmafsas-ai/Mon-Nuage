@@ -41,7 +41,7 @@
     opener.type="button";opener.className="music-float";opener.textContent="♫";
     opener.setAttribute("aria-label","Ouvrir Mon Espace Musique");
     opener.setAttribute("aria-haspopup","dialog");opener.setAttribute("aria-controls","music-modal");opener.setAttribute("aria-expanded","false");
-    if(!opener.isConnected)document.body.appendChild(opener);
+    if(!opener.isConnected){var floatingActions=document.getElementById("home-floating-actions");if(floatingActions)floatingActions.appendChild(opener);else document.body.appendChild(opener);}else{var sharedActions=document.getElementById("home-floating-actions");if(sharedActions&&opener.parentNode!==sharedActions)sharedActions.appendChild(opener);}
 
     var modal=document.createElement("div");
     modal.id="music-modal";modal.className="music-modal";modal.hidden=true;
