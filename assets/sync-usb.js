@@ -1,4 +1,4 @@
-import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=upload-speed2';
+import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=content26';
 
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 const {data:auth,error:authError}=await db.auth.getUser();
