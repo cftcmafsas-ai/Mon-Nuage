@@ -435,11 +435,11 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:600px){.shell{padding:12px 11px 32px}.top{padding:11px}.control-shell{min-height:0}.control-rail{padding:15px 12px}.rail-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-links a{font-size:12px;padding:9px 8px}.command-bar{align-items:flex-start;flex-direction:column}.command-actions{width:100%;flex-wrap:wrap}.command-hero{padding:24px 20px;min-height:0}.hero-copy h1{font-size:34px}.hero-kpis{gap:7px}.hero-kpi{min-width:0;flex:1}.holo-stage{height:205px}.holo-core{width:130px;height:130px}.holo-orbit{width:180px;height:180px}.holo-orbit.two{width:220px;height:220px}#cloud-shortcuts{grid-template-columns:1fr}.dash-widget,.dash-widget.wide,.dash-widget.full{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"></head>
+<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261129-2"></head>
 <body>
 <main class="shell">
 <header class="top">
- <div class="brand"><img class="brand-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"><div><strong>Mon Nuage</strong><small>Votre univers personnel de stockage céleste</small></div></div>
+ <div class="brand"><div class="brand-cloud-mark" aria-hidden="true">☁</div><div><strong>Mon Nuage</strong><small>Votre univers personnel de stockage céleste</small></div></div>
  <div class="profile">Votre espace privé · Accès sécurisé</div>
 </header>
 <section class="control-shell" id="cockpit">
@@ -459,10 +459,10 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
  <div class="control-main">
   <div class="command-bar"><div><small>Mon Nuage / Centre de votre univers</small><strong>Bienvenue dans votre espace de stockage</strong></div><div class="command-actions"><a class="cockpit-btn secondary" href="login.html" style="text-decoration:none">Se connecter</a><a class="cockpit-btn" href="signup.html" style="text-decoration:none">Créer mon espace ↗</a></div></div>
   <section class="command-hero">
-   <div class="hero-copy"><div class="eyebrow">Un univers céleste pour vos souvenirs</div><h1>Bienvenue dans<br>votre nuage.</h1><p>Un véritable univers de stockage dans les nuages : un espace lumineux pour retrouver vos fichiers, organiser vos dossiers et garder vos souvenirs à portée de main.</p>
+   <div class="hero-copy"><div class="seven-planets" aria-hidden="true"><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i><i class="planet p4"></i><i class="planet p5"></i><i class="planet p6"></i><i class="planet p7"></i></div><div class="eyebrow">Espace céleste · Nuages lumineux · Navigation immersive</div><h1>Véritable univers de stockage dans les nuages</h1><p>Un véritable univers de stockage dans les nuages : un espace lumineux pour retrouver vos fichiers, organiser vos dossiers et garder vos souvenirs à portée de main.</p>
     <div class="hero-kpis"><div class="hero-kpi"><strong>☁</strong><span>Un espace à vous</span></div><div class="hero-kpi"><strong>∞</strong><span>Vos souvenirs réunis</span></div><div class="hero-kpi"><strong>✧</strong><span>Accessible partout</span></div></div>
    </div>
-   <div class="holo-stage" aria-label="Nuage lumineux en suspension"><div class="holo-orbit"></div><div class="holo-orbit two"></div><div class="holo-core"><span class="core-mark">☁</span></div><i class="holo-point"></i><div class="holo-caption">Votre univers personnel</div></div>
+   <div class="holo-stage cloud-photo-stage" aria-label="Votre nuage lumineux"><img class="cloud-photo-main" src="https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG" alt="Nuage lumineux de Mon Nuage"><div class="holo-orbit"></div><div class="holo-orbit two"></div><div class="holo-caption">Votre univers personnel</div></div>
   </section>
   <section class="dash-grid" aria-label="Les espaces de Mon Nuage">
    <article class="dash-widget wide"><div class="widget-head"><span>Votre bibliothèque céleste</span><div class="widget-symbol">☁</div></div><div class="widget-number">Tout est à sa place</div><div class="widget-desc">Un espace unique pour vos photos, documents, vidéos, musiques et fichiers personnels.</div></article>
@@ -479,15 +479,17 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 <section class="panel" id="accueil" style="margin-top:18px">
  <h2>Un espace qui vous ressemble</h2><p>Mon Nuage rassemble vos fichiers, documents et photos dans un espace de stockage en ligne. Retrouvez vos fichiers partout où vous êtes, sans avoir besoin d'emporter votre clé SSD avec vous. La sauvegarde sur une clé SSD externe, pour une double protection, est prévue pour 2027.</p>
 </section>
-<section class="panel" style="margin-top:16px">
+<section class="panel storage-universe" id="univers-stockage" style="margin-top:16px">
  <h2>Tout votre univers, organisé simplement</h2>
  <div class="employee-grid">
+  <div class="employee-item floating-folder-card"><strong>▰ Dossiers flottants</strong><span>Vos dossiers prennent place dans un univers en suspension, avec profondeur et lumière.</span></div>
   <div class="employee-item"><strong>☁ Vos fichiers</strong><span>Un espace pour conserver vos documents, photos, vidéos et musiques.</span></div>
   <div class="employee-item"><strong>▰ Vos dossiers</strong><span>Des dossiers visuels et flottants pour organiser vos contenus naturellement.</span></div>
   <div class="employee-item"><strong>✧ Vos collections</strong><span>Rassemblez vos souvenirs et retrouvez-les plus facilement.</span></div>
   <div class="employee-item"><strong>♙ Vos contacts</strong><span>Reliez vos personnes et vos souvenirs dans un même univers.</span></div>
  </div>
 </section>
+<section class="contact-zone" id="contact"><div><span class="contact-kicker">Restons en lien</span><h2>Un renseignement ? Besoin d’aide ?</h2><p>Retrouvez votre espace Contacts et vos informations de contact.</p></div><a href="contacts.html" class="contact-cta">Ouvrir mes contacts ↗</a></section>
 <footer class="footer">Mon Nuage · Votre espace de stockage dans les nuages</footer>
 </main>
 </body>
