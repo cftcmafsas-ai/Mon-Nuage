@@ -57,14 +57,14 @@ if(root){
     status.textContent=rows.length+' fichier(s) provisoire(s), '+fmt(total)+'. Ces fichiers restent dans ce navigateur et ne sont pas synchronisés.'+quota;
    }catch(error){status.textContent='Stockage local indisponible : '+error.message;}
   }
-  let activeTransfers=0;const transferWaiters=[];
+  let activeTransfers=0;const transferWaiters=[];\n  function localTransferLimit(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(12,Number(p.localUploads)||8));}catch{return 8;}}
   async function acquireTransferSlot(){
-   if(activeTransfers<4){activeTransfers++;return;}
+   if(activeTransfers<localTransferLimit()){activeTransfers++;return;}
    await new Promise(resolve=>transferWaiters.push(resolve));
   }
   function releaseTransferSlot(){const next=transferWaiters.shift();if(next)next();else activeTransfers--;}
   async function transfer(item,control){
-   control.disabled=true;await acquireTransferSlot();status.textContent='Transfert de « '+item.name+' » vers Mon Nuage… ('+activeTransfers+'/4)';
+   control.disabled=true;await acquireTransferSlot();status.textContent='Transfert de « '+item.name+' » vers Mon Nuage… ('+activeTransfers+'/'+localTransferLimit()+')';
    try{
     const path=user.id+'/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
     const existing=await client.from('files').select('id,storage_path').eq('id',id).eq('user_id',user.id).maybeSingle();
