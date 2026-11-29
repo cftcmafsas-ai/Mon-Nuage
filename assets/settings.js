@@ -64,3 +64,21 @@ if(analysisRoot){
  const timeout=make('label','Délai maximal du moteur photo');timeout.className='md-setting-select';const select=make('select');[35,60,120].forEach(n=>{const o=make('option',n+' secondes');o.value=String(n);select.append(o);});select.value=localStorage.getItem('photo-engine-timeout')||'35';select.addEventListener('change',()=>{localStorage.setItem('photo-engine-timeout',select.value);$('analysis-settings-status').textContent='Délai enregistré.';});timeout.append(select);analysisRoot.append(timeout);
  const review=make('label');review.className='md-setting-check md-setting-block';const box=make('input');box.type='checkbox';box.checked=localStorage.getItem('vcard-review-default')!=='no';box.addEventListener('change',()=>{localStorage.setItem('vcard-review-default',box.checked?'yes':'no');$('analysis-settings-status').textContent='Préférence d’import enregistrée.';});review.append(box,make('span','Afficher un récapitulatif avant l’import des contacts'));analysisRoot.append(review);
 }
+
+const transferRoot=$('transfer-options-controls');
+if(transferRoot){
+ const key='transfer-options-v1:'+user.id;
+ let transfer={uploads:8,localUploads:8};
+ try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
+ const addSelect=(id,title,field,options,help)=>{
+  const label=make('label',title);label.className='md-setting-select';
+  const select=make('select');select.id=id;
+  options.forEach(n=>{const option=make('option',n+' transferts simultanés');option.value=String(n);select.append(option);});
+  select.value=String(transfer[field]);if(!options.includes(Number(select.value)))select.value=String(options[options.length-1]);
+  select.addEventListener('change',()=>{transfer[field]=Number(select.value);try{localStorage.setItem(key,JSON.stringify(transfer));$('transfer-settings-status').textContent='Réglages enregistrés sur cet appareil.';}catch{$('transfer-settings-status').textContent='Impossible d’enregistrer ces réglages.';}});
+  label.append(select);transferRoot.append(label);
+  if(help){const p=make('p',help);p.className='md-settings-help';transferRoot.append(p);}
+ };
+ addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,6,8,10,12],'Valeur initiale : 8. Tu peux monter jusqu’à 12 pendant les essais.');
+ addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,6,8,10,12],'Valeur initiale : 8. Le nombre choisi s’applique à la file de transferts locaux.');
+}
