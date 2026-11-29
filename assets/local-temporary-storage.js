@@ -57,8 +57,14 @@ if(root){
     status.textContent=rows.length+' fichier(s) provisoire(s), '+fmt(total)+'. Ces fichiers restent dans ce navigateur et ne sont pas synchronisés.'+quota;
    }catch(error){status.textContent='Stockage local indisponible : '+error.message;}
   }
+  let activeTransfers=0;const transferWaiters=[];
+  async function acquireTransferSlot(){
+   if(activeTransfers<4){activeTransfers++;return;}
+   await new Promise(resolve=>transferWaiters.push(resolve));
+  }
+  function releaseTransferSlot(){const next=transferWaiters.shift();if(next)next();else activeTransfers--;}
   async function transfer(item,control){
-   control.disabled=true;status.textContent='Transfert de « '+item.name+' » vers Mon Nuage…';
+   control.disabled=true;await acquireTransferSlot();status.textContent='Transfert de « '+item.name+' » vers Mon Nuage… ('+activeTransfers+'/4)';
    try{
     const path=user.id+'/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
     const existing=await client.from('files').select('id,storage_path').eq('id',id).eq('user_id',user.id).maybeSingle();
@@ -74,6 +80,7 @@ if(root){
     status.textContent='« '+item.name+' » est maintenant enregistré dans Mon Nuage. La copie provisoire locale a été retirée après vérification.';
     await refresh();
    }catch(error){status.textContent='Transfert non terminé : '+error.message+'. Le fichier provisoire est conservé sur cet appareil.';control.disabled=false;}
+   finally{releaseTransferSlot();}
   }
   choose.addEventListener('click',()=>input.click());
   input.addEventListener('change',async()=>{
