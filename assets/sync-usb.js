@@ -46,11 +46,11 @@ if(root){
    if(toCloud.checked){
     const candidates=local.filter(item=>{const existing=cloudByName.get(item.file.name);if(existing){skipped++;return false;}if(!item.file.size){skipped++;return false;}return true;});
     let finished=0,doneBytes=0;const totalBytes=candidates.reduce((n,item)=>n+item.file.size,0),progress=new Map();
-    const updateUploadStatus=()=>{const active=[...progress.entries()].map(([name,value])=>name+' '+value+'%').slice(0,2).join(' · ');const pct=totalBytes?Math.min(100,Math.round(doneBytes/totalBytes*100)):100;say('Clé USB → Mon Nuage : '+finished+'/'+candidates.length+' fichier(s), '+pct+' %'+(active?' — '+active:''));};
+    const updateUploadStatus=()=>{const active=[...progress.entries()].map(([name,value])=>name+' '+Math.round(value.sent/Math.max(1,value.total)*100)+'%').slice(0,2).join(' · ');const currentBytes=doneBytes+[...progress.values()].reduce((n,value)=>n+value.sent,0);const pct=totalBytes?Math.min(100,Math.round(currentBytes/totalBytes*100)):100;say('Clé USB → Mon Nuage : '+finished+'/'+candidates.length+' fichier(s), '+pct+' %'+(active?' — '+active:''));};
     await runPool(candidates,transferLimit('uploads'),async item=>{
      const id=crypto.randomUUID(),path=user.id+'/'+id+'-'+safeName(item.file.name);let uploaded=false;
      try{
-      await uploadStoredVerified(path,item.file,db,(sentBytes,total)=>{progress.set(item.file.name,Math.round(sentBytes/Math.max(1,total)*100));updateUploadStatus();});
+      await uploadStoredVerified(path,item.file,db,(sentBytes,total)=>{progress.set(item.file.name,{sent:sentBytes,total});updateUploadStatus();});
       uploaded=true;
       const row={id,user_id:user.id,name:item.file.name,type:kind(item.file),size:item.file.size,mime_type:item.file.type||null,storage_path:path,folder:'',tags:[],is_favorite:false};
       const saved=await db.from('files').insert(row);if(saved.error)throw saved.error;
