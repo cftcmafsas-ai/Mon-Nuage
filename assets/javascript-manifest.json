@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-29-local-temporary-storage",
+  "release": "2026-11-29-upload-speed-popup-alignment",
   "scripts": [
     "assets/add.js",
     "assets/app.js",
