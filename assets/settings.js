@@ -1,4 +1,4 @@
-import {requireMonNuageUser,centralAuth} from './central-auth.js?v=2';
+import {requireMonNuageUser,centralAuth} from './central-auth.js?v=6';
 const supabase=centralAuth;
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
