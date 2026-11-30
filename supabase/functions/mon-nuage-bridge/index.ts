@@ -1,10 +1,12 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const CENTRAL_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
 const CENTRAL_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
-const cors={"Access-Control-Allow-Origin":"https://mon-nuage.rodolphetorrestorido.com","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, prefer, range","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"};
+const allowedOrigins=new Set(["https://mon-nuage.rodolphetorrestorido.com","https://mon-administration.rodolphetorrestorido.com"]);
+let responseOrigin="https://mon-nuage.rodolphetorrestorido.com";
+const cors=()=>({"Access-Control-Allow-Origin":responseOrigin,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, prefer, range","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
 const tables=new Set(["files","folders","photo_contacts","photo_collections","photo_collection_items","photo_collection_exclusions","profiles","settings","site_color_preferences","mem_profiles","mem_tracks","mem_playlists","mem_playlist_tracks","mem_access_codes"]);
 const owner={files:"user_id",folders:"user_id",photo_contacts:"user_id",photo_collections:"user_id",photo_collection_items:"user_id",photo_collection_exclusions:"user_id",profiles:"id",settings:"user_id",site_color_preferences:"user_id",mem_profiles:"user_id",mem_tracks:"user_id",mem_playlists:"user_id",mem_playlist_tracks:"user_id",mem_access_codes:"user_id"};
-const out=(x,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,"Content-Type":"application/json"}});
+const out=(x,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors(),"Content-Type":"application/json"}});
 function swap(x,a,b){if(typeof x==="string")return x.split(a).join(b);if(Array.isArray(x))return x.map(v=>swap(v,a,b));if(x&&typeof x==="object")return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,swap(v,a,b)]));return x;}
 function randomPassword(){const bytes=crypto.getRandomValues(new Uint8Array(48));return Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")+"aA9!";}
 async function findOrProvisionLegacyUser(admin,centralUser){
@@ -32,9 +34,9 @@ async function findOrProvisionLegacyUser(admin,centralUser){
  return {error:"Unable to provision the Mon Nuage account",status:503};
 }
 Deno.serve(async req=>{
- if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ const origin=req.headers.get("Origin")||"";if(origin&& !allowedOrigins.has(origin))return out({error:"Origin denied"},403);if(origin)responseOrigin=origin;\n if(req.method==="OPTIONS")return new Response("ok",{headers:cors()});
  if(req.method!=="POST")return out({error:"Method not allowed"},405);
- if(req.headers.get("Origin")&&req.headers.get("Origin")!=="https://mon-nuage.rodolphetorrestorido.com")return out({error:"Origin denied"},403);
+ 
  const token=(req.headers.get("Authorization")||"").match(/^Bearer\s+(.+)$/i)?.[1];if(!token)return out({error:"Mon Univers login required"},401);
  try{
   const central=createClient(CENTRAL_URL,CENTRAL_KEY,{auth:{persistSession:false,autoRefreshToken:false},global:{headers:{Authorization:"Bearer "+token}}});
