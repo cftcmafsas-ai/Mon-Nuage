@@ -1,4 +1,4 @@
-import {requireMonNuageUser} from './central-auth.js?v=2';
+import {requireMonNuageUser} from './central-auth.js?v=3';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,storageAccessState,catalogFileId,uploadStoredVerified} from './storage-drive.js?v=upload-speed1';
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 const ud={user:await requireMonNuageUser()};
