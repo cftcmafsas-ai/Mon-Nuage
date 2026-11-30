@@ -1,6 +1,7 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {readAllRows} from './read-all.js?v=refresh22';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const {data:auth}=await db.auth.getUser();if(!auth.user)throw Error('Connexion requise');
 const uid=auth.user.id;
 const panel=document.createElement('section');panel.className='panel';
