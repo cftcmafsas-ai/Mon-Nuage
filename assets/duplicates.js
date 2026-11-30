@@ -1,7 +1,8 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser} from './central-auth.js?v=1';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const currentUser=await requireMonNuageUser();const uid=currentUser.id,$=id=>document.getElementById(id),key='duplicate-hashes-v1:'+uid;let cache={};try{cache=JSON.parse(localStorage.getItem(key))||{};}catch{}let stopped=false,busy=false,groups=[],failures=[],scanController;
 function boundedRead(task, parent, milliseconds=20000){
  const controller=new AbortController();
