@@ -1,5 +1,6 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser,centralAuth} from './central-auth.js?v=2';
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const supabase=centralAuth;
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
 $('name').value=user.user_metadata?.name||'';
