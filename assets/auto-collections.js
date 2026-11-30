@@ -7,6 +7,7 @@ const displayError = error => {
 import {centralAuth,requireMonNuageUser} from './central-auth.js?v=6';
 import {storageLink,bindMedia,fileUrl,copyStored,removeStored,ensureStorageAccess} from './central-storage.js?v=6';
 import {readAllRows} from './read-all.js?v=refresh22';
+import {loadCentralPreferences,saveCentralPreference} from './central-preferences.js?v=1';
 const db=centralAuth;
 const user=await requireMonNuageUser();
 const uid=user.id;
@@ -14,11 +15,11 @@ const panel=document.createElement('section');panel.className='panel';
 const title=document.createElement('h2');title.textContent='Classement automatique';
 const info=document.createElement('p');info.textContent='Analyse sur cet appareil. Le premier lancement télécharge un modèle volumineux depuis Hugging Face via une bibliothèque chargée depuis jsDelivr. Gardez cette page ouverte. Les catégories proposées peuvent être erronées ; les cas incertains restent non classés. Catégories : animaux, paysages, documents, cuisine, bâtiments et véhicules. Plusieurs thèmes peuvent être proposés depuis l’image entière et deux zones. Les résultats ne sont pas exhaustifs ; le score interne est indicatif. Aucun regroupement par visage ni suppression.';
 const button=document.createElement('button');button.className='btn primary';button.textContent='Analyser les photos non traitées';
-const label=document.createElement('label');const toggle=document.createElement('input');toggle.type='checkbox';toggle.style.minWidth='auto';const key='autoCollections:'+uid;toggle.checked=localStorage.getItem(key)==='yes';label.append(toggle,document.createTextNode(' Analyser à l’ouverture de cette page sur cet appareil'));
+const label=document.createElement('label');const toggle=document.createElement('input');toggle.type='checkbox';toggle.style.minWidth='auto';const key='autoCollections:'+uid;let centralPrefs=await loadCentralPreferences();toggle.checked=centralPrefs[key]==='yes';const oldAuto=localStorage.getItem(key);if(!Object.prototype.hasOwnProperty.call(centralPrefs,key)&&oldAuto!==null){await saveCentralPreference(key,oldAuto==='yes'?'yes':'no');centralPrefs[key]=oldAuto==='yes'?'yes':'no';localStorage.removeItem(key);toggle.checked=centralPrefs[key]==='yes';}label.append(toggle,document.createTextNode(' Analyser à l’ouverture de cette page sur cet appareil'));
 const status=document.createElement('p');status.setAttribute('role','status');
 const refresh=document.createElement('a');refresh.href='collections.html';refresh.className='btn';refresh.textContent='Actualiser les collections';refresh.hidden=true;
 panel.append(title,info,label,button,status,refresh);document.querySelector('main').prepend(panel);
-toggle.onchange=()=>localStorage.setItem(key,toggle.checked?'yes':'no');
+toggle.onchange=async()=>{toggle.disabled=true;try{await saveCentralPreference(key,toggle.checked?'yes':'no');centralPrefs[key]=toggle.checked?'yes':'no';}catch(e){toggle.checked=centralPrefs[key]==='yes';status.textContent='Réglage non enregistré dans Mon Univers : '+displayError(e);}finally{toggle.disabled=false;}};
 let classifier,busy=false,stopRequested=false;const stop=document.createElement('button');stop.type='button';stop.className='btn';stop.textContent='Arrêter après l’étape en cours';stop.disabled=true;stop.onclick=()=>{stopRequested=true;stop.disabled=true;status.textContent='Arrêt demandé ; fin de l’étape en cours…';};button.after(stop);const marker='auto-scene-v3';
 function checked(r){if(r.error)throw r.error;return r.data;}
 async function album(kind,name){const list=checked(await db.from('photo_collections').select('id').eq('user_id',uid).eq('kind',kind).eq('name',name).order('created_at').limit(1));if(list.length)return list[0].id;return checked(await db.from('photo_collections').insert({user_id:uid,kind,name}).select('id').single()).id;}
