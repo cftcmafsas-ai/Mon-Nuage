@@ -1,4 +1,4 @@
-import { centralAuth, requireMonNuageUser } from './central-auth.js?v=5';
+import { centralAuth, requireMonNuageUser } from './central-auth.js?v=6';
 
 const labels = {
   admin: 'Administrateur',
