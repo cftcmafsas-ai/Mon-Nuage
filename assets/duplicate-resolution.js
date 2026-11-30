@@ -47,7 +47,7 @@ export function openDuplicateResolution({db,items,type,onDone,onKeepSeparate}){
  status.textContent=photo?result.deleted_count+' copie(s) retirée(s). Associations conservées.'+storageWarning:result.merged_count+' fiche(s) réunie(s). Les anciennes coordonnées restent dans les informations complémentaires.';
  submit.hidden=true;back.hidden=true;
  try{await onDone?.({...result,removed_ids:removed.map(x=>x.id)});if(!photo){dialog.close();dialog.remove();}}catch(e){status.textContent+=' Actualisation de la liste à refaire : '+displayError(e);}
- }catch(e){status.textContent=(committed?'Le regroupement a été enregistré ; ne le relancez pas sans actualiser. ':'Opération non confirmée. Actualisez les résultats avant toute nouvelle tentative. ')+e.message;submit.hidden=true;back.hidden=true;}
+ }catch(e){status.textContent=(committed?'Le regroupement a été enregistré ; ne le relancez pas sans actualiser. ':'Opération non confirmée. Actualisez les résultats avant toute nouvelle tentative. ')+displayError(e);submit.hidden=true;back.hidden=true;}
  finally{busy=false;close.disabled=false;close.textContent='Fermer';}
  };
  const cancelSelection=make('button','Annuler la sélection');cancelSelection.type='button';cancelSelection.className='btn';cancelSelection.onclick=()=>{if(busy)return;checked.clear();refresh();};const actions=make('div');actions.style.cssText='display:grid;grid-template-columns:1fr;gap:12px;width:100%';actions.append(keepAll,submit,back,cancelSelection,close);for(const button of [keepAll,submit,back,cancelSelection,close])button.style.cssText='display:block;width:100%;margin:0;white-space:normal';dialog.append(title,intro,grid,summary,status,actions);document.body.append(dialog);refresh();dialog.showModal();
