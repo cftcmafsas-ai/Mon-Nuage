@@ -2,7 +2,7 @@ import {requireMonNuageUser} from './central-auth.js?v=1';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:auth}=await db.auth.getUser();if(!auth.user){location.replace('login.html');throw Error('Connexion requise');}
+const currentUser=await requireMonNuageUser();
 const uid=auth.user.id;
 const autoKey='auto-contact-duplicates:'+uid;
 const decisionsKey='contact-duplicate-decisions-v1:'+uid;let dismissed=new Set();
