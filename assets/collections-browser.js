@@ -1,8 +1,9 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser} from './central-auth.js?v=3';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {readContacts} from './contact-retry.js?v=refresh22';
 import {readAllRows} from './read-all.js?v=refresh22';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const currentUser=await requireMonNuageUser();const uid=currentUser.id;
 const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
 const ok=result=>{if(result.error)throw result.error;return result.data;};
