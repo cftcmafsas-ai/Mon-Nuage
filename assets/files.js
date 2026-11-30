@@ -1,6 +1,6 @@
 import {requireMonNuageUser,centralAuth} from './central-auth.js?v=6';
 import {attachDocumentTools} from './document-local.js?v=documents23';
-import {storageLink,bindMedia,fileUrl,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=6';
+import {storageLink,bindMedia,fileUrl,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './central-storage.js?v=6';
 function escapeHtml(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;');}
 import {readAllRows} from './read-all.js?v=refresh22';
 
