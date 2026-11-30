@@ -1,8 +1,9 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser} from './central-auth.js?v=1';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {readAllRows} from './read-all.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const currentUser=await requireMonNuageUser();const uid=currentUser.id,key='private-face-groups-v1:'+uid;
 let state={groups:[],done:[]};try{state=JSON.parse(localStorage.getItem(key))||state;}catch{}if(!Array.isArray(state.groups)||!Array.isArray(state.done))state={groups:[],done:[]};state.groups=state.groups.filter(group=>group&&typeof group.id==='string'&&Array.isArray(group.embedding)&&group.embedding.length>0&&group.embedding.every(Number.isFinite));state.done=state.done.filter(id=>typeof id==='string');
 let human,busy=false,stopRequested=false;const stop=n('button','Arrêter après l’étape en cours');stop.type='button';stop.className='btn';stop.disabled=true;stop.onclick=()=>{stopRequested=true;stop.disabled=true;note.textContent='Arrêt demandé ; fin de l’étape en cours…';};
