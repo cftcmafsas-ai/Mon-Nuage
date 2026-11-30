@@ -1,3 +1,4 @@
+import {requireMonNuageUser} from './central-auth.js?v=1';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {installVcardSync} from './vcard-sync.js?v=refresh22';
 import {readAllRows} from './read-all.js?v=refresh22';
