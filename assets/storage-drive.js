@@ -1,6 +1,7 @@
+import {centralAuth} from './central-auth.js?v=3';
 const CLIENT='991801802842-2r9qtp5bbc3geu2mtpk0oegii50jp6bd.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.file';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const auth=await db.auth.getUser();
 const uid=auth.data.user?.id;
 let token='',expires=0,client,connecting=false,indexing=false,epoch=0;
