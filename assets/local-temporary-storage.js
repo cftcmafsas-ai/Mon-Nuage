@@ -1,5 +1,5 @@
-import {centralAuth,requireMonNuageUser} from './central-auth.js?v=5';
-import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=upload-speed1';
+import {centralAuth,requireMonNuageUser} from './central-auth.js?v=6';
+import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=6';
 
 const root=document.getElementById('local-temporary-storage');
 if(root){
