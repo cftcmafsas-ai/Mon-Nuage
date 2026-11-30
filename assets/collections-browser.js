@@ -1,4 +1,4 @@
-import {requireMonNuageUser} from './central-auth.js?v=2';
+import {requireMonNuageUser} from './central-auth.js?v=3';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {readContacts} from './contact-retry.js?v=refresh22';
 import {readAllRows} from './read-all.js?v=refresh22';
