@@ -1,5 +1,5 @@
-import {centralAuth,requireMonNuageUser} from './central-auth.js?v=5';
-import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
+import {centralAuth,requireMonNuageUser} from './central-auth.js?v=6';
+import {storageLink,bindMedia,fileUrl,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=6';
 import {readAllRows} from './read-all.js?v=refresh22';
 const db=centralAuth;
 const user=await requireMonNuageUser();
