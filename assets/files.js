@@ -1,4 +1,4 @@
-import {requireMonNuageUser} from './central-auth.js?v=3';
+import {requireMonNuageUser,centralAuth} from './central-auth.js?v=3';
 import {attachDocumentTools} from './document-local.js?v=documents23';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=content24';
 function escapeHtml(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;');}
@@ -36,7 +36,7 @@ async function appDialog(message, initial, ask) {
 }
 const appPrompt = (message, initial) => appDialog(message, initial, false);
 const appConfirm = message => appDialog(message, '', true);
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const supabase=centralAuth;
 let user,current='',folders=[],files=[],filter='all',selected=new Set(),view=(localStorage.getItem('fileView')||'grid'),sort='date',q=new URLSearchParams(location.search).get('q')||'';
 let clip=null;try{const saved=JSON.parse(localStorage.getItem('clip')||'null');if(saved&&Array.isArray(saved.ids)&&['copy','cut'].includes(saved.mode))clip={mode:saved.mode,ids:saved.ids.filter(id=>typeof id==='string')};}catch{localStorage.removeItem('clip');}
 user=await requireMonNuageUser();
