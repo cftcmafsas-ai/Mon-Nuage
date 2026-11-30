@@ -6,7 +6,7 @@ const displayError = error => {
 };
 import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser} from './central-auth.js?v=1';
-import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
+import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh23';
 import {readContacts} from './contact-retry.js?v=refresh22';
 const db=centralAuth;
 const currentUser=await requireMonNuageUser();
