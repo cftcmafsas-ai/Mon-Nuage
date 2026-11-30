@@ -4,7 +4,7 @@ import {installVcardSync} from './vcard-sync.js?v=refresh22';
 import {readAllRows} from './read-all.js?v=refresh22';
 import {readContacts,storeContact} from './contact-retry.js?v=refresh22';
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:auth}=await db.auth.getUser();if(!auth.user)throw Error('Connexion requise');const uid=auth.user.id;
+const currentUser=await requireMonNuageUser();const uid=currentUser.id;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 function ok(r){if(r.error)throw r.error;return r.data;}
 const section=el('section');section.className='panel';section.id='photo-names';section.append(el('h2','Photos et noms'),el('p','Ouvrez une photo pour lui associer une ou plusieurs personnes, une à la fois. Cette association ne dessine pas de cadre sur les visages et ne lance pas la reconnaissance automatique.'));
