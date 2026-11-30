@@ -85,6 +85,56 @@ export async function catalogFileId(path, userId = uid) {
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(userId + ':' + path))), x => x.toString(16).padStart(2, '0')).join('');
   return hash.slice(0,8)+'-'+hash.slice(8,12)+'-4'+hash.slice(13,16)+'-8'+hash.slice(17,20)+'-'+hash.slice(20,32);
 }
+export async function catalogMonNuageFile(file, path, size, source = db) {
+  assertOwnedPath(path);
+  if (!file || !file.name) throw new Error('Informations du fichier manquantes pour l’index central.');
+  const found = await source.from('storage_file_index')
+    .select('id')
+    .eq('owner_id', uid)
+    .eq('app_slug', 'mon-nuage')
+    .eq('canonical_path', path)
+    .maybeSingle();
+  if (found.error) throw found.error;
+  let fileId = found.data?.id;
+  if (!fileId) {
+    const inserted = await source.from('storage_file_index').insert({
+      owner_id: uid,
+      app_slug: 'mon-nuage',
+      canonical_path: path,
+      file_name: file.name,
+      mime_type: file.type || null,
+      size_bytes: Number(size) || 0,
+      modified_at: file.lastModified ? new Date(file.lastModified).toISOString() : null,
+      metadata: { source: 'mon-nuage', mon_nuage_file_id: String(file.id || '') }
+    }).select('id').single();
+    if (inserted.error) throw inserted.error;
+    fileId = inserted.data.id;
+  }
+  const replica = await source.from('storage_file_replicas')
+    .select('id,replica_status')
+    .eq('owner_id', uid)
+    .eq('file_id', fileId)
+    .eq('target', 'cloud')
+    .eq('bucket_id', bucket)
+    .eq('object_path', path)
+    .limit(1)
+    .maybeSingle();
+  if (replica.error) throw replica.error;
+  const payload = {
+    owner_id: uid,
+    file_id: fileId,
+    target: 'cloud',
+    bucket_id: bucket,
+    object_path: path,
+    size_bytes: Number(size) || 0,
+    replica_status: replica.data?.replica_status === 'verified' ? 'verified' : 'pending'
+  };
+  const saved = replica.data
+    ? await source.from('storage_file_replicas').update(payload).eq('id', replica.data.id).eq('owner_id', uid)
+    : await source.from('storage_file_replicas').insert(payload);
+  if (saved.error) throw saved.error;
+  return { fileId, replicaStatus: payload.replica_status };
+}
 export async function uploadStoredVerified(path, file, source = db, onProgress = () => {}) {
   assertOwnedPath(path);
   if (!file || file.size === 0) throw new Error('Fichier vide : aucun envoi effectué.');
