@@ -1,3 +1,4 @@
+import {requireMonNuageUser} from './central-auth.js?v=1';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
