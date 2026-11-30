@@ -1,13 +1,13 @@
-import {requireMonNuageUser} from './central-auth.js?v=1';
+import {requireMonNuageUser,centralAuth} from './central-auth.js?v=2';
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
 $('name').value=user.user_metadata?.name||'';
 $('email').value=user.email||'';
 if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';$('theme').textContent='Désactiver';}
-$('save').addEventListener('click',async()=>{const {error}=await supabase.auth.updateUser({data:{name:$('name').value.trim()}});$('message').textContent=error?'Enregistrement impossible : '+error.message:'Profil enregistré.';});
+$('save').addEventListener('click',async()=>{const {error}=await centralAuth.auth.updateUser({data:{name:$('name').value.trim()}});$('message').textContent=error?'Enregistrement impossible : '+error.message:'Profil enregistré.';});
 $('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark){document.documentElement.dataset.theme='';localStorage.setItem('theme','light');$('theme').textContent='Activer';}else{document.documentElement.dataset.theme='dark';localStorage.setItem('theme','dark');$('theme').textContent='Désactiver';}});
-$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html';});
+$('logout').addEventListener('click',async()=>{await centralAuth.auth.signOut();location.href='index.html';});
 
 const shortcutsKey='home-shortcuts-v1:'+user.id;
 const shortcutDefaults=[
