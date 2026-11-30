@@ -1,3 +1,0 @@
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:ud}=await supabase.auth.getUser();if(!ud.user)location.href='index.html';
-document.getElementById('password-form').addEventListener('submit',async e=>{e.preventDefault();const {error}=await supabase.auth.updateUser({password:document.getElementById('password').value});document.getElementById('message').textContent=error?error.message:'Mot de passe modifié !'});
