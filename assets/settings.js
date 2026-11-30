@@ -2,14 +2,39 @@ import {requireMonNuageUser,centralAuth} from './central-auth.js?v=6';
 const supabase=centralAuth;
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
+const preferenceCache=new Map();
+async function loadPreferences(){
+ const {data,error}=await supabase.from('app_preferences').select('preference_key,value').eq('owner_id',user.id).eq('app_slug','mon-nuage');
+ if(error)throw new Error('Chargement des paramètres centraux impossible : '+error.message);
+ (data||[]).forEach(row=>preferenceCache.set(row.preference_key,row.value));
+}
+async function savePreference(key,value){
+ const {data,error}=await supabase.from('app_preferences').upsert({owner_id:user.id,app_slug:'mon-nuage',preference_key:key,value},{onConflict:'owner_id,app_slug,preference_key'}).select('id').single();
+ if(error||!data?.id)throw error||new Error('Enregistrement central non confirmé.');
+ preferenceCache.set(key,value);
+ return true;
+}
+await loadPreferences();
 $('name').value=user.user_metadata?.name||'';
 $('email').value=user.email||'';
-if(localStorage.getItem('theme')==='dark'){document.documentElement.dataset.theme='dark';$('theme').textContent='Désactiver';}
-$('save').addEventListener('click',async()=>{const {error}=await centralAuth.auth.updateUser({data:{name:$('name').value.trim()}});$('message').textContent=error?'Enregistrement impossible : '+error.message:'Profil enregistré.';});
-$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme==='dark';if(dark){document.documentElement.dataset.theme='';localStorage.setItem('theme','light');$('theme').textContent='Activer';}else{document.documentElement.dataset.theme='dark';localStorage.setItem('theme','dark');$('theme').textContent='Désactiver';}});
+if(preferenceCache.get('theme')==='dark'){document.documentElement.dataset.theme='dark';$('theme').textContent='Désactiver';}
+$('save').addEventListener('click',async()=>{
+ const {error}=await centralAuth.auth.updateUser({data:{name:$('name').value.trim()}});
+ $('message').textContent=error?'Enregistrement impossible : '+error.message:'Profil enregistré dans Mon Univers.';
+});
+$('theme').addEventListener('click',async()=>{
+ const dark=document.documentElement.dataset.theme!=='dark';
+ const status=$('theme');status.disabled=true;
+ try{
+  await savePreference('theme',dark?'dark':'light');
+  if(dark){document.documentElement.dataset.theme='dark';status.textContent='Désactiver';}
+  else{document.documentElement.dataset.theme='';status.textContent='Activer';}
+ }catch(error){$('message').textContent='Thème non enregistré : '+error.message;}
+ finally{status.disabled=false;}
+});
 $('logout').addEventListener('click',async()=>{await centralAuth.auth.signOut();location.href='index.html';});
 
-const shortcutsKey='home-shortcuts-v1:'+user.id;
+const shortcutsKey='home-shortcuts';
 const shortcutDefaults=[
  {id:'files',label:'Mes fichiers',href:'files.html'},
  {id:'collections',label:'Collections',href:'collections.html'},
@@ -17,17 +42,17 @@ const shortcutDefaults=[
  {id:'duplicates',label:'Photos en double',href:'duplicates.html'}
 ];
 let shortcuts=shortcutDefaults.map(x=>({...x,visible:true}));
-try{
- const saved=JSON.parse(localStorage.getItem(shortcutsKey));
- if(Array.isArray(saved)){
-  const byId=new Map(shortcutDefaults.map(x=>[x.id,x]));
-  const seen=new Set();
-  shortcuts=saved.filter(x=>byId.has(x.id)&&!seen.has(x.id)&&seen.add(x.id)).map(x=>({...byId.get(x.id),visible:x.visible!==false}));
-  shortcuts.push(...shortcutDefaults.filter(x=>!seen.has(x.id)).map(x=>({...x,visible:true})));
- }
-}catch{}
+const savedShortcuts=preferenceCache.get(shortcutsKey);
+if(Array.isArray(savedShortcuts)){
+ const byId=new Map(shortcutDefaults.map(x=>[x.id,x])),seen=new Set();
+ shortcuts=savedShortcuts.filter(x=>byId.has(x.id)&&!seen.has(x.id)&&seen.add(x.id)).map(x=>({...byId.get(x.id),visible:x.visible!==false}));
+ shortcuts.push(...shortcutDefaults.filter(x=>!seen.has(x.id)).map(x=>({...x,visible:true})));
+}
 const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-function saveShortcuts(){try{localStorage.setItem(shortcutsKey,JSON.stringify(shortcuts.map(({id,visible})=>({id,visible}))));$('shortcut-status').textContent='Tes raccourcis sont enregistrés sur cet appareil.';}catch{$('shortcut-status').textContent='Impossible d’enregistrer les préférences dans ce navigateur.';}}
+async function saveShortcuts(){
+ try{await savePreference(shortcutsKey,shortcuts.map(({id,visible})=>({id,visible})));$('shortcut-status').textContent='Raccourcis enregistrés dans Mon Univers.';}
+ catch(error){$('shortcut-status').textContent='Raccourcis non enregistrés : '+error.message;}
+}
 function renderShortcuts(){
  const root=$('shortcut-options');if(!root)return;root.replaceChildren();
  shortcuts.forEach((item,index)=>{
@@ -47,10 +72,12 @@ function renderShortcuts(){
 }
 renderShortcuts();
 
-const displayKey='display-options-v1:'+user.id;
-let display={stats:true,favorites:true,recent:true,view:'grid',sort:'date'};
-try{const saved=JSON.parse(localStorage.getItem(displayKey));if(saved&&typeof saved==='object')display={...display,...saved};}catch{}
-function saveDisplay(){try{localStorage.setItem(displayKey,JSON.stringify(display));$('display-options-status').textContent='Présentation enregistrée sur cet appareil.';}catch{$('display-options-status').textContent='Impossible d’enregistrer cette préférence.';}}
+const displayKey='display-options';
+let display={stats:true,favorites:true,recent:true,view:'grid',sort:'date',...(preferenceCache.get(displayKey)||{})};
+async function saveDisplay(){
+ try{await savePreference(displayKey,display);$('display-options-status').textContent='Présentation enregistrée dans Mon Univers.';}
+ catch(error){$('display-options-status').textContent='Présentation non enregistrée : '+error.message;}
+}
 const displayRoot=$('display-options-controls');
 if(displayRoot){
  const checks=[['stats','Afficher les statistiques sur l’accueil'],['favorites','Afficher les favoris sur l’accueil'],['recent','Afficher les fichiers récents sur l’accueil']];
@@ -59,20 +86,18 @@ if(displayRoot){
 }
 const transferRoot=$('transfer-options-controls');
 if(transferRoot){
- const key='transfer-options-v1:'+user.id;
- let transfer={uploads:24,localUploads:24,downloads:24};
- try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&typeof saved==='object')transfer={...transfer,...saved};}catch{}
- const migrationKey='transfer-settings-migrated-24:'+user.id;try{if(!localStorage.getItem(migrationKey)){if(Number(transfer.uploads)<16)transfer.uploads=24;if(Number(transfer.localUploads)<16)transfer.localUploads=24;if(Number(transfer.downloads)<16)transfer.downloads=24;localStorage.setItem(key,JSON.stringify(transfer));localStorage.setItem(migrationKey,'1');}}catch{}
+ const key='transfer-options';
+ let transfer={uploads:24,localUploads:24,downloads:24,...(preferenceCache.get(key)||{})};
  const addSelect=(id,title,field,options,help,unit='transferts simultanés')=>{
   const label=make('label',title);label.className='md-setting-select';
   const select=make('select');select.id=id;
   options.forEach(n=>{const option=make('option',n+' '+unit);option.value=String(n);select.append(option);});
   select.value=String(transfer[field]);if(!options.includes(Number(select.value)))select.value=String(options[options.length-1]);
-  select.addEventListener('change',()=>{transfer[field]=Number(select.value);try{localStorage.setItem(key,JSON.stringify(transfer));$('transfer-settings-status').textContent='Réglages enregistrés sur cet appareil.';}catch{$('transfer-settings-status').textContent='Impossible d’enregistrer ces réglages.';}});
+  select.addEventListener('change',async()=>{transfer[field]=Number(select.value);select.disabled=true;try{await savePreference(key,transfer);$('transfer-settings-status').textContent='Réglages enregistrés dans Mon Univers.';}catch(error){$('transfer-settings-status').textContent='Réglages non enregistrés : '+error.message;}finally{select.disabled=false;}});
   label.append(select);transferRoot.append(label);
   if(help){const p=make('p',help);p.className='md-settings-help';transferRoot.append(p);}
  };
- addSelect('upload-concurrency','Envois depuis « Ajouter »', 'uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. S’applique aux envois depuis Ajouter et à la synchronisation Clé USB → Mon Nuage.');
- addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire', 'localUploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. Plafond de test actuel : 24 transferts locaux simultanés.');
- addSelect('download-concurrency','Préparation des téléchargements groupés', 'downloads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. S’applique à la préparation des téléchargements groupés et à la copie Mon Nuage → clé USB. Le navigateur gère les téléchargements directs.','liens préparés simultanément');
+ addSelect('upload-concurrency','Envois depuis « Ajouter »','uploads',[1,2,4,8,12,16,20,24],'Valeur initiale : 24. S’applique aux envois depuis Ajouter et à la synchronisation Clé USB → Mon Nuage.');
+ addSelect('local-upload-concurrency','Transferts depuis le stockage provisoire','localUploads',[1,2,4,8,12,16,20,24],'Ces transferts provisoires seront supprimés au profit du stockage central.');
+ addSelect('download-concurrency','Préparation des téléchargements groupés','downloads',[1,2,4,8,12,16,20,24],'S’applique à la préparation des téléchargements groupés et à la copie Mon Nuage → clé USB.','liens préparés simultanément');
 }
