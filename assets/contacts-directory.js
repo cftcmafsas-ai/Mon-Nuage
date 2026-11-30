@@ -1,8 +1,8 @@
-import {requireMonNuageUser} from './central-auth.js?v=1';
+import {requireMonNuageUser,centralAuth} from './central-auth.js?v=4';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {createProfileLinksSection} from './contact-profile-links.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const currentUser=await requireMonNuageUser();const uid=currentUser.id;
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};const ok=r=>{if(r.error)throw r.error;return r.data;};
 const original=document.getElementById('contacts');const root=node('div');root.className='contact-directory';root.id='contact-directory';original.hidden=true;original.after(root);const search=node('input');search.type='search';search.placeholder='Rechercher un prénom, un nom, un email…';search.setAttribute('aria-label','Rechercher dans le carnet');const count=node('p');count.setAttribute('role','status');const grid=node('div');grid.className='contact-directory-grid';const more=node('button','Afficher davantage');more.className='btn';more.type='button';const detail=node('dialog');detail.style.cssText='width:min(900px,94vw);max-height:88vh;overflow:auto;border:0;border-radius:20px;padding:20px';detail.addEventListener('cancel',()=>{request++;detail.hidden=true;});detail.className='directory-photos';detail.hidden=true;root.append(node('h3','Votre carnet'),search,count,grid,more,detail);let contacts=[],limit=48,request=0;
