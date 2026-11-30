@@ -46,6 +46,15 @@ const supabase=centralAuth;
 let user,current='',folders=[],files=[],filter='all',selected=new Set(),view=(localStorage.getItem('fileView')||'grid'),sort='date',q=new URLSearchParams(location.search).get('q')||'';
 let clip=null;try{const saved=JSON.parse(localStorage.getItem('clip')||'null');if(saved&&Array.isArray(saved.ids)&&['copy','cut'].includes(saved.mode))clip={mode:saved.mode,ids:saved.ids.filter(id=>typeof id==='string')};}catch{localStorage.removeItem('clip');}
 user=await requireMonNuageUser();
+const centralPreferences=new Map();
+const prefResult=await centralAuth.from('app_preferences').select('preference_key,value').eq('owner_id',user.id).eq('app_slug','mon-nuage');
+if(prefResult.error)throw new Error('Chargement des préférences centrales impossible : '+prefResult.error.message);
+(prefResult.data||[]).forEach(row=>centralPreferences.set(row.preference_key,row.value));
+async function saveCentralPreference(key,value){
+ const {data,error}=await centralAuth.from('app_preferences').upsert({owner_id:user.id,app_slug:'mon-nuage',preference_key:key,value},{onConflict:'owner_id,app_slug,preference_key'}).select('id').single();
+ if(error||!data?.id)throw error||new Error('Enregistrement central non confirmé.');
+ centralPreferences.set(key,value);
+}
 const $=s=>document.querySelector(s);
 function url(p){return storageLink(p,supabase)}
 function fmt(s){if(!s)return'';const u=['o','Ko','Mo','Go'];let i=0;while(s>=1024&&i<3){s/=1024;i++}return s.toFixed(i?1:0)+' '+u[i]}
@@ -134,16 +143,15 @@ for (const button of document.querySelectorAll('.actions button')) { button.text
 document.getElementById('new-folder').textContent = 'Nouveau dossier';
 document.getElementById('search').placeholder = 'Rechercher dans tous les dossiers';
 
-const displayKey='display-options-v1:'+user.id;
-let displayOptions={stats:true,favorites:true,recent:true,view:'grid',sort:'date'};
-try{const saved=JSON.parse(localStorage.getItem(displayKey));if(saved&&typeof saved==='object')displayOptions={...displayOptions,...saved};}catch{}
+const displayKey='display-options';
+let displayOptions={stats:true,favorites:true,recent:true,view:'grid',sort:'date',...(centralPreferences.get(displayKey)||{})};
 function applyDisplayOptions(){const stats=document.querySelector('.stats');if(stats)stats.hidden=!displayOptions.stats;for(const [id,key] of [['favorites','favorites'],['recent','recent']]){const section=document.getElementById(id)?.closest('section');if(section)section.hidden=!displayOptions[key];}}
 function displayNode(tag,text){const n=document.createElement(tag);if(text)n.textContent=text;return n;}
-function saveDisplayOptions(){const status=document.getElementById('display-options-status');try{localStorage.setItem(displayKey,JSON.stringify(displayOptions));if(status)status.textContent='Options enregistrées pour votre compte dans ce navigateur.';applyDisplayOptions();}catch{if(status)status.textContent='Enregistrement impossible dans ce navigateur.';}}
+async function saveDisplayOptions(){const status=document.getElementById('display-options-status');try{await saveCentralPreference(displayKey,displayOptions);if(status)status.textContent='Options enregistrées dans Mon Univers.';applyDisplayOptions();}catch(error){if(status)status.textContent='Options non enregistrées : '+error.message;}}
 const displayRoot=document.getElementById('display-options-controls');
 if(displayRoot){for(const [key,title] of [['stats','Afficher les statistiques sur l’accueil'],['favorites','Afficher les favoris sur l’accueil'],['recent','Afficher les fichiers récents sur l’accueil']]){const label=displayNode('label');label.style.cssText='display:block;margin:14px 0';const box=displayNode('input');box.type='checkbox';box.style.cssText='width:auto;min-width:0';box.checked=!!displayOptions[key];box.onchange=()=>{displayOptions[key]=box.checked;saveDisplayOptions();};label.append(box,document.createTextNode(' '+title));displayRoot.append(label);}for(const [key,title,values] of [['view','Présentation des fichiers',[['grid','Grille'],['list','Liste']]],['sort','Tri par défaut',[['date','Plus récents'],['name','Nom A–Z'],['size','Plus lourds']]]]){const label=displayNode('label',title);label.style.cssText='display:block;margin:14px 0';const select=displayNode('select');for(const [value,text] of values){const option=displayNode('option',text);option.value=value;select.append(option);}select.value=displayOptions[key];select.onchange=()=>{displayOptions[key]=select.value;saveDisplayOptions();};label.append(select);displayRoot.append(label);}}
 const analysisRoot=document.getElementById('analysis-options-controls');
-if(analysisRoot){for(const [key,title] of [['autoCollections:'+user.id,'Classer les nouvelles photos à l’ouverture de Collections'],['auto-photo-duplicates:'+user.id,'Rechercher les doublons exacts à l’ouverture de Doublons']]){const label=displayNode('label');label.style.cssText='display:block;margin:14px 0';const box=displayNode('input');box.type='checkbox';box.style.cssText='width:auto;min-width:0';box.checked=key.startsWith('autoCollections:')?localStorage.getItem(key)==='yes':localStorage.getItem(key)==='yes';const status=displayNode('span');status.setAttribute('role','status');box.onchange=()=>{try{localStorage.setItem(key,box.checked?'yes':'no');status.textContent=' — Enregistré';}catch{status.textContent=' — Enregistrement impossible';}};label.append(box,document.createTextNode(' '+title),status);analysisRoot.append(label);}}
+if(analysisRoot){for(const [key,title] of [['autoCollections','Classer les nouvelles photos à l’ouverture de Collections'],['auto-photo-duplicates','Rechercher les doublons exacts à l’ouverture de Doublons']]){const label=displayNode('label');label.style.cssText='display:block;margin:14px 0';const box=displayNode('input');box.type='checkbox';box.style.cssText='width:auto;min-width:0';box.checked=centralPreferences.get(key)==='yes';const status=displayNode('span');status.setAttribute('role','status');box.onchange=async()=>{box.disabled=true;try{await saveCentralPreference(key,box.checked?'yes':'no');status.textContent=' — Enregistré dans Mon Univers';}catch(error){status.textContent=' — Non enregistré : '+error.message;box.checked=!box.checked;}finally{box.disabled=false;}};label.append(box,document.createTextNode(' '+title),status);analysisRoot.append(label);}}
 applyDisplayOptions();
 window.addEventListener('md-files-updated',load);
 
