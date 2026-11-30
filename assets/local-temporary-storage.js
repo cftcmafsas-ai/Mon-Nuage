@@ -1,3 +1,4 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=upload-speed1';
 
 const root=document.getElementById('local-temporary-storage');
@@ -8,7 +9,7 @@ if(root){
  const status=root.querySelector('#local-temporary-status');
  const list=root.querySelector('#local-temporary-list');
  const folderSelect=document.getElementById('import-folder');
- const client=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+ const client=centralAuth;
  const auth=await client.auth.getUser();
  if(auth.error||!auth.data.user){status.textContent='Connectez-vous pour utiliser le stockage provisoire.';choose.disabled=true;}
  else{
