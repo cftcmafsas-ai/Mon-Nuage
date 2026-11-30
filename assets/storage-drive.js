@@ -11,7 +11,7 @@ const driveId=path=>{if(!String(path||'').startsWith('gdrive/'))return null;cons
 const valid=()=>!!token&&Date.now()<expires;
 function say(message){if(note)note.textContent=message;}
 function clearSession(){token='';expires=0;epoch++;for(const value of cache.values())if(value.url)URL.revokeObjectURL(value.url);cache.clear();for(const item of bindings){if(driveId(item.path)&&item.node.tagName!=='A')item.node.removeAttribute('src');}if(connect)connect.textContent='Connecter mon Google Drive';if(disconnect)disconnect.hidden=true;window.dispatchEvent(new Event('md-storage-access-changed'));}
-export function storageLink(path,source=db){const id=driveId(path);return id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':source.storage.from('files').getPublicUrl(path).data.publicUrl;}
+export function storageLink(path,source=db){const id=driveId(path);return id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':source.storage.from('mon-nuage-private').getPublicUrl(path).data.publicUrl;}
 function requireDrive(){if(!valid()){say('Connectez Google Drive sur cette page pour accéder aux fichiers Drive.');throw Error('Connexion Google Drive requise sur cette page.');}}
 async function googleRequest(url,options={},accept308=false){
  requireDrive();
@@ -28,7 +28,7 @@ async function googleRequest(url,options={},accept308=false){
  throw Error('Google Drive HTTP '+response.status+(reason?' ['+reason+']':'')+' : '+message);
 }
 export async function fileUrl(path,source=db){
- const id=driveId(path);if(!id){const key='signed:'+path;const cached=cache.get(key);if(cached&&cached.expires>Date.now())return cached.promise;const entry={expires:Date.now()+3300000,promise:null};entry.promise=(async()=>{const result=await source.storage.from('files').createSignedUrl(path,3600);if(result.error)throw result.error;if(!result.data?.signedUrl)throw Error('Lien temporaire non reçu');return result.data.signedUrl;})().catch(error=>{if(cache.get(key)===entry)cache.delete(key);throw error;});cache.set(key,entry);return entry.promise;}
+ const id=driveId(path);if(!id){const key='signed:'+path;const cached=cache.get(key);if(cached&&cached.expires>Date.now())return cached.promise;const entry={expires:Date.now()+3300000,promise:null};entry.promise=(async()=>{const result=await source.storage.from('mon-nuage-private').createSignedUrl(path,3600);if(result.error)throw result.error;if(!result.data?.signedUrl)throw Error('Lien temporaire non reçu');return result.data.signedUrl;})().catch(error=>{if(cache.get(key)===entry)cache.delete(key);throw error;});cache.set(key,entry);return entry.promise;}
  requireDrive();
  if(cache.has(id))return cache.get(id).promise;
  const generation=epoch,entry={url:null,promise:null};
@@ -46,11 +46,11 @@ export function bindMedia(node,path,source=db){
  requestAnimationFrame(show);
 }
 export async function ensureStorageAccess(paths){for(const path of new Set(paths.filter(Boolean))){const id=driveId(path);if(id)await googleRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?fields=id');}}
-export async function removeStored(paths,source=db){try{const local=paths.filter(path=>!driveId(path));if(local.length){const result=await source.storage.from('files').remove(local);if(result.error)throw result.error;}for(const path of paths){const id=driveId(path);if(id)await googleRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});}return{error:null};}catch(error){return{error};}}
+export async function removeStored(paths,source=db){try{const local=paths.filter(path=>!driveId(path));if(local.length){const result=await source.storage.from('mon-nuage-private').remove(local);if(result.error)throw result.error;}for(const path of paths){const id=driveId(path);if(id)await googleRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});}return{error:null};}catch(error){return{error};}}
 export async function copyStored(path,newPath,name,source=db){
  const id=driveId(path);
  if(id){const copy=await(await googleRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'/copy?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})})).json();if(!copy.id)throw Error('Copie Drive non confirmée');return'gdrive/'+copy.id;}
- const copied=await source.storage.from('files').copy(path,newPath);if(copied.error)throw copied.error;return newPath;
+ const copied=await source.storage.from('mon-nuage-private').copy(path,newPath);if(copied.error)throw copied.error;return newPath;
 }
 export function providerControl(input,user){
  const label=document.createElement('label');
@@ -98,7 +98,7 @@ function mount(){
  script.onload=()=>{client=google.accounts.oauth2.initTokenClient({client_id:CLIENT,scope:SCOPE,callback:async response=>{connecting=false;connect.disabled=false;if(response.error||!response.access_token){say('Connexion Google refusée : '+(response.error||'jeton absent'));return;}if(!(response.scope||'').split(' ').includes(SCOPE)){say('Autorisation Drive non accordée. Reconnectez-vous en autorisant les fichiers utilisés avec Mon nuage.');return;}clearSession();token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in)-30)*1000;connect.textContent='Changer de compte Google Drive';disconnect.hidden=false;say('Drive connecté sur cette page.');window.dispatchEvent(new Event('md-storage-access-changed'));for(const item of bindings){if(!item.node.isConnected){bindings.delete(item);continue;}if(item.node.getBoundingClientRect().top<innerHeight*2)item.show();}await indexDrive();},error_callback:error=>{connecting=false;connect.disabled=false;say('Connexion interrompue : '+error.type);}});connect.disabled=false;connect.textContent='Connecter mon Google Drive';connect.onclick=()=>{if(connecting)return;connecting=true;connect.disabled=true;client.requestAccessToken({prompt:'select_account'});};};if(storageDetails){let loaded=false;storageDetails.addEventListener('toggle',()=>{if(storageDetails.open&&!loaded){loaded=true;document.head.append(script);}});}else{document.head.append(script);}
  window.addEventListener('pageshow',()=>{if(!valid())say('Connectez Google Drive sur cette page avant un envoi Drive.');});
 }
-if(uid&&document.querySelector('main')&&location.pathname.endsWith('/settings.html')&&!window.__monNuageStorageMounted){window.__monNuageStorageMounted=true;mount();}
+// Google Drive est retiré de l’interface définitive : le stockage Mon Nuage passe par Mon Univers.
 export function storageAccessState(provider){
  if(provider==='drive')return{ready:!!uid&&valid(),reason:valid()?'Google Drive prêt.':'Connectez Google Drive sur cette page avant de sélectionner ou réessayer des fichiers.'};
  if(provider==='supabase')return{ready:!!uid,reason:uid?'Stockage actuel prêt pour une tentative d’envoi.':'Connexion à Mon nuage requise.'};
@@ -110,19 +110,19 @@ export async function catalogFileId(path,user){
 }
 export async function uploadStoredVerified(path,file,source=db,onProgress=()=>{}){
  if(!uid||!String(path).startsWith(uid+'/'))throw Error('Chemin de stockage non autorisé');
- const bucket=source.storage.from('files');
+ const bucket=source.storage.from('mon-nuage-private');
  // Supabase's documented optimum: standard multipart up to 6 MB, TUS above 6 MB.
  if(file.size>6*1048576){
   if(!window.tus?.Upload)throw Error('Le module de transfert des gros fichiers est indisponible. Rechargez la page puis réessayez.');
   const {data:session,error:sessionError}=await source.auth.getSession();
   if(sessionError||!session?.session?.access_token)throw sessionError||Error('Session expirée : reconnectez-vous.');
-  const endpoint='https://aosyeewlrzibqaklhcxp.storage.supabase.co/storage/v1/upload/resumable';
+  const endpoint='https://lsvfgknxxbhpsgptfxwt.storage.supabase.co/storage/v1/upload/resumable';
   return await new Promise((resolve,reject)=>{
    const upload=new window.tus.Upload(file,{
     endpoint,
     retryDelays:[0,3000,5000,10000,20000],
-    headers:{authorization:'Bearer '+session.session.access_token,apikey:'sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv','x-upsert':'false'},
-    metadata:{bucketName:'files',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
+    headers:{authorization:'Bearer '+session.session.access_token,apikey:'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM','x-upsert':'false'},
+    metadata:{bucketName:'mon-nuage-private',objectName:path,contentType:file.type||'application/octet-stream',cacheControl:'3600'},
     chunkSize:6*1024*1024,
     uploadDataDuringCreation:true,
     removeFingerprintOnSuccess:true,
@@ -150,7 +150,7 @@ export async function openStoredDownload(path,name,source=db){
  try{
   let address;
   if(driveId(path))address=await fileUrl(path,source);
-  else{const result=await source.storage.from('files').createSignedUrl(path,3600,{download:true});if(result.error)throw result.error;address=result.data?.signedUrl;}
+  else{const result=await source.storage.from('mon-nuage-private').createSignedUrl(path,3600,{download:true});if(result.error)throw result.error;address=result.data?.signedUrl;}
   if(!address)throw Error('Lien de téléchargement absent');if(!dialog.isConnected)return false;
   link.href=address;link.download=name;link.hidden=false;note.textContent='Appuyez sur Télécharger. Le navigateur proposera l’enregistrement ou l’ouverture du fichier ; cela ne l’ajoute pas automatiquement à la photothèque.';return true;
  }catch(error){if(dialog.isConnected)finish();throw error;}
