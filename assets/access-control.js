@@ -1,6 +1,6 @@
 const supabase = window.supabase.createClient(
-  'https://aosyeewlrzibqaklhcxp.supabase.co',
-  'sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv'
+  'https://lsvfgknxxbhpsgptfxwt.supabase.co',
+  'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM'
 );
 
 const statusLabels = {
@@ -32,13 +32,14 @@ async function startAccessControl() {
 
   const user = userData.user;
   const { data: access, error } = await supabase
-    .from('account_access')
-    .select('status')
+    .from('app_access')
+    .select('access_level, managed_apps!inner(slug)')
     .eq('user_id', user.id)
+    .eq('managed_apps.slug', 'mon-nuage')
     .maybeSingle();
 
   const statusNode = document.getElementById('account-access-status');
-  const status = error ? 'trial' : (access?.status || 'trial');
+  const status = error ? 'trial' : (access?.access_level || 'trial');
   if (statusNode) {
     statusNode.textContent = error
       ? 'Impossible de vérifier le statut du compte pour le moment.'
@@ -69,7 +70,7 @@ async function startAccessControl() {
     link.href = '#admin-access-panel';
     settingsNav.append(link);
   }
-  await loadAccounts();
+  // Les droits d'accès sont désormais gérés depuis Mon Administration.
 }
 
 async function loadAccounts() {
