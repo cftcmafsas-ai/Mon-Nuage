@@ -7,7 +7,13 @@ const centralAuth = window.supabase.createClient(
 export async function requireMonNuageUser({ redirect = true } = {}) {
   const { data, error } = await centralAuth.auth.getUser();
   if (error || !data?.user) {
-    if (redirect) location.assign('login.html');
+    if (redirect) {
+      const requestedPage = (location.pathname.split('/').pop() || 'home.html') + location.search + location.hash;
+      const allowedPage = /^(home|files|settings|contacts|duplicates|collections|collection|add|security|analysis)\.html(?:\?[^#]*)?(?:#.*)?$/.test(requestedPage)
+        ? requestedPage
+        : 'home.html';
+      location.assign('login.html?next=' + encodeURIComponent(allowedPage));
+    }
     throw new Error('Session Mon Univers absente ou expirée. Connecte-toi depuis Mon Univers.');
   }
   return data.user;
