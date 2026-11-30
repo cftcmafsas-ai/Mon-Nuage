@@ -1,4 +1,4 @@
-import {requireMonNuageUser} from './central-auth.js?v=1';
+import {requireMonNuageUser,centralAuth} from './central-auth.js?v=2';
 import {attachDocumentTools} from './document-local.js?v=documents24';
 import {storageLink,bindMedia,openStoredDownload} from './storage-drive.js?v=content26';
 import {readAllRows} from './read-all.js?v=refresh22';
@@ -6,7 +6,7 @@ const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supaba
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
 $('welcome').textContent='Bonjour '+(user.user_metadata?.name||user.email);
-$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='index.html';});
+$('logout').addEventListener('click',async()=>{await centralAuth.auth.signOut();location.href='index.html';});
 const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 function fmt(size){if(!size)return'0 o';const units=['o','Ko','Mo','Go'];let i=0;while(size>=1024&&i<3){size/=1024;i++;}return size.toFixed(i?1:0)+' '+units[i];}
 function openViewer(item){
