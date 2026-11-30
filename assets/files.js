@@ -1,4 +1,4 @@
-import {requireMonNuageUser} from './central-auth.js?v=2';
+import {requireMonNuageUser} from './central-auth.js?v=3';
 import {attachDocumentTools} from './document-local.js?v=documents23';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=content24';
 function escapeHtml(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;');}
