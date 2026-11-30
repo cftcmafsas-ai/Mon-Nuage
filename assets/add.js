@@ -1,7 +1,7 @@
+import {requireMonNuageUser} from './central-auth.js?v=2';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,storageAccessState,catalogFileId,uploadStoredVerified} from './storage-drive.js?v=upload-speed1';
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:ud,error:authError}=await supabase.auth.getUser();
-if(authError||!ud.user){location.replace('index.html');throw new Error('Connexion requise');}
+const ud={user:await requireMonNuageUser()};
 const input=document.getElementById('file-input'),status=document.getElementById('upload-status'),bar=document.getElementById('progress-bar'),progress=document.getElementById('progress'),folderSelect=document.getElementById('import-folder'),folderStatus=document.getElementById('folder-status'),newFolderButton=document.getElementById('new-import-folder');
 const rows=document.createElement('div');rows.setAttribute('aria-live','polite');status.after(rows);
 const retry=document.createElement('button');retry.className='btn';retry.textContent='Réessayer les échecs';retry.hidden=true;rows.after(retry);
