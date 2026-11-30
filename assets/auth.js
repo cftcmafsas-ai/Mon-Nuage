@@ -1,6 +1,6 @@
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const supabase=window.supabase.createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM');
 const msg=document.getElementById('message');
 const login=document.getElementById('login-form');
 const signup=document.getElementById('signup-form');
 if(login)login.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Connexion…';const {error}=await supabase.auth.signInWithPassword({email:document.getElementById('email').value,password:document.getElementById('password').value});if(error){msg.textContent=error.message}else{location.href='home.html'}});
-if(signup)signup.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Création du compte…';const {error}=await supabase.auth.signUp({email:document.getElementById('email').value,password:document.getElementById('password').value,options:{data:{name:document.getElementById('name').value}}});if(error){msg.textContent=error.message}else{msg.textContent='Compte créé ! Ton compte démarre en mode Essai : tu peux consulter Mon Nuage, mais tu ne peux pas encore enregistrer de modifications. Vérifie ton adresse e-mail si une confirmation est demandée, puis connecte-toi.';setTimeout(()=>location.href='login.html',2500)}});
+if(signup){signup.addEventListener('submit',e=>{e.preventDefault();location.href='https://mon-administration.rodolphetorrestirado.com/';});}
