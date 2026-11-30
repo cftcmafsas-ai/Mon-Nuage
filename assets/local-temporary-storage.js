@@ -60,7 +60,7 @@ if(root){
    }catch(error){status.textContent='Stockage local indisponible : '+error.message;}
   }
   let activeTransfers=0;const transferWaiters=[];
-  function localTransferLimit(){try{const p=JSON.parse(localStorage.getItem('transfer-options-v1:'+user.id)||'{}');return Math.max(1,Math.min(24,Number(p.localUploads)||24));}catch{return 24;}}
+  function localTransferLimit(){return 3;}
   async function acquireTransferSlot(){
    if(activeTransfers<localTransferLimit()){activeTransfers++;return;}
    await new Promise(resolve=>transferWaiters.push(resolve));
@@ -88,23 +88,17 @@ if(root){
   choose.addEventListener('click',()=>input.click());
   input.addEventListener('change',async()=>{
    const files=Array.from(input.files||[]);input.value='';if(!files.length)return;
-   choose.disabled=true;let added=0,failed=[];
+   choose.disabled=true;let done=0,failed=[];
    try{
-    const db=await openDb();
-    try{
-     for(const file of files){
-      try{
-       const record={id:crypto.randomUUID(),name:file.name,size:file.size,type:file.type||'',kind:kind(file),lastModified:file.lastModified||Date.now(),savedAt:Date.now(),blob:file};
-       await new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readwrite');tx.objectStore(storeName).add(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('Espace local insuffisant'));tx.onabort=()=>reject(tx.error||Error('Enregistrement local interrompu'));});
-       added++;
-      }catch(error){failed.push(file.name+' : '+error.message);}
-     }
-    }finally{db.close();}
-    status.textContent=added+' fichier(s) ajouté(s) provisoirement.'+(failed.length?' Échecs : '+failed.join(' ; '):'');
-    await refresh();
-   }catch(error){status.textContent='Enregistrement local impossible : '+error.message;}
-   finally{choose.disabled=false;}
+    for(const file of files){
+     const item={id:crypto.randomUUID(),name:file.name,size:file.size,type:file.type||'',kind:kind(file),lastModified:file.lastModified||Date.now(),savedAt:Date.now(),blob:file};
+     const control=button('Transfert en cours',()=>{},'btn primary');
+     try{await transfer(item,control);if(!control.disabled)failed.push(file.name+' : transfert non confirmé');else done++;}
+     catch(error){failed.push(file.name+' : '+error.message);}
+    }
+    status.textContent=done+' fichier(s) confirmé(s) dans Mon Univers.'+(failed.length?' Échecs : '+failed.join(' ; '):'');
+   }finally{choose.disabled=false;await refresh();}
   });
-  refresh();
+  (async()=>{try{const pending=(await all()).sort((a,b)=>a.savedAt-b.savedAt);if(pending.length)status.textContent=pending.length+' ancien(s) fichier(s) provisoire(s) à centraliser…';for(const item of pending){const control=button('Transfert automatique',()=>{},'btn primary');await transfer(item,control);if(!control.disabled)break;}await refresh();}catch(error){status.textContent='Centralisation des anciens fichiers provisoires impossible : '+error.message;}})();
  }
 }
