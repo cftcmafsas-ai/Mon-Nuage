@@ -11,7 +11,7 @@ const driveId=path=>{if(!String(path||'').startsWith('gdrive/'))return null;cons
 const valid=()=>!!token&&Date.now()<expires;
 function say(message){if(note)note.textContent=message;}
 function clearSession(){token='';expires=0;epoch++;for(const value of cache.values())if(value.url)URL.revokeObjectURL(value.url);cache.clear();for(const item of bindings){if(driveId(item.path)&&item.node.tagName!=='A')item.node.removeAttribute('src');}if(connect)connect.textContent='Connecter mon Google Drive';if(disconnect)disconnect.hidden=true;window.dispatchEvent(new Event('md-storage-access-changed'));}
-export function storageLink(path,source=db){const id=driveId(path);return id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':source.storage.from('mon-nuage-private').getPublicUrl(path).data.publicUrl;}
+export function storageLink(path,source=db){const id=driveId(path);return id?'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view':'#';}
 function requireDrive(){if(!valid()){say('Connectez Google Drive sur cette page pour accéder aux fichiers Drive.');throw Error('Connexion Google Drive requise sur cette page.');}}
 async function googleRequest(url,options={},accept308=false){
  requireDrive();
