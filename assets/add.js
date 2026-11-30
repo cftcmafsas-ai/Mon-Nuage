@@ -5,7 +5,7 @@ const displayError = error => {
  return 'Une erreur technique est survenue. Vérifie ta connexion et tes autorisations, puis réessaie.';
 };
 import {centralAuth,requireMonNuageUser} from './central-auth.js?v=6';
-import {providerControl,storageAccessState,catalogFileId,uploadStoredVerified,catalogMonNuageFile} from './central-storage.js?v=7';
+import {providerControl,storageAccessState,catalogFileId,uploadStoredVerified,catalogMonNuageFile} from './central-storage.js?v=8';
 const supabase=centralAuth;
 const ud={user:await requireMonNuageUser()};
 const transferResult=await centralAuth.from('app_preferences').select('value').eq('owner_id',ud.user.id).eq('app_slug','mon-nuage').eq('preference_key','transfer-options').maybeSingle();
