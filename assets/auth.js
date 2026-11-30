@@ -7,4 +7,4 @@ if(login)login.addEventListener('submit',async e=>{e.preventDefault();msg.textCo
  const destination=/^(home|files|settings|contacts|duplicates|collections|collection|add|security|analysis)\.html(?:\?[^#]*)?(?:#.*)?$/.test(requested)?requested:'home.html';
  location.assign(destination);
 }});
-if(signup){signup.addEventListener('submit',e=>{e.preventDefault();location.href='https://mon-administration.rodolphetorrestirado.com/';});}
+if(signup){signup.addEventListener('submit',e=>{e.preventDefault();location.href='https://mon-univers.rodolphetorrestirado.com/';});}
