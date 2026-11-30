@@ -94,7 +94,7 @@ async function prepareBatchDownloads(items){
  const worker=async()=>{while(true){const index=next++;if(index>=items.length)return;const item=items[index];try{
   let address;
   if(item.storage_path?.startsWith('gdrive/'))address=await fileUrl(item.storage_path,supabase);
-  else{const response=await supabase.storage.from('files').createSignedUrl(item.storage_path,3600,{download:true});if(response.error)throw response.error;address=response.data?.signedUrl;}
+  else{const response=await supabase.storage.from('mon-nuage-private').createSignedUrl(item.storage_path,3600,{download:true});if(response.error)throw response.error;address=response.data?.signedUrl;}
   if(!address)throw Error('Lien absent');results[index]={item,address};
  }catch(error){results[index]={item,error:error.message||'Erreur inconnue'};}
  finished++;if(dialog.isConnected)note.textContent='Liens préparés : '+finished+' / '+items.length+' ('+downloadConcurrency()+' en parallèle)…';}};
