@@ -1,6 +1,6 @@
 (function(){
-var SUPABASE_URL="https://aosyeewlrzibqaklhcxp.supabase.co";
-var SUPABASE_KEY="sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv";
+var SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
+var SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
 var SITE_KEY="mes-documents";
 var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var buttons=Array.prototype.slice.call(document.querySelectorAll(".color-preference .swatch"));
