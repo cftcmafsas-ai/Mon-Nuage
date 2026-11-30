@@ -1,5 +1,5 @@
 import {centralAuth,requireMonNuageUser} from './central-auth.js?v=6';
-import {providerControl,storageAccessState,catalogFileId,uploadStoredVerified} from './storage-drive.js?v=6';
+import {providerControl,storageAccessState,catalogFileId,uploadStoredVerified} from './central-storage.js?v=6';
 const supabase=centralAuth;
 const ud={user:await requireMonNuageUser()};
 const input=document.getElementById('file-input'),status=document.getElementById('upload-status'),bar=document.getElementById('progress-bar'),progress=document.getElementById('progress'),folderSelect=document.getElementById('import-folder'),folderStatus=document.getElementById('folder-status'),newFolderButton=document.getElementById('new-import-folder');
