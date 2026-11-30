@@ -1,8 +1,9 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser,centralAuth} from './central-auth.js?v=3';
 import {attachDocumentTools} from './document-local.js?v=documents24';
 import {storageLink,bindMedia,openStoredDownload} from './storage-drive.js?v=content26';
 import {readAllRows} from './read-all.js?v=refresh22';
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const supabase=centralAuth;
 const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
 $('welcome').textContent='Bonjour '+(user.user_metadata?.name||user.email);
