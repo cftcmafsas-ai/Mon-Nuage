@@ -1,4 +1,4 @@
-import { centralAuth, requireMonNuageUser } from './central-auth.js?v=6';
+import { centralAuth, requireMonNuageUser } from './central-auth.js?v=7';
 
 const user = await requireMonNuageUser();
 const uid = user.id;
