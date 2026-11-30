@@ -1,4 +1,3 @@
-import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser,centralAuth} from './central-auth.js?v=2';
 const supabase=centralAuth;
 const user=await requireMonNuageUser();
