@@ -1,4 +1,4 @@
-import { centralAuth } from './central-auth.js?v=6';
+import { centralAuth } from './central-auth.js?v=7';
 const msg = document.getElementById('message');
 const login = document.getElementById('login-form');
 const signup = document.getElementById('signup-form');
