@@ -9,7 +9,7 @@ const ssoReady = (async () => {
   const params = new URLSearchParams(window.location.hash.slice(1));
   const tokenHash = params.get('token_hash');
   const type = params.get('type');
-  if (tokenHash && type === 'email') {
+  if (tokenHash && type === 'magiclink') {
     history.replaceState(null, '', location.pathname + location.search);
     const { error } = await centralAuth.auth.verifyOtp({ token_hash: tokenHash, type: 'email' });
     if (error) throw new Error('La connexion Mon Univers n’a pas pu être transférée : ' + error.message);
