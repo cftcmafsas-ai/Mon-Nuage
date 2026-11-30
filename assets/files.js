@@ -1,3 +1,4 @@
+import {requireMonNuageUser} from './central-auth.js?v=1';
 import {attachDocumentTools} from './document-local.js?v=documents23';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,openStoredDownload} from './storage-drive.js?v=content24';
 function escapeHtml(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll(String.fromCharCode(34),'&quot;').replaceAll(String.fromCharCode(39),'&#39;');}
@@ -38,7 +39,7 @@ const appConfirm = message => appDialog(message, '', true);
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
 let user,current='',folders=[],files=[],filter='all',selected=new Set(),view=(localStorage.getItem('fileView')||'grid'),sort='date',q=new URLSearchParams(location.search).get('q')||'';
 let clip=null;try{const saved=JSON.parse(localStorage.getItem('clip')||'null');if(saved&&Array.isArray(saved.ids)&&['copy','cut'].includes(saved.mode))clip={mode:saved.mode,ids:saved.ids.filter(id=>typeof id==='string')};}catch{localStorage.removeItem('clip');}
-const {data:ud}=await supabase.auth.getUser();if(!ud.user){location.replace('index.html');throw Error('Connexion requise');}user=ud.user;
+user=await requireMonNuageUser();
 const $=s=>document.querySelector(s);
 function url(p){return storageLink(p,supabase)}
 function fmt(s){if(!s)return'';const u=['o','Ko','Mo','Go'];let i=0;while(s>=1024&&i<3){s/=1024;i++}return s.toFixed(i?1:0)+' '+u[i]}
