@@ -1,9 +1,9 @@
-import {centralAuth} from './central-auth.js?v=4';
+import {centralAuth,requireMonNuageUser} from './central-auth.js?v=5';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {readAllRows} from './read-all.js?v=refresh22';
 const db=centralAuth;
-const {data:auth}=await db.auth.getUser();if(!auth.user)throw Error('Connexion requise');
-const uid=auth.user.id;
+const user=await requireMonNuageUser();
+const uid=user.id;
 const panel=document.createElement('section');panel.className='panel';
 const title=document.createElement('h2');title.textContent='Classement automatique';
 const info=document.createElement('p');info.textContent='Analyse sur cet appareil. Le premier lancement télécharge un modèle volumineux depuis Hugging Face via une bibliothèque chargée depuis jsDelivr. Gardez cette page ouverte. Les catégories proposées peuvent être erronées ; les cas incertains restent non classés. Catégories : animaux, paysages, documents, cuisine, bâtiments et véhicules. Plusieurs thèmes peuvent être proposés depuis l’image entière et deux zones. Les résultats ne sont pas exhaustifs ; le score interne est indicatif. Aucun regroupement par visage ni suppression.';
