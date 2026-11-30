@@ -1,7 +1,8 @@
+import {requireMonNuageUser} from './central-auth.js?v=1';
 import {createProfileLinksSection} from './contact-profile-links.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
 const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:auth}=await db.auth.getUser();if(!auth.user){location.replace('login.html');throw Error('Connexion requise');}
+const currentUser=await requireMonNuageUser();
 const uid=auth.user.id;
 const node=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
 const ok=r=>{if(r.error)throw r.error;return r.data;};
