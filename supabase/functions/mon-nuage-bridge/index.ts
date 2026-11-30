@@ -34,7 +34,8 @@ async function findOrProvisionLegacyUser(admin,centralUser){
  return {error:"Unable to provision the Mon Nuage account",status:503};
 }
 Deno.serve(async req=>{
- const origin=req.headers.get("Origin")||"";if(origin&& !allowedOrigins.has(origin))return out({error:"Origin denied"},403);if(origin)responseOrigin=origin;\n if(req.method==="OPTIONS")return new Response("ok",{headers:cors()});
+ const origin=req.headers.get("Origin")||"";if(origin&& !allowedOrigins.has(origin))return out({error:"Origin denied"},403);if(origin)responseOrigin=origin;
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors()});
  if(req.method!=="POST")return out({error:"Method not allowed"},405);
  
  const token=(req.headers.get("Authorization")||"").match(/^Bearer\s+(.+)$/i)?.[1];if(!token)return out({error:"Mon Univers login required"},401);
@@ -71,8 +72,9 @@ Deno.serve(async req=>{
   }
   if(b.action==="storage"){
    const bucket=String(b.bucket||""),op=String(b.operation||"");if(!["files","mem-audio"].includes(bucket))return out({error:"Bucket denied"},403);
-   const path=String(b.path||"").split(auth.user.id).join(legacy.id);if(!path.startsWith(legacy.id+"/")&&!path.startsWith("gdrive/"))return out({error:"Path denied"},403);
-   if(op==="list"){const prefix=String(b.prefix||"").split(auth.user.id).join(legacy.id);if(!prefix.startsWith(legacy.id+"/"))return out({error:"List path denied"},403);const limit=Math.min(1000,Math.max(1,Number(b.limit)||500)),offset=Math.max(0,Number(b.offset)||0);const {data,error}=await admin.storage.from(bucket).list(prefix,{limit,offset,sortBy:{column:"name",order:"asc"}});if(error)return out({error:error.message},400);return out({items:data||[],prefix:prefix.split(legacy.id).join(auth.user.id),limit,offset});}\n   if(op==="signedUrl"){const {data,error}=await admin.storage.from(bucket).createSignedUrl(path,Math.min(3600,Math.max(60,Number(b.expiresIn)||3600)),{download:b.download===true});if(error)return out({error:error.message},400);return out({signedUrl:data.signedUrl});}
+   const path=String(b.path||"").split(auth.user.id).join(legacy.id);if(op!=="list"&&!path.startsWith(legacy.id+"/")&&!path.startsWith("gdrive/"))return out({error:"Path denied"},403);
+   if(op==="list"){const prefix=String(b.prefix||"").split(auth.user.id).join(legacy.id);if(!prefix.startsWith(legacy.id+"/"))return out({error:"List path denied"},403);const limit=Math.min(1000,Math.max(1,Number(b.limit)||500)),offset=Math.max(0,Number(b.offset)||0);const {data,error}=await admin.storage.from(bucket).list(prefix,{limit,offset,sortBy:{column:"name",order:"asc"}});if(error)return out({error:error.message},400);return out({items:data||[],prefix:prefix.split(legacy.id).join(auth.user.id),limit,offset});}
+   if(op==="signedUrl"){const {data,error}=await admin.storage.from(bucket).createSignedUrl(path,Math.min(3600,Math.max(60,Number(b.expiresIn)||3600)),{download:b.download===true});if(error)return out({error:error.message},400);return out({signedUrl:data.signedUrl});}
    if(op==="upload"){const bytes=Uint8Array.from(atob(String(b.base64||"")),c=>c.charCodeAt(0));const {data,error}=await admin.storage.from(bucket).upload(path,bytes,{contentType:String(b.contentType||"application/octet-stream"),upsert:b.upsert===true});if(error)return out({error:error.message},400);return out({path:data.path});}
    if(op==="remove"){const paths=(Array.isArray(b.paths)?b.paths:[]).map(p=>String(p).split(auth.user.id).join(legacy.id));if(paths.some(p=>!p.startsWith(legacy.id+"/")))return out({error:"Delete path denied"},403);const {data,error}=await admin.storage.from(bucket).remove(paths);if(error)return out({error:error.message},400);return out({data});}
    return out({error:"Storage operation denied"},403);
