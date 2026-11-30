@@ -1,4 +1,3 @@
-import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser,centralAuth} from './central-auth.js?v=3';
 import {attachDocumentTools} from './document-local.js?v=documents24';
 import {storageLink,bindMedia,openStoredDownload} from './storage-drive.js?v=content26';
