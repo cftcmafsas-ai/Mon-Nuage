@@ -1,7 +1,6 @@
+import {requireMonNuageUser} from './central-auth.js?v=1';
 const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
-const {data:ud}=await supabase.auth.getUser();
-if(!ud.user){location.replace('index.html');throw Error('Connexion requise');}
-const user=ud.user;
+const user=await requireMonNuageUser();
 const $=id=>document.getElementById(id);
 $('name').value=user.user_metadata?.name||'';
 $('email').value=user.email||'';
