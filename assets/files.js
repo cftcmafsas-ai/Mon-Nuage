@@ -72,12 +72,12 @@ $('#move').onclick=()=>openPicker('move');
 $('#copy').onclick=()=>{clip={mode:'copy',ids:[...selected]};localStorage.setItem('clip',JSON.stringify(clip));selected.clear();render()};
 $('#cut').onclick=()=>{clip={mode:'cut',ids:[...selected]};localStorage.setItem('clip',JSON.stringify(clip));selected.clear();render()};
 $('#del').onclick=async()=>{
- const targets=files.filter(file=>selected.has(file.id));if(!targets.length||!await appConfirm('Supprimer '+targets.length+' fichier(s) sélectionné(s) ? Les fichiers Drive sans autre référence seront placés dans la corbeille Google Drive.'))return;
+ const targets=files.filter(file=>selected.has(file.id));if(!targets.length||!await appConfirm('Supprimer '+targets.length+' fichier(s) sélectionné(s) ? Les fichiers seront retirés du stockage central.'))return;
  try{await ensureStorageAccess(targets.map(x=>x.storage_path));}catch(e){alert(e.message);return;} let removed=0;const warnings=[];
  for(const item of targets){
  try{
  const response=await supabase.from('files').delete().eq('id',item.id).eq('user_id',user.id).select('id');if(response.error)throw response.error;if(!response.data?.some(row=>row.id===item.id))throw Error('Suppression de la fiche non confirmée');removed++;selected.delete(item.id);
- if(item.storage_path?.startsWith(user.id+'/')||item.storage_path?.startsWith('gdrive/')){const refs=await supabase.from('files').select('id').eq('user_id',user.id).eq('storage_path',item.storage_path).limit(1);if(refs.error)throw Error('Fiche retirée, contrôle du stockage impossible : '+refs.error.message);if(!refs.data.length){const cleanup=await removeStored([item.storage_path],supabase);if(cleanup.error)throw Error('Fiche retirée, nettoyage du stockage non confirmé : '+cleanup.error.message);}}
+ if(item.storage_path?.startsWith(user.id+'/')){const refs=await supabase.from('files').select('id').eq('user_id',user.id).eq('storage_path',item.storage_path).limit(1);if(refs.error)throw Error('Fiche retirée, contrôle du stockage impossible : '+refs.error.message);if(!refs.data.length){const cleanup=await removeStored([item.storage_path],supabase);if(cleanup.error)throw Error('Fiche retirée, nettoyage du stockage non confirmé : '+cleanup.error.message);}}
  }catch(error){warnings.push(item.name+' : '+error.message);}
  }
  await load();if(warnings.length)await appConfirm(removed+' fiche(s) retirée(s). Vérifications nécessaires : '+warnings.join(' ; '));
@@ -93,8 +93,7 @@ async function prepareBatchDownloads(items){
  const results=new Array(items.length);let next=0,finished=0;
  const worker=async()=>{while(true){const index=next++;if(index>=items.length)return;const item=items[index];try{
   let address;
-  if(item.storage_path?.startsWith('gdrive/'))address=await fileUrl(item.storage_path,supabase);
-  else{const response=await supabase.storage.from('mon-nuage-private').createSignedUrl(item.storage_path,3600,{download:true});if(response.error)throw response.error;address=response.data?.signedUrl;}
+  address=await fileUrl(item.storage_path,supabase);
   if(!address)throw Error('Lien absent');results[index]={item,address};
  }catch(error){results[index]={item,error:error.message||'Erreur inconnue'};}
  finished++;if(dialog.isConnected)note.textContent='Liens préparés : '+finished+' / '+items.length+' ('+downloadConcurrency()+' en parallèle)…';}};
@@ -116,7 +115,7 @@ $('#download').onclick=()=>runFileAction(async()=>{
  if(items.length===1)return await openStoredDownload(items[0].storage_path,items[0].name,supabase);
  return await prepareBatchDownloads(items);
 },'Liens de téléchargement préparés.');
-$('#share').onclick=async()=>{if(selected.size!==1)return;const it=files.find(f=>f.id===[...selected][0]);try{const link=it.storage_path?.startsWith('gdrive/')?storageLink(it.storage_path,supabase):await fileUrl(it.storage_path,supabase);try{await navigator.clipboard.writeText(link);alert(it.storage_path?.startsWith('gdrive/')?'Lien Drive copié : le destinataire doit disposer de ses propres droits d’accès.':'Lien temporaire copié, valable au plus une heure. Toute personne possédant ce lien peut lire le fichier pendant sa validité.');}catch{await appPrompt('Lien de partage temporaire ou Drive :',link);}}catch(e){alert('Partage impossible : '+e.message);}};
+$('#share').onclick=async()=>{if(selected.size!==1)return;const it=files.find(f=>f.id===[...selected][0]);try{const link=await fileUrl(it.storage_path,supabase);try{await navigator.clipboard.writeText(link);alert('Lien temporaire copié, valable au plus une heure. Toute personne possédant ce lien peut lire le fichier pendant sa validité.');}catch{await appPrompt('Lien de partage temporaire :',link);}}catch(e){alert('Partage impossible : '+e.message);}};
 function openPicker(){const m=$('#picker');const list=$('#picker-folders');list.innerHTML='<button class="pick" data-id="">📁 Racine</button>';folders.forEach(f=>{list.innerHTML+='<button class="pick" data-id="'+f.id+'">📁 '+escapeHtml(f.name)+'</button>'});list.querySelectorAll('.pick').forEach(b=>b.onclick=async()=>{const target=b.dataset.id;await runFileAction(async()=>{const ids=[...selected];if(!ids.length)return false;const rows=checkedMutation(await supabase.from('files').update({folder:target}).eq('user_id',user.id).in('id',ids).select('id'));if(rows.length!==ids.length)throw Error(rows.length+' déplacement(s) confirmé(s) sur '+ids.length+' : actualisez avant de réessayer');selected.clear();m.classList.add('hidden');},'Déplacement enregistré.');});m.classList.remove('hidden')}
 $('#close-picker').onclick=()=>$('#picker').classList.add('hidden');
 try{const saved=JSON.parse(localStorage.getItem('display-options-v1:'+user.id));if(saved){sort=['date','name','size'].includes(saved.sort)?saved.sort:'date';view=saved.view==='list'?'list':'grid';document.getElementById('sort').value=sort;}}catch{}
