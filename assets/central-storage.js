@@ -144,21 +144,22 @@ export async function uploadStoredVerified(path, file, source = db, onProgress =
     const { data, error } = await source.auth.getSession();
     if (error || !data?.session?.access_token) throw error || new Error('Session expirée.');
     const endpoint = 'https://lsvfgknxxbhpsgptfxwt.storage.supabase.co/storage/v1/upload/resumable';
-    return await new Promise((resolve, reject) => {
+    await new Promise((resolve, reject) => {
       const upload = new window.tus.Upload(file, {
         endpoint, retryDelays: [0,3000,5000,10000,20000],
         headers: { authorization: 'Bearer '+data.session.access_token, apikey: 'sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM', 'x-upsert': 'false' },
         metadata: { bucketName: bucket, objectName: path, contentType: file.type || 'application/octet-stream', cacheControl: '3600' },
         chunkSize: 6*1024*1024, uploadDataDuringCreation: true, removeFingerprintOnSuccess: true,
         fingerprint: async f => 'mon-univers:'+uid+':'+path+':'+f.size+':'+(f.lastModified||0),
-        onError: reject, onProgress, onSuccess: () => resolve({ recovered: false, resumable: true })
+        onError: reject, onProgress, onSuccess: () => resolve()
       });
       upload.findPreviousUploads().then(previous => { if (previous.length) upload.resumeFromPreviousUpload(previous[0]); upload.start(); }).catch(reject);
     });
+  } else {
+    const { error } = await storage.upload(path, file, { cacheControl: '3600', contentType: file.type || 'application/octet-stream', upsert: false });
+    if (error) throw error;
+    onProgress(file.size, file.size);
   }
-  const { error } = await storage.upload(path, file, { cacheControl: '3600', contentType: file.type || 'application/octet-stream', upsert: false });
-  if (error) throw error;
-  onProgress(file.size, file.size);
   const { data: signed, error: signedError } = await storage.createSignedUrl(path, 300);
   if (signedError) throw signedError;
   const response = await fetch(signed.signedUrl);
