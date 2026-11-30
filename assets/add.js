@@ -1,6 +1,7 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {requireMonNuageUser} from './central-auth.js?v=3';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess,storageAccessState,catalogFileId,uploadStoredVerified} from './storage-drive.js?v=upload-speed1';
-const supabase=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const supabase=centralAuth;
 const ud={user:await requireMonNuageUser()};
 const input=document.getElementById('file-input'),status=document.getElementById('upload-status'),bar=document.getElementById('progress-bar'),progress=document.getElementById('progress'),folderSelect=document.getElementById('import-folder'),folderStatus=document.getElementById('folder-status'),newFolderButton=document.getElementById('new-import-folder');
 const rows=document.createElement('div');rows.setAttribute('aria-live','polite');status.after(rows);
