@@ -1,3 +1,4 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
 const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
@@ -74,7 +75,7 @@ function render(){
    label.append(check,make('span','Inclure dans la liste des copies à retirer'));card.append(label);
    const manage=make('a','Gérer ce fichier dans Mes fichiers');manage.href='files.html?file='+encodeURIComponent(f.id);manage.className='btn';card.append(manage);grid.append(card);
   }
-  const resolve=make('button','Comparer et traiter les copies choisies');resolve.type='button';resolve.className='btn primary';resolve.onclick=()=>{const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');openDuplicateResolution({db,items:sorted,type:'photo',onDone:async result=>{const ids=new Set(result.removed_ids);results=results.filter(f=>!ids.has(f.id));groupResults=groupResults.map(g=>g.filter(f=>!ids.has(f.id))).filter(g=>g.length>1);render();}});};section.append(resolve,grid);output.append(section);
+  const resolve=make('button','Comparer et traiter les copies choisies');resolve.type='button';resolve.className='btn primary';resolve.onclick=()=>{const db=centralAuth;openDuplicateResolution({db,items:sorted,type:'photo',onDone:async result=>{const ids=new Set(result.removed_ids);results=results.filter(f=>!ids.has(f.id));groupResults=groupResults.map(g=>g.filter(f=>!ids.has(f.id))).filter(g=>g.length>1);render();}});};section.append(resolve,grid);output.append(section);
  }
  report.disabled=!groupResults.length;
  if(!groupResults.length)output.append(make('p','Aucun groupe trouvé parmi les photos effectivement analysées. Les fichiers ignorés ou en erreur ne sont pas couverts.'));
@@ -84,7 +85,7 @@ start.onclick=async()=>{
  start.disabled=true;stop.disabled=false;report.disabled=true;cancelled=false;results=[];groupResults=[];selected.clear();output.replaceChildren();const errors=[];let scanned=0;
  try{
   status.textContent='Lecture de la liste des photos et du cache local…';
-  const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+  const db=centralAuth;
   const auth=await db.auth.getUser();if(auth.error||!auth.data.user)throw Error('Connexion requise');const uid=auth.data.user.id;
   const all=[];
   for(let offset=0;!cancelled;offset+=500){const response=await db.from('files').select('id,name,size,storage_path,folder,created_at').eq('user_id',uid).eq('type','image').order('id').range(offset,offset+499);if(response.error)throw response.error;all.push(...response.data);if(response.data.length<500)break;}
