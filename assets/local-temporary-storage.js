@@ -10,10 +10,11 @@ if(root){
  const list=root.querySelector('#local-temporary-list');
  const folderSelect=document.getElementById('import-folder');
  const client=centralAuth;
- const auth=await client.auth.getUser();
- if(auth.error||!auth.data.user){status.textContent='Connectez-vous pour utiliser le stockage provisoire.';choose.disabled=true;}
- else{
-  const user=auth.data.user,dbName='mon-nuage-local-'+user.id;
+ let user;
+ try { user=await requireMonNuageUser(); }
+ catch(error){status.textContent=error.message;choose.disabled=true;}
+ if(user){
+  const dbName='mon-nuage-local-'+user.id;
   function openDb(){
    return new Promise((resolve,reject)=>{
     const request=indexedDB.open(dbName,1);
