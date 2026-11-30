@@ -1,6 +1,7 @@
+import {centralAuth} from './central-auth.js?v=4';
 import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=content26';
 
-const db=window.supabase.createClient('https://aosyeewlrzibqaklhcxp.supabase.co','sb_publishable_MNA_y086hJoleBjry7sm1Q_Mt0yNAnv');
+const db=centralAuth;
 const {data:auth,error:authError}=await db.auth.getUser();
 if(authError||!auth.user){location.replace('index.html');throw Error('Connexion requise');}
 const user=auth.user,root=document.getElementById('usb-sync');
