@@ -14,8 +14,7 @@ const currentUser=await requireMonNuageUser();
 const uid=currentUser.id;
 const centralPrefs=await loadCentralPreferences();
 const autoKey='auto-contact-duplicates:'+uid;
-const decisionsKey='contact-duplicate-decisions-v1:'+uid;let dismissed=new Set();
-try{const stored=JSON.parse(localStorage.getItem(decisionsKey)||'[]');if(Array.isArray(stored))dismissed=new Set(stored.filter(x=>typeof x==='string'));}catch{}
+const legacyDecisionsKey='contact-duplicate-decisions-v1:'+uid;const decisionsKey='contact-duplicate-decisions-v1';let dismissed=new Set(Array.isArray(centralPrefs[decisionsKey])?centralPrefs[decisionsKey].filter(x=>typeof x==='string'):[]);const oldDecisions=localStorage.getItem(legacyDecisionsKey);if(!centralPrefs[decisionsKey]&&oldDecisions){try{const parsed=JSON.parse(oldDecisions);if(Array.isArray(parsed)){await saveCentralPreference(decisionsKey,parsed);dismissed=new Set(parsed.filter(x=>typeof x==='string'));localStorage.removeItem(legacyDecisionsKey);}}catch(e){console.error('Migration des décisions de doublons impossible',e);}}
 async function resolutionKey(contacts){const canonical=JSON.stringify(contacts.map(c=>[c.id,c.name||'',c.email||'',c.phone||'']).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');}
 
 const make=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
