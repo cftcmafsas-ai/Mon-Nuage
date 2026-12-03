@@ -138,3 +138,65 @@ body:not(.app-page) .cloud-shortcut b{background:linear-gradient(140deg,#ff35c8,
 body:not(.app-page) .cloud-shortcut strong{color:#fff5ff!important}
 body:not(.app-page) .cloud-shortcut small{color:#efd7f5!important}
 body:not(.app-page) .brand-logo{border-color:#ff8de2!important;box-shadow:0 0 24px rgba(255,53,200,.28)!important}
+
+
+/* Refonte cockpit principale — surfaces, sphère et navigation */
+body:not(.app-page) {
+  background:
+    radial-gradient(ellipse at 14% 8%,rgba(255,45,190,.30),transparent 34%),
+    radial-gradient(ellipse at 86% 16%,rgba(142,54,255,.30),transparent 38%),
+    radial-gradient(ellipse at 50% 100%,rgba(93,20,126,.25),transparent 46%),
+    linear-gradient(145deg,#080411 0%,#180725 48%,#090516 100%)!important;
+}
+body:not(.app-page) .control-shell { gap:20px!important; }
+body:not(.app-page) .control-rail {
+  background:linear-gradient(165deg,rgba(49,12,69,.96),rgba(17,7,34,.98))!important;
+  border:1px solid rgba(255,91,218,.58)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.48),0 0 34px rgba(255,35,190,.15),inset 0 1px rgba(255,255,255,.12)!important;
+}
+body:not(.app-page) .command-bar {
+  background:linear-gradient(110deg,rgba(49,12,69,.94),rgba(24,8,47,.96))!important;
+  border:1px solid rgba(255,91,218,.5)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.34),0 0 24px rgba(255,53,200,.12)!important;
+}
+body:not(.app-page) .command-hero {
+  background:
+    radial-gradient(ellipse at 76% 48%,rgba(255,50,203,.38),transparent 38%),
+    radial-gradient(ellipse at 12% 0%,rgba(139,53,255,.36),transparent 46%),
+    linear-gradient(115deg,#260936 0%,#3b0d4c 54%,#16072d 100%)!important;
+  border:1px solid rgba(255,126,226,.82)!important;
+  box-shadow:0 28px 82px rgba(0,0,0,.54),0 0 44px rgba(255,35,190,.24),inset 0 1px rgba(255,255,255,.18)!important;
+}
+body:not(.app-page) .command-hero:after {
+  background:linear-gradient(90deg,transparent,#ff83df,#b18aff,#ff83df,transparent)!important;
+  box-shadow:0 0 22px rgba(255,74,207,.85)!important;
+}
+body:not(.app-page) .holo-core {
+  background:radial-gradient(circle at 34% 28%,#fff0ff 0,#ff9be8 5%,#f044c4 17%,#9c35d5 39%,#4b176f 65%,#17082e 78%)!important;
+  box-shadow:0 0 28px rgba(255,107,220,.9),0 0 72px rgba(201,56,255,.7),0 0 128px rgba(255,40,185,.34),inset -15px -15px 32px #160522,inset 10px 8px 25px rgba(255,232,255,.72)!important;
+}
+body:not(.app-page) .holo-core:before {border-color:rgba(255,157,231,.88)!important;box-shadow:0 0 18px rgba(255,91,218,.5)!important}
+body:not(.app-page) .holo-core:after {border-color:rgba(177,137,255,.9)!important;box-shadow:0 0 22px rgba(154,90,255,.42)!important}
+body:not(.app-page) .holo-orbit,body:not(.app-page) .orbit-ring {border-color:rgba(255,133,224,.65)!important}
+body:not(.app-page) .dash-widget {
+  background:linear-gradient(145deg,rgba(45,13,67,.94),rgba(16,7,34,.97))!important;
+  border:1px solid rgba(255,91,218,.46)!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.38),0 0 26px rgba(255,53,200,.12)!important;
+}
+body:not(.app-page) .rail-bottom {
+  background:linear-gradient(140deg,rgba(103,22,101,.48),rgba(53,21,111,.42))!important;
+  border-color:rgba(255,105,222,.48)!important;
+}
+body:not(.app-page) .cockpit-btn:not(.secondary) {
+  background:linear-gradient(110deg,#ff35c8,#c02be9 52%,#773cff)!important;
+  border:1px solid rgba(255,184,239,.8)!important;color:#fff!important;
+  box-shadow:0 8px 24px rgba(255,35,190,.28)!important;
+}
+body:not(.app-page) .hero-kpi {
+  background:linear-gradient(145deg,rgba(73,18,81,.78),rgba(27,8,48,.88))!important;
+  border-color:rgba(255,113,220,.48)!important;
+}
+body:not(.app-page) .hero-kpi strong {color:#ffb0ec!important}
+@media(max-width:700px){
+ body:not(.app-page) .control-rail{background:linear-gradient(145deg,rgba(49,12,69,.98),rgba(17,7,34,.98))!important}
+}
