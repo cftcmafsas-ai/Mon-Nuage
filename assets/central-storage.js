@@ -2,11 +2,11 @@ import { centralAuth, requireMonNuageUser } from './central-auth.js?v=7';
 
 const user = await requireMonNuageUser();
 const uid = user.id;
-const bucket = 'mon-nuage-private';
+const bucket = 'mon-univers-private';
 const db = centralAuth;
 
 function assertOwnedPath(path) {
-  if (typeof path !== 'string' || !path.startsWith(uid + '/') || path.startsWith(uid + '//')) {
+  if (typeof path !== 'string' || !path.startsWith(uid + '/mon-nuage/') || path.startsWith(uid + '//')) {
     throw new Error('Chemin de stockage non autorisé.');
   }
   return path;

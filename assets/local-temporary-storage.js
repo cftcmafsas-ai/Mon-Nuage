@@ -69,7 +69,7 @@ if(root){
   async function transfer(item,control){
    control.disabled=true;await acquireTransferSlot();status.textContent='Transfert de « '+item.name+' » vers Mon Nuage… ('+activeTransfers+'/'+localTransferLimit()+')';
    try{
-    const path=user.id+'/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
+    const path=user.id+'/mon-nuage/local-'+item.id+'-'+safeName(item.name),id=await catalogFileId(path,user.id);
     const existing=await client.from('files').select('id,storage_path').eq('id',id).eq('user_id',user.id).maybeSingle();
     if(existing.error)throw existing.error;
     if(existing.data&&existing.data.storage_path!==path)throw Error('Conflit de fichier : aucune donnée locale n’a été supprimée.');

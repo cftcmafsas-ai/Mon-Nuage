@@ -19,7 +19,7 @@ if(root){
  async function walk(handle){const found=[];for await(const entry of handle.values()){if(entry.kind==='file'){const file=await entry.getFile();found.push({file,relative:entry.name});}}return found;}
  async function cloudRows(){const rows=[];for(let offset=0;;offset+=1000){const result=await db.from('files').select('id,name,type,size,mime_type,storage_path,folder').eq('user_id',user.id).order('name').range(offset,offset+999);if(result.error)throw result.error;rows.push(...(result.data||[]));if((result.data||[]).length<1000)break;}return rows;}
  async function downloadToUsb(item,onProgress=()=>{}){
-  const signed=await db.storage.from('files').createSignedUrl(item.storage_path,3600);
+  const signed=await db.storage.from('mon-univers-private').createSignedUrl(item.storage_path,3600);
   if(signed.error||!signed.data?.signedUrl)throw signed.error||Error('Lien de téléchargement indisponible');
   const response=await fetch(signed.data.signedUrl);if(!response.ok)throw Error('Téléchargement HTTP '+response.status);
   const handle=await directory.getFileHandle(safeName(item.name),{create:true});
@@ -49,14 +49,14 @@ if(root){
     let finished=0,doneBytes=0;const totalBytes=candidates.reduce((n,item)=>n+item.file.size,0),progress=new Map();
     const updateUploadStatus=()=>{const active=[...progress.entries()].map(([name,value])=>name+' '+Math.round(value.sent/Math.max(1,value.total)*100)+'%').slice(0,2).join(' · ');const currentBytes=doneBytes+[...progress.values()].reduce((n,value)=>n+value.sent,0);const pct=totalBytes?Math.min(100,Math.round(currentBytes/totalBytes*100)):100;say('Clé USB → Mon Nuage : '+finished+'/'+candidates.length+' fichier(s), '+pct+' %'+(active?' — '+active:''));};
     await runPool(candidates,transferLimit('uploads'),async item=>{
-     const identity=await catalogFileId('usb:'+item.file.name+':'+item.file.size+':'+(item.file.lastModified||0),user.id),path=user.id+'/usb-'+identity+'-'+safeName(item.file.name),id=await catalogFileId(path,user.id);let uploaded=false;
+     const identity=await catalogFileId('usb:'+item.file.name+':'+item.file.size+':'+(item.file.lastModified||0),user.id),path=user.id+'/mon-nuage/usb-'+identity+'-'+safeName(item.file.name),id=await catalogFileId(path,user.id);let uploaded=false;
      try{
       await uploadStoredVerified(path,item.file,db,(sentBytes,total)=>{progress.set(item.file.name,{sent:sentBytes,total});updateUploadStatus();});
       uploaded=true;
       const row={id,user_id:user.id,name:item.file.name,type:kind(item.file),size:item.file.size,mime_type:item.file.type||null,storage_path:path,folder:'',tags:[],is_favorite:false};
       const saved=await db.from('files').insert(row);if(saved.error)throw saved.error;
       sent++;cloudByName.set(item.file.name,row);doneBytes+=item.file.size;finished++;progress.delete(item.file.name);updateUploadStatus();
-     }catch(error){failed++;progress.delete(item.file.name);if(uploaded){try{await db.storage.from('files').remove([path]);}catch{}}say('Envoi USB de « '+item.file.name+' » impossible : '+error.message);}
+     }catch(error){failed++;progress.delete(item.file.name);if(uploaded){try{await db.storage.from('mon-univers-private').remove([path]);}catch{}}say('Envoi USB de « '+item.file.name+' » impossible : '+error.message);}
     });
    }
    if(toUsb.checked){
