@@ -481,7 +481,6 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 
 </style>
 
-<link rel="stylesheet" href="assets/mon-univers-rose.css?v=20261204">
 </head>
 <body>
 <main class="shell">
@@ -540,78 +539,30 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 <footer class="footer">Mon Nuage · Votre espace de stockage dans les nuages</footer>
 </main>
 
-<style id="nuage-univers-visual-final">
-/* Refonte visuelle Mon Nuage — identité rose/violet électrique, sans modification fonctionnelle */
-:root{
- color-scheme:dark!important;
- --bg:#090516;--panel:rgba(25,9,43,.9);--panel2:rgba(42,12,59,.86);
- --line:rgba(255,91,218,.48);--text:#fff5ff;--muted:#efd7f5;
- --accent:#ff35c8;--accent2:#8b35ff;--glow:rgba(255,35,190,.25);
+<style id="nuage-main-frame-violet-test">
+/* Essai demandé : recoloration du grand cadre principal uniquement */
+.control-main > .command-hero{
+  background:
+    radial-gradient(ellipse at 76% 45%,rgba(137,105,255,.30),transparent 40%),
+    radial-gradient(ellipse at 12% 0%,rgba(111,77,235,.25),transparent 48%),
+    linear-gradient(115deg,rgba(65,49,155,.97),rgba(35,29,91,.98) 66%,rgba(23,24,66,.98))!important;
+  border-color:rgba(173,153,255,.62)!important;
+  box-shadow:0 24px 70px rgba(10,6,40,.55),0 0 34px rgba(111,87,255,.16),inset 0 1px rgba(255,255,255,.18)!important;
 }
-html,body{
- background:#090516!important;color:#fff5ff!important;
-}
-body{
- background:
-  radial-gradient(ellipse at 12% 2%,rgba(255,53,200,.22),transparent 32%),
-  radial-gradient(ellipse at 88% 12%,rgba(139,53,255,.24),transparent 36%),
-  radial-gradient(ellipse at 50% 100%,rgba(255,20,155,.12),transparent 44%),
-  linear-gradient(145deg,#090516 0%,#160824 50%,#0b061b 100%)!important;
- color:#fff5ff!important;
-}
-.shell{background:transparent!important;color:#fff5ff!important}
-.top,.control-rail,.rail-bottom,.command-bar,.dash-widget,.hero-kpi,
-.panel,.employee-item,.storage-universe,.profile,.command-actions{
- background:linear-gradient(145deg,rgba(38,12,58,.96),rgba(13,6,31,.97))!important;
- color:#fff5ff!important;border:1px solid rgba(255,91,218,.42)!important;
- box-shadow:0 18px 48px rgba(0,0,0,.38),0 0 26px rgba(255,35,190,.12),inset 0 1px rgba(255,255,255,.08)!important;
- backdrop-filter:blur(18px)!important;
-}
-.command-hero,#presentation,.hero-panel{
- background:
-  radial-gradient(ellipse at 78% 44%,rgba(255,53,200,.30),transparent 42%),
-  radial-gradient(ellipse at 12% 4%,rgba(139,53,255,.28),transparent 46%),
-  linear-gradient(115deg,rgba(34,8,54,.98),rgba(58,10,69,.96) 58%,rgba(19,7,39,.98))!important;
- border:1px solid rgba(255,105,222,.72)!important;
- box-shadow:0 24px 76px rgba(0,0,0,.5),0 0 38px rgba(255,20,155,.2),inset 0 1px rgba(255,255,255,.12)!important;
-}
-.rail-brand span,.hero-copy .eyebrow,.rail-group-label,.top small{
- color:#ff8de2!important;text-shadow:0 0 18px rgba(255,53,200,.38)!important;
-}
-.rail-links a,.rail-links a span,.hero-copy h1,.hero-copy p,.dash-widget *,
-.brand strong,.brand small,.profile,.command-bar *,.top *{
- color:#fff5ff!important;
-}
-.rail-links a:hover,.rail-links a.active{
- background:linear-gradient(100deg,rgba(255,20,155,.24),rgba(139,53,255,.28))!important;
- border-color:rgba(255,112,224,.58)!important;color:#fff!important;
- box-shadow:0 0 22px rgba(255,53,200,.16)!important;
-}
-.primary,.cockpit-btn:not(.secondary),.button.primary,
-button.primary,.cloud-shortcut b{
- background:linear-gradient(120deg,#ff35c8,#b32dff 55%,#7435ff)!important;
- color:#fff!important;border:1px solid rgba(255,160,236,.72)!important;
- box-shadow:0 8px 26px rgba(255,35,190,.28),0 0 18px rgba(139,53,255,.2)!important;
-}
-.secondary,.cockpit-btn.secondary{
- background:rgba(27,12,48,.94)!important;color:#ffeaff!important;
- border:1px solid rgba(255,91,218,.48)!important;
-}
-.cloud-shortcut{
- background:linear-gradient(145deg,rgba(65,13,77,.96),rgba(25,7,48,.98))!important;
- border:1px solid rgba(255,112,224,.65)!important;color:#fff5ff!important;
- box-shadow:0 14px 32px rgba(0,0,0,.4),0 0 24px rgba(255,53,200,.16)!important;
-}
-.cloud-shortcut strong,.cloud-shortcut small{color:#fff5ff!important}
-.hero-kpi strong,.widget-symbol{color:#ff9be8!important}
-a{color:#ffb6ed}
-input,textarea,select{
- background:rgba(15,7,29,.94)!important;color:#fff5ff!important;
- border:1px solid rgba(255,91,218,.48)!important;
-}
-footer,.footer{color:#e2c9f2!important;background:rgba(18,8,35,.72)!important}
 </style>
 
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script type="module">
+import { ssoReady } from './assets/central-auth.js?v=7';
+try { await ssoReady; }
+catch (error) {
+ const notice=document.createElement('p');
+ notice.className='notice';
+ notice.textContent='Connexion Mon Univers impossible : '+error.message;
+ document.querySelector('.shell')?.prepend(notice);
+}
+</script>
 </body>
 </html>
