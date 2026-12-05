@@ -25,7 +25,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 /* Ajustements demandés : véritable logo R, sphère nuageuse agrandie, planètes en bas */
 .brand-logo{display:block;width:78px!important;height:78px!important;flex:none;object-fit:contain!important;padding:3px!important;border-radius:17px!important;background:#fff!important;border:2px solid #ff55d8!important;box-shadow:0 0 18px #ff149b99,0 0 34px #7900ff88!important}
-.top{background-image:linear-gradient(105deg,rgba(24,7,43,.76),rgba(67,10,74,.68)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-size:cover!important;background-position:center 48%!important;border-color:#ff55d8!important}
+.top{background-image:linear-gradient(105deg,rgba(24,7,43,.76),rgba(67,10,74,.68)),url("../Nuage.JPG")!important;background-size:cover!important;background-position:center 48%!important;border-color:#ff55d8!important}
 .hero-copy{position:relative!important;padding-bottom:62px!important}
 .seven-planets{position:absolute!important;inset:auto 0 4px 0!important;width:100%!important;height:34px!important;z-index:5!important;pointer-events:none!important}
 .seven-planets .planet{top:50%!important;transform:translateY(-50%)!important}
@@ -81,7 +81,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 /* V4 — retour à la sphère originale rose/violette, centre blanc et photo dans le cadre */
 .holo-stage.cloud-photo-stage{position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;width:100%!important;height:520px!important;min-height:520px!important;overflow:visible!important;perspective:1000px!important;border-radius:32px!important}
-.cloud-frame-photo{position:absolute!important;inset:8% 5%!important;z-index:0!important;border-radius:34px!important;background-image:linear-gradient(145deg,rgba(20,5,39,.62),rgba(35,4,50,.72)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border:1px solid #ff8be688!important;box-shadow:inset 0 0 65px #160824aa,0 0 34px #ff35c844!important;opacity:.95!important}
+.cloud-frame-photo{position:absolute!important;inset:8% 5%!important;z-index:0!important;border-radius:34px!important;background-image:linear-gradient(145deg,rgba(20,5,39,.62),rgba(35,4,50,.72)),url("../Nuage.JPG")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border:1px solid #ff8be688!important;box-shadow:inset 0 0 65px #160824aa,0 0 34px #ff35c844!important;opacity:.95!important}
 .holo-core{position:relative!important;z-index:4!important;width:clamp(245px,27vw,350px)!important;height:clamp(245px,27vw,350px)!important;border-radius:50%!important;display:grid!important;place-items:center!important;overflow:visible!important;background:radial-gradient(circle at 34% 27%,#fff9ff 0,#fff0fc 7%,#ffb3ec 15%,#ff55d8 28%,#ff149b 46%,#7900ff 69%,#180b32 87%)!important;border:2px solid #ffd8f7!important;box-shadow:0 0 30px #ff55d8,0 0 76px #ff149b99,0 0 135px #7900ffbb,inset -20px -20px 38px #0d061bcc,inset 14px 12px 30px #fff9!important;animation:coreFloat 5s ease-in-out infinite!important}
 .holo-core:before,.holo-core:after{content:""!important;position:absolute!important;display:block!important;border:2px solid rgba(255,85,216,.9)!important;border-radius:50%!important;inset:-22px!important;transform:rotateX(68deg) rotateZ(-20deg)!important;box-shadow:0 0 22px #ff149b88!important;pointer-events:none!important}
 .holo-core:after{inset:-44px!important;border-color:rgba(168,85,247,.95)!important;transform:rotateX(72deg) rotateZ(52deg)!important;animation:ringSpin 18s linear infinite!important}
@@ -111,7 +111,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
   margin-bottom:22px!important;
   border:2px solid #ff55d8!important;
   border-radius:28px!important;
-  background-image:linear-gradient(105deg,rgba(24,7,43,.70),rgba(67,10,74,.48)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;
+  background-image:linear-gradient(105deg,rgba(24,7,43,.70),rgba(67,10,74,.48)),url("../Nuage.JPG")!important;
   background-size:cover!important;
   background-position:center 48%!important;
   box-shadow:0 20px 58px #0009,0 0 34px #ff149b55,inset 0 1px #ffffff30!important;
@@ -141,7 +141,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 
 /* Correction de lisibilité et agrandissement visible du bandeau Mon Nuage */
-.top{min-height:290px!important;height:auto!important;padding:26px 30px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:hidden!important;background-image:linear-gradient(110deg,rgba(18,4,34,.84),rgba(40,5,54,.68)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-size:100% 100%!important;background-position:center!important}
+.top{min-height:290px!important;height:auto!important;padding:26px 30px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:hidden!important;background-image:linear-gradient(110deg,rgba(18,4,34,.84),rgba(40,5,54,.68)),url("../Nuage.JPG")!important;background-size:100% 100%!important;background-position:center!important}
 .top .brand{flex:1 1 auto!important;min-width:0!important;min-height:220px!important;display:flex!important;align-items:center!important;gap:28px!important;padding:24px 30px!important;border:2px solid #ff70dc!important;border-radius:24px!important;background:linear-gradient(110deg,rgba(25,5,42,.86),rgba(54,8,66,.66))!important;box-shadow:0 0 26px #ff149b55,inset 0 0 24px #ff55d822!important}
 .top .brand-logo{width:126px!important;height:126px!important;max-width:126px!important;max-height:126px!important;flex:0 0 126px!important;object-fit:contain!important}
 .top .brand strong{display:block!important;font-size:clamp(42px,5vw,58px)!important;line-height:1.04!important;color:#fff!important}
