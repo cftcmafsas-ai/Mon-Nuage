@@ -25,7 +25,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 /* Ajustements demandés : véritable logo R, sphère nuageuse agrandie, planètes en bas */
 .brand-logo{display:block;width:78px!important;height:78px!important;flex:none;object-fit:contain!important;padding:3px!important;border-radius:17px!important;background:#fff!important;border:2px solid #ff55d8!important;box-shadow:0 0 18px #ff149b99,0 0 34px #7900ff88!important}
-.top{background-image:linear-gradient(105deg,rgba(24,7,43,.76),rgba(67,10,74,.68)),url("../Nuage.JPG")!important;background-size:cover!important;background-position:center 48%!important;border-color:#ff55d8!important}
+.top{background-image:linear-gradient(105deg,rgba(24,7,43,.76),rgba(67,10,74,.68)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-size:cover!important;background-position:center 48%!important;border-color:#ff55d8!important}
 .hero-copy{position:relative!important;padding-bottom:62px!important}
 .seven-planets{position:absolute!important;inset:auto 0 4px 0!important;width:100%!important;height:34px!important;z-index:5!important;pointer-events:none!important}
 .seven-planets .planet{top:50%!important;transform:translateY(-50%)!important}
@@ -81,7 +81,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 /* V4 — retour à la sphère originale rose/violette, centre blanc et photo dans le cadre */
 .holo-stage.cloud-photo-stage{position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;width:100%!important;height:520px!important;min-height:520px!important;overflow:visible!important;perspective:1000px!important;border-radius:32px!important}
-.cloud-frame-photo{position:absolute!important;inset:8% 5%!important;z-index:0!important;border-radius:34px!important;background-image:linear-gradient(145deg,rgba(20,5,39,.62),rgba(35,4,50,.72)),url("../Nuage.JPG")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border:1px solid #ff8be688!important;box-shadow:inset 0 0 65px #160824aa,0 0 34px #ff35c844!important;opacity:.95!important}
+.cloud-frame-photo{position:absolute!important;inset:8% 5%!important;z-index:0!important;border-radius:34px!important;background-image:linear-gradient(145deg,rgba(20,5,39,.62),rgba(35,4,50,.72)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;border:1px solid #ff8be688!important;box-shadow:inset 0 0 65px #160824aa,0 0 34px #ff35c844!important;opacity:.95!important}
 .holo-core{position:relative!important;z-index:4!important;width:clamp(245px,27vw,350px)!important;height:clamp(245px,27vw,350px)!important;border-radius:50%!important;display:grid!important;place-items:center!important;overflow:visible!important;background:radial-gradient(circle at 34% 27%,#fff9ff 0,#fff0fc 7%,#ffb3ec 15%,#ff55d8 28%,#ff149b 46%,#7900ff 69%,#180b32 87%)!important;border:2px solid #ffd8f7!important;box-shadow:0 0 30px #ff55d8,0 0 76px #ff149b99,0 0 135px #7900ffbb,inset -20px -20px 38px #0d061bcc,inset 14px 12px 30px #fff9!important;animation:coreFloat 5s ease-in-out infinite!important}
 .holo-core:before,.holo-core:after{content:""!important;position:absolute!important;display:block!important;border:2px solid rgba(255,85,216,.9)!important;border-radius:50%!important;inset:-22px!important;transform:rotateX(68deg) rotateZ(-20deg)!important;box-shadow:0 0 22px #ff149b88!important;pointer-events:none!important}
 .holo-core:after{inset:-44px!important;border-color:rgba(168,85,247,.95)!important;transform:rotateX(72deg) rotateZ(52deg)!important;animation:ringSpin 18s linear infinite!important}
@@ -111,7 +111,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
   margin-bottom:22px!important;
   border:2px solid #ff55d8!important;
   border-radius:28px!important;
-  background-image:linear-gradient(105deg,rgba(24,7,43,.70),rgba(67,10,74,.48)),url("../Nuage.JPG")!important;
+  background-image:linear-gradient(105deg,rgba(24,7,43,.70),rgba(67,10,74,.48)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;
   background-size:cover!important;
   background-position:center 48%!important;
   box-shadow:0 20px 58px #0009,0 0 34px #ff149b55,inset 0 1px #ffffff30!important;
@@ -141,7 +141,7 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 
 
 /* Correction de lisibilité et agrandissement visible du bandeau Mon Nuage */
-.top{min-height:290px!important;height:auto!important;padding:26px 30px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:hidden!important;background-image:linear-gradient(110deg,rgba(18,4,34,.84),rgba(40,5,54,.68)),url("../Nuage.JPG")!important;background-size:100% 100%!important;background-position:center!important}
+.top{min-height:290px!important;height:auto!important;padding:26px 30px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;overflow:hidden!important;background-image:linear-gradient(110deg,rgba(18,4,34,.84),rgba(40,5,54,.68)),url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Nuage.JPG")!important;background-size:100% 100%!important;background-position:center!important}
 .top .brand{flex:1 1 auto!important;min-width:0!important;min-height:220px!important;display:flex!important;align-items:center!important;gap:28px!important;padding:24px 30px!important;border:2px solid #ff70dc!important;border-radius:24px!important;background:linear-gradient(110deg,rgba(25,5,42,.86),rgba(54,8,66,.66))!important;box-shadow:0 0 26px #ff149b55,inset 0 0 24px #ff55d822!important}
 .top .brand-logo{width:126px!important;height:126px!important;max-width:126px!important;max-height:126px!important;flex:0 0 126px!important;object-fit:contain!important}
 .top .brand strong{display:block!important;font-size:clamp(42px,5vw,58px)!important;line-height:1.04!important;color:#fff!important}
@@ -149,123 +149,3 @@ body{background:radial-gradient(ellipse at 12% 0%,rgba(144,25,255,.3),transparen
 .top .profile{flex:0 0 auto!important;max-width:230px!important;color:#fff!important}
 .cloud-photo-stage .holo-caption{display:block!important;position:absolute!important;z-index:20!important;left:0!important;right:0!important;bottom:4px!important;width:100%!important;margin:0 auto!important;padding:10px 14px!important;text-align:center!important;font-size:clamp(38px,4.8vw,56px)!important;line-height:1.05!important;font-weight:900!important;letter-spacing:.1px!important;color:#fff!important;background:linear-gradient(90deg,transparent,rgba(24,7,43,.86),transparent)!important;text-shadow:0 0 4px #fff,0 0 18px #ff35c8,0 0 34px #7900ff!important;white-space:normal!important;visibility:visible!important;opacity:1!important}
 @media(max-width:700px){.top{min-height:220px!important;padding:14px!important;gap:10px!important;flex-direction:column!important;align-items:stretch!important}.top .brand{min-height:155px!important;padding:16px!important;gap:16px!important}.top .brand-logo{width:82px!important;height:82px!important;max-width:82px!important;max-height:82px!important;flex:0 0 82px!important}.top .brand strong{font-size:36px!important}.top .brand small{font-size:13px!important}.top .profile{max-width:none!important;text-align:right!important}.cloud-photo-stage .holo-caption{font-size:30px!important;bottom:0!important;padding:8px!important}}
-
-
-/* RESTAURATION MON NUAGE — couche finale unique, après les anciennes variantes */
-:root{
-  color-scheme:dark!important;
-  --nuage-rose:#ff35c8;
-  --nuage-magenta:#ff149b;
-  --nuage-violet:#8b35ff;
-  --nuage-prune:#160824;
-  --nuage-texte:#fff2ff;
-}
-html,body{min-height:100%;background-color:#160824!important;color:var(--nuage-texte)!important}
-body{
-  background-image:linear-gradient(145deg,rgba(18,5,34,.70),rgba(35,5,49,.62) 52%,rgba(15,4,29,.76)),url("../Nuage.JPG")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-attachment:fixed!important;
-  background-repeat:no-repeat!important;
-}
-.shell{max-width:1540px!important}
-.top{
-  min-height:210px!important;height:auto!important;
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  gap:24px!important;padding:24px 30px!important;overflow:hidden!important;
-  border:1px solid rgba(255,112,220,.8)!important;border-radius:26px!important;
-  background:linear-gradient(105deg,rgba(25,5,42,.78),rgba(54,8,66,.62)),url("../Nuage.JPG") center/cover no-repeat!important;
-  box-shadow:0 20px 58px rgba(0,0,0,.42),0 0 34px rgba(255,20,155,.28),inset 0 1px rgba(255,255,255,.2)!important;
-}
-.top .brand{
-  display:flex!important;align-items:center!important;gap:22px!important;
-  flex:1 1 auto!important;min-width:0!important;padding:12px 18px!important;
-  border:1px solid rgba(255,112,220,.55)!important;border-radius:22px!important;
-  background:linear-gradient(110deg,rgba(25,5,42,.78),rgba(54,8,66,.56))!important;
-  box-shadow:0 0 26px rgba(255,20,155,.2),inset 0 0 24px rgba(255,85,216,.1)!important;
-}
-.top .brand-logo{
-  display:block!important;width:100px!important;height:100px!important;max-width:100px!important;max-height:100px!important;
-  flex:0 0 100px!important;object-fit:contain!important;padding:3px!important;
-  border:1px solid #ff9be8!important;border-radius:18px!important;background:rgba(255,255,255,.94)!important;
-  box-shadow:0 0 22px rgba(255,20,155,.55)!important;
-}
-.top .brand strong{display:block!important;color:#fff!important;font-size:clamp(34px,4.2vw,48px)!important;line-height:1.04!important;text-shadow:0 0 22px rgba(255,53,200,.65)!important}
-.top .brand small{display:block!important;margin-top:8px!important;color:#ffe1f8!important;font-size:15px!important}
-.top .profile{color:#fff!important;max-width:230px!important;text-align:right!important}
-.command-bar,.control-rail,.rail-bottom,.panel,.auth-card,.dash-widget,.employee-item,.account,.cloud-shortcut,.hero-kpi{
-  color:#fff2ff!important;
-  background:linear-gradient(145deg,rgba(35,12,57,.94),rgba(17,6,31,.96))!important;
-  border:1px solid rgba(255,53,200,.5)!important;
-  box-shadow:0 15px 42px rgba(0,0,0,.38),0 0 22px rgba(255,20,155,.12),inset 0 1px rgba(255,255,255,.08)!important;
-}
-.command-hero{
-  grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;
-  min-height:480px!important;
-  background:linear-gradient(135deg,rgba(32,8,49,.94),rgba(18,5,34,.9))!important;
-  border:1px solid rgba(255,53,200,.62)!important;
-  box-shadow:0 20px 55px rgba(0,0,0,.34),0 0 28px rgba(255,20,155,.16)!important;
-}
-.hero-copy h1{color:#fff!important;text-shadow:0 0 24px rgba(255,53,200,.55)!important}
-.hero-copy p,.widget-desc,.employee-item span,.panel p{color:#ead8f1!important}
-.holo-stage.cloud-photo-stage{
-  position:relative!important;display:grid!important;place-items:center!important;
-  min-height:440px!important;height:440px!important;overflow:visible!important;isolation:isolate!important;
-}
-.cloud-frame-photo{
-  position:absolute!important;inset:7% 3%!important;z-index:0!important;
-  border:1px solid rgba(255,139,230,.78)!important;border-radius:34px!important;
-  background-image:linear-gradient(145deg,rgba(20,5,39,.32),rgba(35,4,50,.48)),url("../Nuage.JPG")!important;
-  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-  box-shadow:inset 0 0 65px rgba(22,8,36,.55),0 0 34px rgba(255,53,200,.28)!important;
-  opacity:1!important;
-}
-.holo-core{
-  position:relative!important;z-index:4!important;width:clamp(245px,27vw,350px)!important;height:clamp(245px,27vw,350px)!important;
-  display:grid!important;place-items:center!important;overflow:visible!important;border-radius:50%!important;
-  background:radial-gradient(circle at 34% 27%,#fff9ff 0,#fff0fc 7%,#ffb3ec 15%,#ff55d8 28%,#ff149b 46%,#7900ff 69%,#180b32 87%)!important;
-  border:2px solid #ffd8f7!important;
-  box-shadow:0 0 30px #ff55d8,0 0 76px #ff149b99,0 0 135px #7900ffbb,inset -20px -20px 38px #0d061bcc,inset 14px 12px 30px #fff9!important;
-  animation:coreFloat 5s ease-in-out infinite!important;
-}
-.holo-core:before,.holo-core:after{content:""!important;position:absolute!important;display:block!important;border:2px solid rgba(255,85,216,.9)!important;border-radius:50%!important;inset:-22px!important;transform:rotateX(68deg) rotateZ(-20deg)!important;box-shadow:0 0 22px #ff149b88!important;pointer-events:none!important}
-.holo-core:after{inset:-44px!important;border-color:rgba(168,85,247,.95)!important;transform:rotateX(72deg) rotateZ(52deg)!important;animation:ringSpin 18s linear infinite!important}
-.core-white{position:absolute!important;left:50%!important;top:50%!important;width:38%!important;height:38%!important;transform:translate(-50%,-50%)!important;border-radius:50%!important;background:radial-gradient(circle at 36% 30%,#fff 0%,#fff 34%,#fff4fd 55%,#ffd1f4 73%,#ff8be6 100%)!important;box-shadow:0 0 18px 8px #fff,0 0 45px 20px #ffb3ec,0 0 90px 35px #ff55d8aa!important;animation:whiteCorePulse 3.8s ease-in-out infinite!important}
-.seven-planets{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:6!important;pointer-events:none!important}
-.seven-planets .planet{position:absolute!important;display:block!important;border-radius:50%!important;background:radial-gradient(circle at 32% 28%,#fff 0 18%,#ffe8fa 28%,#ff65d2 58%,#7900ff 100%)!important;box-shadow:0 0 12px 4px #ff58d6aa,0 0 28px 8px #ff149b88!important;animation:planetFloat 5s ease-in-out infinite,planetGlow 3s ease-in-out infinite alternate!important}
-.seven-planets .p1{left:10%!important;top:27%!important;width:17px!important;height:17px!important}
-.seven-planets .p2{left:25%!important;top:9%!important;width:25px!important;height:25px!important}
-.seven-planets .p3{left:68%!important;top:11%!important;width:13px!important;height:13px!important}
-.seven-planets .p4{right:9%!important;top:36%!important;width:21px!important;height:21px!important}
-.seven-planets .p5{left:24%!important;bottom:12%!important;width:11px!important;height:11px!important}
-.seven-planets .p6{left:72%!important;bottom:9%!important;width:29px!important;height:29px!important}
-.seven-planets .p7{right:23%!important;top:70%!important;width:15px!important;height:15px!important}
-.cloud-photo-stage .holo-orbit{position:absolute!important;z-index:2!important;width:clamp(360px,39vw,470px)!important;height:clamp(360px,39vw,470px)!important;border:2px solid #ff8be6!important;border-radius:50%!important;transform:rotateX(68deg) rotateZ(-20deg)!important;box-shadow:0 0 28px #ff35c899,inset 0 0 22px #ff35c833!important;animation:ringSpin 20s linear infinite!important}
-.cloud-photo-stage .holo-orbit.two{width:clamp(410px,44vw,530px)!important;height:clamp(410px,44vw,530px)!important;border-color:#a66bff!important;transform:rotateX(72deg) rotateZ(38deg)!important;animation:ringSpin 28s linear infinite reverse!important}
-.cloud-photo-stage .holo-caption{position:absolute!important;z-index:7!important;left:0!important;right:0!important;bottom:3px!important;width:100%!important;text-align:center!important;color:#fff!important;font-size:clamp(28px,3.2vw,42px)!important;font-weight:900!important;text-shadow:0 0 14px #fff,0 0 28px #ff35c8,0 0 48px #7900ff!important}
-.rail-links a,.widget-links a,.quick-access a{color:#ffe0f8!important}
-.cockpit-btn,.cloud-shortcut,.contact-cta{border-color:#ff65d5!important}
-.footer{color:#ead8f1!important}
-@media(max-width:900px){
- .command-hero{grid-template-columns:1fr!important}
- .holo-stage.cloud-photo-stage{height:400px!important;min-height:400px!important}
- .holo-core{width:290px!important;height:290px!important}
- .cloud-photo-stage .holo-orbit{width:370px!important;height:370px!important}
- .cloud-photo-stage .holo-orbit.two{width:420px!important;height:420px!important}
-}
-@media(max-width:700px){
- .top{min-height:0!important;padding:14px!important;gap:12px!important;flex-direction:column!important;align-items:stretch!important}
- .top .brand{gap:14px!important;padding:12px!important}
- .top .brand-logo{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;flex:0 0 76px!important}
- .top .brand strong{font-size:32px!important}
- .top .brand small{font-size:12px!important}
- .top .profile{max-width:none!important;text-align:right!important}
- .holo-stage.cloud-photo-stage{height:340px!important;min-height:340px!important}
- .holo-core{width:215px!important;height:215px!important}
- .cloud-photo-stage .holo-orbit{width:270px!important;height:270px!important}
- .cloud-photo-stage .holo-orbit.two{width:305px!important;height:305px!important}
- .cloud-frame-photo{inset:8% 1%!important;border-radius:22px!important}
-}
-@media(prefers-reduced-motion:reduce){
- .holo-core,.holo-core:after,.core-white,.seven-planets .planet,.cloud-photo-stage .holo-orbit{animation:none!important}
-}
