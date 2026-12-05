@@ -555,8 +555,12 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script type="module">
-import { ssoReady } from './assets/central-auth.js?v=7';
-try { await ssoReady; }
+import { centralAuth, ssoReady } from './assets/central-auth.js?v=8';
+try {
+ await ssoReady;
+ const { data: { session } } = await centralAuth.auth.getSession();
+ if (session?.user) location.replace('home.html');
+}
 catch (error) {
  const notice=document.createElement('p');
  notice.className='notice';
