@@ -71,7 +71,7 @@ Deno.serve(async req=>{
    return out(swap(data,legacy.id,auth.user.id),upstream.status);
   }
   if(b.action==="storage"){
-   const op=String(b.operation||""),bucket="mon-univers-private",root=auth.user.id+"/mon-nuage/";
+   const op=String(b.operation||""),bucket="mon-univers",root=auth.user.id+"/mon-nuage/";
    const path=String(b.path||"");
    if(op!=="list"&&!path.startsWith(root))return out({error:"Path denied"},403);
    if(op==="list"){
