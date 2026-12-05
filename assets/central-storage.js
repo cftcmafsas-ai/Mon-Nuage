@@ -2,7 +2,7 @@ import { centralAuth, requireMonNuageUser } from './central-auth.js?v=7';
 
 const user = await requireMonNuageUser();
 const uid = user.id;
-const bucket = 'mon-univers-private';
+const bucket = 'mon-univers';
 const db = centralAuth;
 
 function assertOwnedPath(path) {
