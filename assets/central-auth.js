@@ -50,4 +50,4 @@ export async function requireMonNuageUser({ redirect = true } = {}) {
   return data.user;
 }
 
-export { centralAuth };
+export { centralAuth, ssoReady };
