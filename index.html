@@ -385,7 +385,7 @@ body[data-theme="light"] .auth-card .pending{background:#fff7e8;border-color:#f0
 body[data-theme="light"] .profile{background:linear-gradient(110deg,#fff0fa,#eaf7ff);border-color:#e8b6d6;color:#805078;box-shadow:0 0 0 3px #f4c7e522,0 0 20px #ed9dcc22}
 
 
-/* Mon Nuage reprend la structure cockpit de Mon Univers, avec son identité céleste. */
+/* Mon Nuage reprend la structure cockpit de Mon Administration, avec son identité céleste. */
 :root{color-scheme:light;--bg:#f4e5f1;--panel:rgba(255,249,255,.82);--panel2:rgba(255,239,250,.76);--line:rgba(132,75,139,.24);--text:#42294d;--muted:#806b88;--accent:#d68ac2;--mint:#9a68a8;--space:#f5d9ec;--glass:rgba(255,244,253,.76);--glass-hi:rgba(255,250,255,.88);--cyan:#eeb7df;--violet:#a77ac5;--ice:#4c3158;--dim:#8a6d94}
 html{background:#f4e5f1}
 body{background:linear-gradient(145deg,#f8e6f4 0%,#f2d8ed 45%,#e7d8f4 100%);color:#5c355f;min-height:100vh;overflow-x:hidden}
@@ -435,53 +435,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:600px){.shell{padding:12px 11px 32px}.top{padding:11px}.control-shell{min-height:0}.control-rail{padding:15px 12px}.rail-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-links a{font-size:12px;padding:9px 8px}.command-bar{align-items:flex-start;flex-direction:column}.command-actions{width:100%;flex-wrap:wrap}.command-hero{padding:24px 20px;min-height:0}.hero-copy h1{font-size:34px}.hero-kpis{gap:7px}.hero-kpi{min-width:0;flex:1}.holo-stage{height:205px}.holo-core{width:130px;height:130px}.holo-orbit{width:180px;height:180px}.holo-orbit.two{width:220px;height:220px}#cloud-shortcuts{grid-template-columns:1fr}.dash-widget,.dash-widget.wide,.dash-widget.full{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129-4"><link rel="stylesheet" href="assets/electric-theme.css?v=2"><link rel="stylesheet" href="assets/nuage-final.css?v=20261129-4"><link rel="stylesheet" href="assets/rose-cockpit.css?v=20261129-4"><style id="nuage-rose-cockpit-root-v4">body{color:#fff3fa!important;background:radial-gradient(ellipse 42% 24% at 8% 12%,rgba(255,255,255,.92),transparent 72%),radial-gradient(ellipse 42% 28% at 95% 22%,rgba(255,255,255,.86),transparent 74%),radial-gradient(ellipse at 50% 88%,rgba(255,211,235,.78),transparent 58%),linear-gradient(180deg,#c9deef 0%,#f0d7eb 48%,#e8c9e5 100%)!important;background-attachment:fixed!important}.shell{position:relative;z-index:1}.top{background-image:linear-gradient(110deg,rgba(24,7,43,.76),rgba(67,10,74,.48)),url("Nuage.JPG")!important;background-position:center 48%!important;background-size:cover!important;border:1px solid rgba(255,195,229,.5)!important;box-shadow:0 20px 58px rgba(48,17,54,.24),0 0 30px rgba(226,112,171,.18)!important}.top .brand,.control-rail,.command-hero,.dash-widget,.panel,.employee-item,.account{color:#fff3fa!important;background:linear-gradient(145deg,rgba(75,35,73,.92),rgba(34,20,48,.95))!important;border:1px solid rgba(255,190,224,.32)!important;box-shadow:0 18px 48px rgba(35,12,43,.28),inset 0 1px rgba(255,255,255,.12)!important;backdrop-filter:blur(20px) saturate(140%)!important}.top .brand strong,.top .brand small,.control-rail strong,.command-hero strong,.dash-widget,.panel h1,.panel h2,.panel h3,.employee-item strong,.account strong{color:#fff3fa!important}.top .brand small,.dash-widget p,.panel p,.employee-item span,.account small{color:#e8c9df!important}.control-rail a,.command-actions a,.cloud-shortcut{border-color:rgba(255,190,224,.35)!important}button,.cockpit-btn{border-radius:15px!important} @media(max-width:700px){body{background-attachment:scroll!important}}</style>
-<style id="nuage-brand-direct-sur-photo">
-/* Identité Mon Nuage directement sur la photo : aucun panneau autour du logo et du titre. */
-.top .brand{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-  padding:0!important;
-  border-radius:0!important;
-}
-.top .brand-logo{
-  width:clamp(64px,8vw,92px)!important;
-  height:clamp(64px,8vw,92px)!important;
-  object-fit:contain!important;
-  padding:0!important;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:0 5px 22px rgba(30,8,35,.28)!important;
-}
-.top .brand strong{
-  color:#fff8ff!important;
-  font-size:clamp(23px,3.2vw,34px)!important;
-  line-height:1.12!important;
-  text-shadow:0 2px 14px rgba(38,9,39,.75),0 0 24px rgba(255,191,229,.35)!important;
-}
-.top .brand small{
-  display:block!important;
-  margin-top:5px!important;
-  color:#fff1fa!important;
-  font-size:clamp(12px,1.5vw,15px)!important;
-  font-weight:650!important;
-  text-shadow:0 2px 12px rgba(38,9,39,.85)!important;
-}
-@media(max-width:600px){
-  .top{gap:10px!important;padding:12px!important}
-  .top .brand{gap:10px!important;min-width:0!important}
-  .top .brand-logo{width:58px!important;height:58px!important}
-  .top .brand strong{font-size:21px!important}
-  .top .brand small{font-size:11px!important;line-height:1.35!important}
-}
-
-</style>
-
-</head>
+<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261129-3"></head>
 <body>
 <main class="shell">
 <header class="top">
@@ -535,24 +489,9 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
   <div class="employee-item"><strong>♙ Vos contacts</strong><span>Reliez vos personnes et vos souvenirs dans un même univers.</span></div>
  </div>
 </section>
-
+<section class="contact-zone" id="contact"><div><span class="contact-kicker">Restons en lien</span><h2>Un renseignement ? Besoin d’aide ?</h2><p>Retrouvez votre espace Contacts et vos informations de contact.</p></div><a href="contacts.html" class="contact-cta">Ouvrir mes contacts ↗</a></section>
 <footer class="footer">Mon Nuage · Votre espace de stockage dans les nuages</footer>
 </main>
-
-<style id="nuage-main-frame-violet-test">
-/* Essai demandé : recoloration du grand cadre principal uniquement */
-.control-main > .command-hero{
-  background:
-    radial-gradient(ellipse at 76% 45%,rgba(137,105,255,.30),transparent 40%),
-    radial-gradient(ellipse at 12% 0%,rgba(111,77,235,.25),transparent 48%),
-    linear-gradient(115deg,rgba(65,49,155,.97),rgba(35,29,91,.98) 66%,rgba(23,24,66,.98))!important;
-  border-color:rgba(173,153,255,.62)!important;
-  box-shadow:0 24px 70px rgba(10,6,40,.55),0 0 34px rgba(111,87,255,.16),inset 0 1px rgba(255,255,255,.18)!important;
-}
-</style>
-
-
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script type="module">
 import { centralAuth, ssoReady } from './assets/central-auth.js?v=8';
@@ -560,8 +499,7 @@ try {
  await ssoReady;
  const { data: { session } } = await centralAuth.auth.getSession();
  if (session?.user) location.replace('home.html');
-}
-catch (error) {
+} catch (error) {
  const notice=document.createElement('p');
  notice.className='notice';
  notice.textContent='Connexion Mon Univers impossible : '+error.message;
