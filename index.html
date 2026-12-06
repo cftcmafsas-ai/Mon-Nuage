@@ -1103,6 +1103,40 @@ body > .holo-core.nuage-screen-traveller::after,
 }
 </style>
 
+
+<!-- MON-NUAGE-SPHERE-INDEPENDANTE-20261206 -->
+<style id="mon-nuage-sphere-independante">
+/* Sphère indépendante du HTML et des scripts de la scène d'accueil. */
+body::after{
+ content:""!important;
+ display:block!important;
+ position:fixed!important;
+ width:clamp(104px,14vw,158px)!important;
+ height:clamp(104px,14vw,158px)!important;
+ left:calc(50vw - clamp(52px,7vw,79px))!important;
+ top:calc(50vh - clamp(52px,7vw,79px))!important;
+ z-index:0!important;
+ pointer-events:none!important;
+ border:1px solid rgba(255,238,255,.95)!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 32% 26%,#fff 0%,#fffaff 7%,#f9dafa 17%,#e7b0ed 31%,#c486dc 49%,#9860bf 67%,#633b8d 82%,#29183f 100%)!important;
+ box-shadow:0 0 14px rgba(255,255,255,.95),0 0 38px rgba(242,157,255,.9),0 0 82px rgba(176,91,255,.75),0 0 135px rgba(255,77,205,.38),inset -18px -18px 30px rgba(28,9,47,.62),inset 10px 8px 24px rgba(255,255,255,.78)!important;
+ animation:nuageIndependentOrb 26s ease-in-out infinite alternate!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+@keyframes nuageIndependentOrb{
+ 0%{transform:translate(-34vw,-27vh) scale(.92)}
+ 25%{transform:translate(31vw,-25vh) scale(1)}
+ 50%{transform:translate(30vw,27vh) scale(.96)}
+ 75%{transform:translate(-32vw,26vh) scale(1.04)}
+ 100%{transform:translate(0,0) scale(.98)}
+}
+@media(max-width:700px){
+ body::after{width:clamp(92px,25vw,128px)!important;height:clamp(92px,25vw,128px)!important;left:calc(50vw - clamp(46px,12.5vw,64px))!important;top:calc(50dvh - clamp(46px,12.5vw,64px))!important}
+}
+</style>
+
 </head>
 <body>
 <main class="shell">
