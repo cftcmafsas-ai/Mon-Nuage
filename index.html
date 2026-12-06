@@ -1018,6 +1018,65 @@ body > .holo-core.nuage-screen-traveller{display:none!important}
 @media(max-width:700px){.holo-stage.cloud-photo-stage{width:100vw!important;height:100dvh!important}}
 </style>
 
+
+<!-- MON-NUAGE-FOND-IMAGE-ET-SPHERE-ORIGINALE-20261206 -->
+<style id="mon-nuage-fond-image-sphere-originale">
+/* Nouvelle image déposée dans le dépôt GitHub : chemin et casse exacts. */
+html,body{min-height:100%;background-color:#08050b!important}
+body{
+ background-image:url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+ position:relative!important;
+ isolation:isolate!important;
+}
+.shell{position:relative!important;z-index:1!important;isolation:isolate!important;background:transparent!important}
+/* Sphère d'origine : volume rose/violet, lueur douce et trajectoire sur tout l'écran. */
+body>.holo-core.nuage-screen-traveller{
+ --orb-size:clamp(96px,13vw,156px);
+ position:fixed!important;
+ z-index:0!important;
+ display:grid!important;
+ place-items:center!important;
+ width:var(--orb-size)!important;
+ height:var(--orb-size)!important;
+ min-width:var(--orb-size)!important;
+ min-height:var(--orb-size)!important;
+ margin:0!important;
+ left:4vw;
+ top:5vh;
+ border:1px solid rgba(255,235,255,.9)!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 34% 27%,#ffffff 0%,#fff8ff 7%,#f5c7f1 18%,#d89ae6 34%,#a76bca 53%,#71469e 70%,#39245e 84%,#1a102b 100%)!important;
+ box-shadow:0 0 12px rgba(255,255,255,.95),0 0 34px rgba(242,157,255,.9),0 0 75px rgba(176,91,255,.75),0 0 130px rgba(255,77,205,.36),inset -17px -17px 30px rgba(28,9,47,.65),inset 10px 8px 24px rgba(255,255,255,.72)!important;
+ opacity:1!important;
+ visibility:visible!important;
+ overflow:visible!important;
+ transform:none!important;
+ animation:nuageScreenFlight 54s ease-in-out infinite alternate!important;
+ will-change:left,top!important;
+ pointer-events:none!important;
+}
+body>.holo-core.nuage-screen-traveller::before,
+body>.holo-core.nuage-screen-traveller::after{display:none!important;content:none!important}
+@keyframes nuageScreenFlight{
+ 0%{left:4vw;top:5vh}
+ 13%{left:calc(100vw - var(--orb-size) - 18px);top:8vh}
+ 27%{left:calc(100vw - var(--orb-size) - 18px);top:calc(100vh - var(--orb-size) - 18px)}
+ 41%{left:8vw;top:calc(100vh - var(--orb-size) - 18px)}
+ 55%{left:42vw;top:16vh}
+ 69%{left:12vw;top:48vh}
+ 83%{left:calc(100vw - var(--orb-size) - 18px);top:54vh}
+ 100%{left:48vw;top:4vh}
+}
+@media(max-width:700px){
+ body{background-attachment:scroll!important}
+ body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)}
+}
+</style>
+
 </head>
 <body>
 <main class="shell">
@@ -1096,6 +1155,21 @@ try {
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
 
 
+
+
+<script id="mon-nuage-sphere-deplacement-ecran">
+/* Déplacer l'élément sphère d'origine dans la couche de fond, derrière l'interface. */
+(function(){
+ function placeSphere(){
+  const sphere=document.querySelector(".holo-stage .holo-core");
+  if(!sphere || sphere.classList.contains("nuage-screen-traveller")) return;
+  sphere.classList.add("nuage-screen-traveller");
+  document.body.appendChild(sphere);
+ }
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",placeSphere,{once:true});
+ else placeSphere();
+})();
+</script>
 
 </body>
 </html>
