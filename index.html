@@ -1184,16 +1184,28 @@ try {
 
 
 <script id="mon-nuage-sphere-deplacement-ecran">
-/* Déplacer l'élément sphère d'origine dans la couche de fond, derrière l'interface. */
+/* Placement robuste de la sphère : on la garde visible derrière l'interface. */
 (function(){
  function placeSphere(){
-  const sphere=document.querySelector(".holo-stage .holo-core");
-  if(!sphere || sphere.classList.contains("nuage-screen-traveller")) return;
+  const sphere=document.querySelector(".holo-core");
+  if(!sphere) return;
   sphere.classList.add("nuage-screen-traveller");
-  document.body.appendChild(sphere);
+  if(sphere.parentElement!==document.body) document.body.appendChild(sphere);
+  const styles={
+   display:"grid",visibility:"visible",opacity:"1",position:"fixed",
+   zIndex:"0",pointerEvents:"none",width:"clamp(96px,13vw,156px)",
+   height:"clamp(96px,13vw,156px)",minWidth:"clamp(96px,13vw,156px)",
+   minHeight:"clamp(96px,13vw,156px)",left:"4vw",top:"5vh",
+   border:"1px solid rgba(255,235,255,.9)",borderRadius:"50%",
+   background:"radial-gradient(circle at 34% 27%,#fff 0%,#fff8ff 7%,#f5c7f1 18%,#d89ae6 34%,#a76bca 53%,#71469e 70%,#39245e 84%,#1a102b 100%)",
+   boxShadow:"0 0 12px rgba(255,255,255,.95),0 0 34px rgba(242,157,255,.9),0 0 75px rgba(176,91,255,.75),0 0 130px rgba(255,77,205,.36),inset -17px -17px 30px rgba(28,9,47,.65),inset 10px 8px 24px rgba(255,255,255,.72)",
+   animation:"nuageScreenFlight 54s ease-in-out infinite alternate"
+  };
+  Object.entries(styles).forEach(([key,value])=>sphere.style.setProperty(key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase()),value,"important"));
  }
  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",placeSphere,{once:true});
  else placeSphere();
+ window.addEventListener("pageshow",placeSphere);
 })();
 </script>
 
