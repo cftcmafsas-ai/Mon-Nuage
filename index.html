@@ -911,6 +911,56 @@ body :is(.employee-item,.hero-kpi,.account,.app,.cloud-shortcut,.widget-symbol,
 .holo-orbit,.seven-planets,.planet{animation-play-state:running!important}
 </style>
 
+
+<!-- MON-NUAGE-CADRES-ARRONDIS-ROSES-ET-SPHERE-ORIGINALE-20261206 -->
+<style id="mon-nuage-cadres-arrondis-sphere-originale">
+/* Les grands conteneurs carrés disparaissent : on conserve le contenu et les cartes. */
+body :is(.control-shell,.control-main,.dash-grid,.command-hero,.storage-universe,#accueil,.contact-zone,.employee-grid,.account-grid,.apps){
+  border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+/* Les encadrements utiles, tous arrondis, passent en rose lumineux. */
+body :is(.command-bar,.dash-widget,.employee-item,.hero-kpi,.account,.app,.cloud-shortcut,.widget-symbol,.app-icon,.access-row,.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,.quick-access a,.rail-links a,.cockpit-btn,.contact-cta,.rail-bottom,.notice){
+  border:1.5px solid var(--nuage-neon-pink)!important;
+  border-radius:16px!important;
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:0 0 8px rgba(255,79,207,.48),0 0 18px rgba(255,79,207,.14)!important;
+}
+/* Retour à la sphère d'origine, dans son emplacement holographique initial. */
+.holo-stage.cloud-photo-stage{
+  position:relative!important;inset:auto!important;z-index:1!important;
+  display:grid!important;place-items:center!important;
+  width:auto!important;height:250px!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  overflow:visible!important;perspective:700px!important;
+  background:transparent!important;pointer-events:none!important;
+}
+.cloud-frame-photo{display:none!important}
+.holo-stage .holo-core,
+body > .holo-core.nuage-screen-traveller{
+  position:relative!important;left:auto!important;top:auto!important;
+  z-index:2!important;display:grid!important;place-items:center!important;
+  width:164px!important;height:164px!important;min-width:164px!important;min-height:164px!important;
+  margin:0!important;border:0!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#d6ffff 0,#62dff8 4%,#368acb 15%,#423c9b 40%,#111d50 66%,#07132c 75%)!important;
+  box-shadow:0 0 25px #62dfff9c,0 0 65px #4b9dff75,0 0 120px #806cff4a,inset -15px -15px 32px #02091e,inset 10px 8px 25px #b4ffff70!important;
+  opacity:1!important;visibility:visible!important;overflow:visible!important;
+  transform:none!important;animation:coreFloat 5s ease-in-out infinite!important;
+  will-change:transform!important;pointer-events:none!important;
+}
+.holo-stage .holo-core .core-white,
+body > .holo-core.nuage-screen-traveller .core-white{display:none!important}
+.holo-stage .holo-core::before,.holo-stage .holo-core::after,
+body > .holo-core.nuage-screen-traveller::before,
+body > .holo-core.nuage-screen-traveller::after,
+.holo-stage .holo-orbit,.holo-stage .seven-planets,
+.holo-stage .holo-point,.holo-stage .planet{display:none!important;content:none!important;animation:none!important}
+</style>
+
 </head>
 <body>
 <main class="shell">
@@ -988,15 +1038,7 @@ try {
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
 
-<script>
-/* Le script est placé après le HTML : déplacer immédiatement la sphère hors de la scène fixe. */
-(function () {
-  const sphere = document.querySelector(".holo-stage .holo-core");
-  if (!sphere) return;
-  sphere.classList.add("nuage-screen-traveller");
-  document.body.appendChild(sphere);
-})();
-</script>
+
 
 </body>
 </html>
