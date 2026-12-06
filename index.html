@@ -670,6 +670,68 @@ img,svg,video,canvas{opacity:1!important;filter:none!important}
 }
 </style>
 
+
+<!-- MON-NUAGE-FOND-NOIR-REFLETS-ROSES-20261206 -->
+<style id="mon-nuage-fond-noir-reflets">
+:root{
+ --nuage-electric-violet:#a34dff;
+ --nuage-electric-violet-soft:rgba(163,77,255,.92);
+ --nuage-neon-pink:#ff4fcf;
+ --nuage-neon-pink-soft:rgba(255,79,207,.9);
+}
+/* Fond noir profond, avec quelques reflets roses diffus. La sphère reste au premier plan, à sa position actuelle. */
+html,body{background:#050307!important;background-color:#050307!important}
+body{background-image:
+ radial-gradient(ellipse at 18% 22%,rgba(255,54,190,.13) 0%,transparent 34%),
+ radial-gradient(ellipse at 82% 68%,rgba(224,43,173,.10) 0%,transparent 36%),
+ radial-gradient(ellipse at 52% 105%,rgba(255,74,210,.07) 0%,transparent 42%)!important}
+.cloud-frame-photo{
+ background-color:#050307!important;
+ background-image:
+ radial-gradient(ellipse at 16% 20%,rgba(255,55,190,.16) 0%,transparent 31%),
+ radial-gradient(ellipse at 84% 72%,rgba(220,48,180,.12) 0%,transparent 34%),
+ radial-gradient(ellipse at 52% 105%,rgba(255,76,210,.08) 0%,transparent 40%)!important;
+ background-position:center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+/* Grand cadre du bandeau avec le logo : contour violet électrique. */
+body .top{
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ border:2px solid var(--nuage-electric-violet)!important;
+ box-shadow:0 0 7px rgba(163,77,255,.72),0 0 22px rgba(163,77,255,.28)!important;
+}
+/* Encadrement du logo, assorti au grand cadre. */
+body .top .brand-logo{
+ border:2px solid var(--nuage-electric-violet)!important;
+ box-shadow:0 0 8px rgba(163,77,255,.75),0 0 22px rgba(163,77,255,.30)!important;
+}
+/* Grands cadres et sections principales : violet électrique. */
+body :is(.command-hero,.storage-universe,#accueil,.contact-zone,.control-rail,
+.control-main,.command-bar,.dash-widget.wide,.dash-widget.full,.panel){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ border:2px solid var(--nuage-electric-violet)!important;
+ box-shadow:0 0 8px rgba(163,77,255,.48),0 0 22px rgba(163,77,255,.16)!important;
+}
+/* Les cadres internes et les petites cartes restent rose lumineux. */
+body :is(.employee-item,.hero-kpi,.account,.app,.cloud-shortcut,.widget-symbol,
+.app-icon,.access-row,.folder,.folder-card,.file,.file-card,.file-item,
+.photo-card,.widget-link,.quick-access a,.rail-links a,.cockpit-btn,
+.contact-cta){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ border:1.5px solid var(--nuage-neon-pink)!important;
+ box-shadow:0 0 8px rgba(255,79,207,.48),0 0 18px rgba(255,79,207,.14)!important;
+}
+/* La sphère, ses anneaux et ses animations ne sont pas modifiés. */
+.holo-core,.holo-core:before,.holo-core:after,
+.holo-orbit,.seven-planets,.planet{animation-play-state:running!important}
+</style>
+
 </head>
 <body>
 <main class="shell">
