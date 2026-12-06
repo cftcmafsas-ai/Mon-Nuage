@@ -1077,6 +1077,32 @@ body>.holo-core.nuage-screen-traveller::after{display:none!important;content:non
 }
 </style>
 
+
+<!-- MON-NUAGE-CORRECTION-AFFICHAGE-SPHERE-20261206 -->
+<style id="mon-nuage-correction-affichage-sphere">
+/* Annule l'ancien display:none qui rendait la sphère invisible après son déplacement. */
+body > .holo-core.nuage-screen-traveller{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:fixed!important;
+ z-index:0!important;
+ pointer-events:none!important;
+}
+/* Les éléments orbitaux restent masqués : seule la sphère volumétrique est visible. */
+body > .holo-core.nuage-screen-traveller::before,
+body > .holo-core.nuage-screen-traveller::after,
+.holo-stage .holo-orbit,
+.holo-stage .seven-planets,
+.holo-stage .holo-point,
+.holo-stage .planet,
+.holo-stage .holo-caption{
+ display:none!important;
+ content:none!important;
+ animation:none!important;
+}
+</style>
+
 </head>
 <body>
 <main class="shell">
