@@ -435,6 +435,52 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:900px){.control-shell{grid-template-columns:1fr}.control-rail{display:block}.rail-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-bottom{margin-top:16px}.command-hero{grid-template-columns:1fr}.holo-stage{height:220px}}
 @media(max-width:600px){.shell{padding:12px 11px 32px}.top{padding:11px}.control-shell{min-height:0}.control-rail{padding:15px 12px}.rail-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-links a{font-size:12px;padding:9px 8px}.command-bar{align-items:flex-start;flex-direction:column}.command-actions{width:100%;flex-wrap:wrap}.command-hero{padding:24px 20px;min-height:0}.hero-copy h1{font-size:34px}.hero-kpis{gap:7px}.hero-kpi{min-width:0;flex:1}.holo-stage{height:205px}.holo-core{width:130px;height:130px}.holo-orbit{width:180px;height:180px}.holo-orbit.two{width:220px;height:220px}#cloud-shortcuts{grid-template-columns:1fr}.dash-widget,.dash-widget.wide,.dash-widget.full{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* EXPERIMENT TRANSPARENCE — ancienne version Mon Nuage */
+:root{--nuage-outline:rgba(207,235,255,.28);--nuage-glow:rgba(108,210,255,.12)}
+html,body{background-color:#050a16!important}
+.control-rail,.command-hero,.dash-widget,.panel,.auth-card,.command-bar,.nav,
+.app,.employee-item,.account,.hero-kpi,.quick-access a,.widget-link,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card{
+ background:transparent!important;
+ background-image:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ box-shadow:none!important;
+}
+.control-rail,.command-hero,.dash-widget,.panel,.auth-card,.command-bar,.nav,
+.app,.employee-item,.account,.hero-kpi,.quick-access a,.widget-link,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card{
+ border:1px solid var(--nuage-outline)!important;
+}
+.app:before,.app:after{display:none!important;content:none!important}
+.control-rail,.command-hero,.dash-widget,.panel,.auth-card,.command-bar,.nav,.app,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card{border-radius:16px!important}
+.folder,.folder-card{padding:16px!important;min-height:110px}
+.file,.file-card,.file-item{padding:12px 14px!important}
+.photo-card img,.photo-grid img,.photo img,.gallery img{opacity:1!important;filter:none!important}
+.brand strong,.section-head h2,.panel h2,.app h3,.access-row strong,
+.employee-item strong,.account strong,.hero-copy h1,.widget-number,
+.folder-name,.file-name{color:#f4f8ff!important;text-shadow:0 1px 9px rgba(0,0,0,.72),0 0 16px rgba(0,0,0,.35)!important}
+.brand small,.hero-copy p,.section-head p,.panel>p,.app p,.status,
+.access-row span,.employee-item span,.account small,.widget-desc,
+.folder-meta,.file-type{color:rgba(239,247,255,.82)!important;text-shadow:0 1px 7px rgba(0,0,0,.8)!important}
+.rail-links a,.nav a,.quick-access a,.widget-link{color:#edf7ff!important;background:transparent!important}
+.folder:hover,.folder-card:hover,.file:hover,.file-card:hover,.file-item:hover,
+.app:hover,.dash-widget:hover,.panel:hover{
+ border-color:rgba(221,244,255,.58)!important;
+ box-shadow:0 0 22px var(--nuage-glow)!important;
+}
+.folder-icon,.file-icon,.app-icon,.access-icon,.account-mark{
+ background:transparent!important;box-shadow:none!important;
+ border:1px solid rgba(211,238,255,.32)!important;
+}
+.folder-icon,.file-icon{color:#f4faff!important}
+.photo-card,.photo-grid figure,.photo,figure.photo{overflow:hidden}
+.photo-card img,.photo-grid img,.photo img{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Fin de l’expérience transparence */
+
 </style>
 <link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"></head>
 <body>
