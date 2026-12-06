@@ -552,6 +552,47 @@ body > .holo-core.nuage-screen-traveller {
   }
 }
 
+
+/* MON-NUAGE-SPHERE-RESTAUREE-TRAJECTOIRE-LIBRE-20261206 */
+/* Restauration de la matière lumineuse de la sphère : les transparences des cadres ne s'appliquent pas à elle. */
+body > .holo-core.nuage-screen-traveller {
+  background: radial-gradient(circle at 34% 27%,
+    #ffffff 0%, #fff8ff 7%, #f5c7f1 18%, #d89ae6 34%,
+    #a76bca 53%, #71469e 70%, #39245e 84%, #1a102b 100%) !important;
+  background-color: #9c67c9 !important;
+  border: 1px solid rgba(255,235,255,.9) !important;
+  box-shadow:
+    0 0 12px rgba(255,255,255,.95),
+    0 0 34px rgba(242,157,255,.9),
+    0 0 75px rgba(176,91,255,.75),
+    0 0 130px rgba(255,77,205,.36),
+    inset -17px -17px 30px rgba(28,9,47,.65),
+    inset 10px 8px 24px rgba(255,255,255,.72) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  animation: nuageScreenFlight 38s linear infinite alternate !important;
+  will-change: left, top;
+}
+/* Trajectoire ample et continue : coins, bords et traversées diagonales du viewport. */
+@keyframes nuageScreenFlight {
+  0%   { left: 1vw; top: 2vh; }
+  12%  { left: 72vw; top: 3vh; }
+  24%  { left: 84vw; top: 42vh; }
+  36%  { left: 58vw; top: 82vh; }
+  48%  { left: 2vw; top: 76vh; }
+  60%  { left: 18vw; top: 38vh; }
+  72%  { left: 78vw; top: 68vh; }
+  84%  { left: 43vw; top: 8vh; }
+  100% { left: 5vw; top: 48vh; }
+}
+/* Le mouvement demandé reste actif même si le système préfère réduire les animations. */
+@media (prefers-reduced-motion: reduce) {
+  body > .holo-core.nuage-screen-traveller {
+    animation: nuageScreenFlight 38s linear infinite alternate !important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"><!-- MON-NUAGE-TRANSPARENCE-FINALE-20261206 -->
 <style id="mon-nuage-transparence-finale">
