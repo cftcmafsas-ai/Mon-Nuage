@@ -482,7 +482,39 @@ html,body{background-color:#050a16!important}
 /* Fin de l’expérience transparence */
 
 </style>
-<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"></head>
+<link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"><!-- MON-NUAGE-TRANSPARENCE-FINALE-20261206 -->
+<style id="mon-nuage-transparence-finale">
+:root{--nuage-outline:rgba(207,235,255,.22);--nuage-glow:rgba(108,210,255,.10)}
+/* Surfaces de l'interface : laisser apparaître le fond du site */
+html,body{background-color:transparent!important}
+.control-rail,.command-hero,.dash-widget,.panel,.auth-card,.command-bar,.nav,
+.app,.employee-item,.account,.hero-kpi,.quick-access a,.widget-link,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card{
+ background:transparent!important;background-image:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:none!important;border:1px solid var(--nuage-outline)!important;
+}
+.app:before,.app:after{display:none!important;content:none!important}
+.control-rail,.command-hero,.dash-widget,.panel,.auth-card,.command-bar,.nav,.app,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card{border-radius:16px!important}
+.folder,.folder-card{padding:16px!important;min-height:110px}
+.file,.file-card,.file-item{padding:12px 14px!important}
+.brand strong,.section-head h2,.panel h2,.app h3,.access-row strong,
+.employee-item strong,.account strong,.hero-copy h1,.widget-number,
+.folder-name,.file-name{color:#f4f8ff!important;text-shadow:0 1px 9px rgba(0,0,0,.82),0 0 16px rgba(0,0,0,.4)!important}
+.brand small,.hero-copy p,.section-head p,.panel>p,.app p,.status,
+.access-row span,.employee-item span,.account small,.widget-desc,
+.folder-meta,.file-type{color:rgba(245,249,255,.9)!important;text-shadow:0 1px 7px rgba(0,0,0,.9)!important}
+.rail-links a,.nav a,.quick-access a,.widget-link{color:#edf7ff!important;background:transparent!important}
+.folder:hover,.folder-card:hover,.file:hover,.file-card:hover,.file-item:hover,
+.app:hover,.dash-widget:hover,.panel:hover{border-color:rgba(221,244,255,.5)!important;box-shadow:0 0 18px var(--nuage-glow)!important}
+.folder-icon,.file-icon,.app-icon,.access-icon,.account-mark{background:transparent!important;box-shadow:none!important;border:1px solid rgba(211,238,255,.28)!important}
+.folder-icon,.file-icon{color:#f4faff!important}
+/* Ne jamais altérer la visibilité des photographies */
+.photo-card img,.photo-grid img,.photo img,.gallery img{opacity:1!important;filter:none!important}
+</style>
+
+</head>
 <body>
 <main class="shell">
 <header class="top">
