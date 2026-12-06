@@ -481,6 +481,77 @@ html,body{background-color:#050a16!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Fin de l’expérience transparence */
 
+
+/* MON-NUAGE-SPHERE-MOUVEMENT-ECRAN-TRANSPARENCE-HEADER-20261206 */
+/* Bandeau d'accueil : seul le contour violet demeure, aucun fond ni image derrière le titre. */
+body .top,
+body .top .brand,
+body .top .brand > div,
+body .top .brand strong,
+body .top .brand small {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body .top {
+  border: 2px solid var(--nuage-electric-violet) !important;
+  box-shadow: 0 0 7px rgba(163,77,255,.72), 0 0 22px rgba(163,77,255,.28) !important;
+}
+/* La sphère voyage seule dans tout l'écran : pas de petites sphères ni d'anneaux. */
+body .seven-planets,
+body .holo-orbit,
+body .holo-caption,
+body .holo-core::before,
+body .holo-core::after {
+  display: none !important;
+}
+body > .holo-core.nuage-screen-traveller {
+  --orb-size: clamp(96px, 13vw, 156px);
+  position: fixed !important;
+  z-index: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: var(--orb-size) !important;
+  height: var(--orb-size) !important;
+  margin: 0 !important;
+  left: 4vw;
+  top: 5vh;
+  pointer-events: none !important;
+  transform: none;
+  animation: nuageScreenFlight 54s ease-in-out infinite alternate !important;
+  will-change: left, top;
+}
+body > .holo-core.nuage-screen-traveller::before,
+body > .holo-core.nuage-screen-traveller::after {
+  display: none !important;
+}
+body > .holo-core.nuage-screen-traveller .core-white {
+  pointer-events: none !important;
+}
+body > .holo-core.nuage-screen-traveller {
+  filter: drop-shadow(0 0 22px rgba(222,160,255,.45));
+}
+@keyframes nuageScreenFlight {
+  0%   { left: 4vw; top: 5vh; }
+  13%  { left: calc(100vw - var(--orb-size) - 18px); top: 8vh; }
+  27%  { left: calc(100vw - var(--orb-size) - 18px); top: calc(100vh - var(--orb-size) - 18px); }
+  41%  { left: 8vw; top: calc(100vh - var(--orb-size) - 18px); }
+  55%  { left: 42vw; top: 16vh; }
+  69%  { left: 12vw; top: 48vh; }
+  83%  { left: calc(100vw - var(--orb-size) - 18px); top: 54vh; }
+  100% { left: 48vw; top: 4vh; }
+}
+.shell { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  body > .holo-core.nuage-screen-traveller {
+    animation: none !important;
+    left: calc(50vw - var(--orb-size) / 2) !important;
+    top: 42vh !important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"><!-- MON-NUAGE-TRANSPARENCE-FINALE-20261206 -->
 <style id="mon-nuage-transparence-finale">
@@ -808,5 +879,16 @@ try {
 </script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
+
+<script>
+/* Place la sphère directement dans le document pour qu'elle puisse traverser tout l'écran. */
+document.addEventListener("DOMContentLoaded", function () {
+  const sphere = document.querySelector(".holo-stage .holo-core");
+  if (!sphere) return;
+  sphere.classList.add("nuage-screen-traveller");
+  document.body.appendChild(sphere);
+});
+</script>
+
 </body>
 </html>
