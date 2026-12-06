@@ -514,6 +514,71 @@ html,body{background-color:transparent!important}
 .photo-card img,.photo-grid img,.photo img,.gallery img{opacity:1!important;filter:none!important}
 </style>
 
+<!-- MON-NUAGE-TRANSPARENCE-GLOBALE-20261206 -->
+<style id="mon-nuage-transparence-globale">
+/* Fond spatial sombre : les cadres ne doivent plus masquer le fond. */
+html,body{background:#050816!important;color:#f4f8ff!important}
+body{
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(31,53,102,.20),transparent 48%),
+ linear-gradient(145deg,#030611 0%,#071020 52%,#030711 100%)!important;
+ background-attachment:fixed!important;
+}
+/* Tous les grands et petits cadres de la page : uniquement un contour fin. */
+body :is(.top,.profile,.nav,.hero,#presentation,#accueil,.command-hero,
+.control-shell,.control-rail,.control-main,.command-bar,.rail-bottom,
+.dash-grid,.dash-widget,.grid-two,.panel,.auth-layout,.auth-card,
+.apps,.app,.app-icon,.employee-grid,.employee-item,.account-grid,.account,
+.access-row,.access-icon,.notice,.hero-kpi,.hero-kpis,.quick-access,
+.cloud-shortcut,.storage-universe,.contact-zone,.holo-stage,
+.cloud-photo-stage,.holo-frame,.sphere-frame,.widget-link,.folder,
+.folder-card,.file,.file-card,.file-item,.photo-card){
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ box-shadow:none!important;
+ border:1px solid rgba(218,237,255,.30)!important;
+}
+/* Les cadres principaux et secondaires gardent seulement leur ligne de contour. */
+body :is(#presentation,.command-hero,.control-rail,.command-bar,.dash-widget,
+.panel,.auth-card,.storage-universe,.holo-stage,.cloud-photo-stage){
+ border-radius:20px!important;
+}
+/* Neutraliser les nappes décoratives qui remplissent l'intérieur des cadres. */
+body :is(#presentation,.command-hero,.panel,.dash-widget,.storage-universe,
+.control-rail,.auth-card,.app,.employee-item,.account,.holo-stage)::before,
+body :is(#presentation,.command-hero,.panel,.dash-widget,.storage-universe,
+.control-rail,.auth-card,.app,.employee-item,.account,.holo-stage)::after{
+ background:none!important;
+ box-shadow:none!important;
+}
+/* La sphère animée et les images restent intactes et visibles. */
+.cloud-photo-main,.holo-core,.sphere,.sphere-core,.planet,.seven-planets,
+.holo-orbit,.holo-point,
+img,svg,video,canvas{opacity:1!important;filter:none!important}
+.cloud-photo-main{object-fit:cover!important}
+.brand-logo{background:transparent!important;box-shadow:none!important}
+.brand strong,.brand small,.profile,.nav a,.hero h1,.hero p,.eyebrow,
+.section-head h2,.section-head p,.panel h1,.panel h2,.panel h3,.panel p,
+.app h3,.app p,.status,.access-row strong,.access-row span,
+.employee-item strong,.employee-item span,.account strong,.account small,
+.command-bar strong,.command-bar small,.rail-brand strong,.rail-group-label,
+.rail-bottom strong,.rail-bottom p,.hero-copy h1,.hero-copy p,
+.holo-caption,.widget-number,.widget-desc,.footer{
+ color:#f1f6ff!important;
+ text-shadow:0 1px 8px rgba(0,0,0,.92),0 0 14px rgba(0,0,0,.45)!important;
+}
+/* Les icônes restent lisibles, sans pastille opaque. */
+.app-icon,.access-icon,.folder-icon,.file-icon,.account-mark{
+ background:transparent!important;border:1px solid rgba(218,237,255,.25)!important;
+ box-shadow:none!important;
+}
+a{color:#d8f1ff!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
 </head>
 <body>
 <main class="shell">
