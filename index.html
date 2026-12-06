@@ -579,6 +579,96 @@ a{color:#d8f1ff!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+
+<!-- MON-NUAGE-SPHERE-WALLPAPER-ROSE-VIOLET-20261206 -->
+<style id="mon-nuage-sphere-wallpaper">
+:root{
+ --nuage-violet:#9b55ff;
+ --nuage-violet-glow:rgba(155,85,255,.82);
+ --nuage-pink:#ff4dca;
+ --nuage-pink-glow:rgba(255,77,202,.78);
+}
+/* La scène de la sphère devient le fond animé de tout l'écran. */
+html,body{min-height:100%;background:transparent!important}
+body{position:relative;isolation:isolate;background-image:none!important}
+body:before,body:after{display:none!important;content:none!important}
+.shell{position:relative!important;z-index:1!important;isolation:isolate!important;background:transparent!important}
+.holo-stage.cloud-photo-stage{
+ position:fixed!important;inset:0!important;z-index:-1!important;
+ display:grid!important;place-items:center!important;
+ width:100vw!important;height:100vh!important;min-height:100vh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow:visible!important;perspective:1000px!important;
+ background:transparent!important;pointer-events:none!important;
+}
+.cloud-frame-photo{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ border:0!important;border-radius:0!important;opacity:1!important;
+ background-image:url("./Nuage.JPG")!important;
+ background-position:center center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;box-shadow:none!important;
+}
+.holo-stage .holo-caption{display:none!important}
+.holo-stage .seven-planets,.holo-stage .holo-core,.holo-stage .holo-orbit{pointer-events:none!important}
+/* Les cadres principaux sont violets lumineux, sans aucun remplissage. */
+body :is(.top,.profile,.control-shell,.control-rail,.control-main,.command-bar,
+.command-hero,.dash-grid,.dash-widget,.panel,.auth-card,.storage-universe,
+.contact-zone,.rail-bottom,.notice,.auth-layout,.apps,.employee-grid,.account-grid){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;box-shadow:none!important;
+ border:1.5px solid var(--nuage-violet)!important;
+}
+body :is(.top,.profile,.control-rail,.command-bar,.command-hero,.dash-widget,
+.panel,.auth-card,.storage-universe,.contact-zone){
+ box-shadow:0 0 12px rgba(155,85,255,.13)!important;
+}
+/* Les petits cadres à l'intérieur passent en rose lumineux. */
+body :is(.hero-kpi,.employee-item,.account,.app,.cloud-shortcut,.widget-symbol,
+.app-icon,.access-row,.folder,.folder-card,.file,.file-card,.file-item,
+.photo-card,.widget-link,.quick-access a,.rail-links a,.cockpit-btn,
+.contact-cta,.account-mark,.folder-icon,.file-icon){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;box-shadow:none!important;
+ border:1.5px solid var(--nuage-pink)!important;
+}
+body :is(.hero-kpi,.employee-item,.account,.app,.cloud-shortcut,.widget-symbol,
+.app-icon,.access-row,.folder,.folder-card,.file,.file-card,.file-item,
+.photo-card,.widget-link,.quick-access a,.rail-links a,.cockpit-btn,
+.contact-cta,.account-mark,.folder-icon,.file-icon){
+ box-shadow:0 0 10px rgba(255,77,202,.12)!important;
+}
+body :is(.control-shell,.control-rail,.control-main,.command-hero,.dash-grid,
+.employee-grid,.account-grid,.apps,.quick-access,#cloud-shortcuts){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;box-shadow:none!important;
+}
+body :is(.command-hero,.storage-universe,.panel,.dash-widget,.control-rail,
+.top,.command-bar,.contact-zone)::before,
+body :is(.command-hero,.storage-universe,.panel,.dash-widget,.control-rail,
+.top,.command-bar,.contact-zone)::after{
+ background:none!important;box-shadow:none!important;content:none!important;
+}
+.command-hero{grid-template-columns:1fr!important;min-height:0!important}
+.hero-copy{position:relative!important;z-index:2!important}
+.brand strong,.brand small,.profile,.rail-brand,.rail-group-label,
+.rail-bottom,.command-bar,.hero-copy,.hero-copy h1,.hero-copy p,
+.section-head,.panel h1,.panel h2,.panel h3,.panel p,.widget-head,
+.widget-number,.widget-desc,.employee-item strong,.employee-item span,
+.rail-links a,.cloud-shortcut,.cloud-shortcut strong,.cloud-shortcut small,
+.contact-zone,.contact-zone h2,.contact-zone p,.footer{
+ color:#fff4ff!important;text-shadow:0 1px 8px rgba(10,0,22,.95),0 0 12px rgba(30,0,45,.8)!important;
+}
+a{color:#ffe1fa!important}
+.photo-card img,.photo-grid img,.photo img,.gallery img,.brand-logo,
+img,svg,video,canvas{opacity:1!important;filter:none!important}
+@media(max-width:700px){
+ .holo-stage.cloud-photo-stage{width:100vw!important;height:100dvh!important;min-height:100dvh!important}
+ .cloud-frame-photo{background-position:center center!important;background-size:cover!important}
+}
+</style>
+
 </head>
 <body>
 <main class="shell">
