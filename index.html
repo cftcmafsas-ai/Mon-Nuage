@@ -593,6 +593,73 @@ body > .holo-core.nuage-screen-traveller {
   }
 }
 
+
+/* MON-NUAGE-SPHERE-VISIBLE-MOUVEMENT-ROBUSTE-20261206 */
+/* Supprime les cercles clignotants attachés à l'ancienne scène plein écran. */
+body .holo-stage::before,
+body .holo-stage::after,
+body .holo-core::before,
+body .holo-core::after,
+body .holo-orbit,
+body .seven-planets,
+body .holo-point,
+body .planet {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+  opacity: 0 !important;
+}
+/* La sphère seule est une vraie boule lumineuse, au premier plan. */
+body > .holo-core.nuage-screen-traveller {
+  position: fixed !important;
+  display: grid !important;
+  place-items: center !important;
+  width: clamp(112px, 14vw, 178px) !important;
+  height: clamp(112px, 14vw, 178px) !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 99999 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(255,245,255,.95) !important;
+  background: radial-gradient(circle at 32% 26%,
+    #ffffff 0%, #fffaff 5%, #ffe1fb 12%, #f5b8ee 22%,
+    #d68be5 38%, #a66bd0 55%, #7549aa 72%, #35204f 100%) !important;
+  box-shadow:
+    0 0 14px 4px rgba(255,255,255,.95),
+    0 0 38px 13px rgba(247,166,255,.9),
+    0 0 82px 26px rgba(174,100,255,.75),
+    0 0 135px 38px rgba(255,65,205,.38),
+    inset -19px -20px 34px rgba(35,12,55,.62),
+    inset 12px 9px 26px rgba(255,255,255,.78) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  transform: translate3d(2vw, 2vh, 0) !important;
+  animation: nuageFullScreenJourney 32s linear infinite alternate !important;
+  will-change: transform;
+}
+body > .holo-core.nuage-screen-traveller .core-white {
+  display: block !important;
+  width: 20% !important;
+  height: 20% !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,.95) !important;
+  box-shadow: 0 0 28px 14px rgba(255,255,255,.72) !important;
+}
+@keyframes nuageFullScreenJourney {
+  0%   { transform: translate3d(2vw, 2vh, 0); }
+  12%  { transform: translate3d(calc(98vw - clamp(112px, 14vw, 178px)), 4vh, 0); }
+  24%  { transform: translate3d(calc(96vw - clamp(112px, 14vw, 178px)), 42vh, 0); }
+  36%  { transform: translate3d(62vw, calc(98vh - clamp(112px, 14vw, 178px)), 0); }
+  48%  { transform: translate3d(2vw, calc(96vh - clamp(112px, 14vw, 178px)), 0); }
+  60%  { transform: translate3d(18vw, 36vh, 0); }
+  72%  { transform: translate3d(calc(95vw - clamp(112px, 14vw, 178px)), 70vh, 0); }
+  84%  { transform: translate3d(43vw, 3vh, 0); }
+  100% { transform: translate3d(3vw, 54vh, 0); }
+}
+
 </style>
 <link rel="stylesheet" href="assets/cloud-refonte.css?v=20261129"><link rel="stylesheet" href="assets/electric-theme.css?v=1"><link rel="stylesheet" href="assets/nuage-final.css?v=20261205-version-approuvee"><!-- MON-NUAGE-TRANSPARENCE-FINALE-20261206 -->
 <style id="mon-nuage-transparence-finale">
@@ -922,13 +989,13 @@ try {
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
 
 <script>
-/* Place la sphère directement dans le document pour qu'elle puisse traverser tout l'écran. */
-document.addEventListener("DOMContentLoaded", function () {
+/* Le script est placé après le HTML : déplacer immédiatement la sphère hors de la scène fixe. */
+(function () {
   const sphere = document.querySelector(".holo-stage .holo-core");
   if (!sphere) return;
   sphere.classList.add("nuage-screen-traveller");
   document.body.appendChild(sphere);
-});
+})();
 </script>
 
 </body>
