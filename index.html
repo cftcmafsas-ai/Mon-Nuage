@@ -1151,6 +1151,79 @@ body :is(.top,#presentation,#accueil,.command-hero,.control-rail,.command-bar,
 .cloud-frame-photo{display:none!important}
 </style>
 
+
+<!-- MON-NUAGE-RECTIFICATION-GITHUB-20261207 -->
+<style id="mon-nuage-rectification-github">
+/* Le fond photo est chargé depuis le fichier présent à la racine du dépôt. */
+html,body{
+ min-height:100%!important;
+ background-color:#08050b!important;
+ background-image:url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+/* Les cadres sont transparents : seul leur contour demeure visible. */
+body :is(.shell,.top,.profile,.control-shell,.control-rail,.control-main,
+.command-bar,.command-hero,.hero-copy,.hero-kpis,.hero-kpi,.dash-grid,
+.dash-widget,.widget-head,.widget-number,.widget-desc,.panel,.grid-two,
+.auth-layout,.auth-card,.apps,.app,.employee-grid,.employee-item,
+.account-grid,.account,.access-row,.notice,.quick-access,.cloud-shortcut,
+.storage-universe,.contact-zone,.rail-bottom,.contact-cta){
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ box-shadow:none!important;
+}
+/* Retire les couches opaques et décoratives internes des cadres. */
+body :is(.top,.control-rail,.command-bar,.command-hero,.hero-kpi,
+.dash-widget,.panel,.auth-card,.app,.employee-item,.account,
+.access-row,.notice,.cloud-shortcut,.rail-bottom,.contact-zone)::before,
+body :is(.top,.control-rail,.command-bar,.command-hero,.hero-kpi,
+.dash-widget,.panel,.auth-card,.app,.employee-item,.account,
+.access-row,.notice,.cloud-shortcut,.rail-bottom,.contact-zone)::after{
+ background:none!important;
+ box-shadow:none!important;
+ opacity:0!important;
+}
+/* Contours fins, sans remplissage. */
+body :is(.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,
+.panel,.auth-card,.app,.employee-item,.account,.access-row,.notice,
+.cloud-shortcut,.rail-bottom,.contact-zone){
+ border-color:rgba(230,220,255,.62)!important;
+}
+/* Une sphère rose/violette unique, mobile, devant le fond et derrière l'interface. */
+.holo-stage .holo-core{display:none!important}
+body>.holo-core.nuage-screen-traveller{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:fixed!important;
+ z-index:1!important;
+ pointer-events:none!important;
+ animation:nuageScreenFlight 54s ease-in-out infinite alternate!important;
+}
+body>.holo-core.nuage-screen-traveller::before,
+body>.holo-core.nuage-screen-traveller::after{display:none!important;content:none!important}
+body::before,body::after{display:none!important;content:none!important}
+@keyframes nuageScreenFlight{
+ 0%{left:2vw;top:3vh}
+ 13%{left:calc(100vw - var(--orb-size) - 18px);top:7vh}
+ 27%{left:calc(100vw - var(--orb-size) - 18px);top:calc(100dvh - var(--orb-size) - 18px)}
+ 41%{left:5vw;top:calc(100dvh - var(--orb-size) - 18px)}
+ 55%{left:43vw;top:15vh}
+ 69%{left:12vw;top:48vh}
+ 83%{left:calc(100vw - var(--orb-size) - 18px);top:55vh}
+ 100%{left:48vw;top:4vh}
+}
+@media(max-width:700px){
+ html,body{background-attachment:scroll!important}
+ body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)!important}
+}
+</style>
 </head>
 <body>
 <main class="shell">
@@ -1241,7 +1314,7 @@ try {
   if(sphere.parentElement!==document.body) document.body.appendChild(sphere);
   const styles={
    display:"grid",visibility:"visible",opacity:"1",position:"fixed",
-   zIndex:"0",pointerEvents:"none",width:"clamp(96px,13vw,156px)",
+   zIndex:"1",pointerEvents:"none",width:"clamp(96px,13vw,156px)",
    height:"clamp(96px,13vw,156px)",minWidth:"clamp(96px,13vw,156px)",
    minHeight:"clamp(96px,13vw,156px)",left:"4vw",top:"5vh",
    border:"1px solid rgba(255,235,255,.9)",borderRadius:"50%",
