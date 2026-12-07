@@ -116,6 +116,12 @@ body.dashboard-v2.app-page>.nuage-moving-sphere{
  62%{transform:translate3d(30vw,48vh,0) scale(.88)}
  100%{transform:translate3d(66vw,28vh,0) scale(1.08)}
 }
+/* Calques : la sphère reste derrière les contenus interactifs. */
+body.dashboard-v2.app-page>.nuage-moving-sphere{z-index:0!important}
+body.dashboard-v2.app-page>.topbar,
+body.dashboard-v2.app-page>main,
+body.dashboard-v2.app-page>.bottomnav,
+body.dashboard-v2.app-page>#viewer{position:relative!important;z-index:1!important}
 /* Les panneaux et cartes sont des cadres vides : aucune surface ne masque l'image ou la sphère. */
 body.dashboard-v2.app-page .topbar,
 body.dashboard-v2.app-page .topbar .brand,
