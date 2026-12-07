@@ -1306,5 +1306,27 @@ body>.holo-core.nuage-screen-traveller::after,
 }
 </style>
 
+
+<!-- MON-NUAGE-FOND-TRANSPARENCE-CORRECTION-20261207 -->
+<style id="mon-nuage-fond-et-cadres-transparents">
+/* Fond d'écran demandé : fichier exact présent à la racine du dépôt. */
+html,body{min-height:100%;background:#040916 url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG") center center / cover fixed no-repeat!important}
+/* Les panneaux deviennent transparents : seul leur contour reste visible. */
+.control-rail,.rail-bottom,.command-bar,.command-hero,.hero-kpi,
+.panel,.app,.auth-card,.employee-item,.account,.notice,.nav,.profile,
+.employee-grid,.account-grid,.grid-two{
+ background:transparent!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+/* Retirer les couches décoratives opaques du grand cadre central. */
+.command-hero:before,.command-hero:after{background:none!important;box-shadow:none!important;opacity:0!important}
+/* Garder les contours fins et lisibles sans remplir les cadres. */
+.control-rail,.command-bar,.command-hero,.panel,.app,.auth-card,.employee-item,.account,.nav,.profile{
+ border-color:rgba(210,226,255,.48)!important;
+}
+</style>
+
 </body>
 </html>
