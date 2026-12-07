@@ -1328,5 +1328,45 @@ html,body{min-height:100%;background:#040916 url("./Fond%20d%E2%80%99e%CC%81cran
 }
 </style>
 
+
+<!-- MON-NUAGE-RENDU-TRANSPARENT-ET-SPHERE-UNIQUE-20261207 -->
+<style id="mon-nuage-rendu-final">
+/* Fond photo permanent sur toute la page. */
+html,body{min-height:100%!important;background-color:#08050b!important;background-image:url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG")!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+body{position:relative!important;isolation:isolate!important}
+/* L'interface flotte au-dessus du fond et de la sphère, sans panneaux opaques. */
+.shell{position:relative!important;z-index:2!important;background:transparent!important}
+body :is(.top,.profile,.control-shell,.control-rail,.control-main,.command-bar,.command-hero,.hero-copy,.hero-kpis,.hero-kpi,.dash-grid,.dash-widget,.widget-head,.widget-number,.widget-desc,.panel,.grid-two,.auth-layout,.auth-card,.apps,.app,.employee-grid,.employee-item,.account-grid,.account,.access-row,.notice,.quick-access,.cloud-shortcut,.storage-universe,.contact-zone,.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,.rail-bottom){
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* Les cadres n'ont qu'un contour : aucun voile, remplissage ou ombre opaque. */
+body :is(.top,.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,.panel,.auth-card,.app,.employee-item,.account,.access-row,.notice,.cloud-shortcut,.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,.rail-bottom){
+ border:1px solid rgba(222,222,255,.52)!important;border-radius:16px!important;box-shadow:none!important;
+}
+body :is(.top,.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,.panel,.auth-card,.app,.employee-item,.account,.access-row,.notice,.cloud-shortcut,.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,.rail-bottom)::before,
+body :is(.top,.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,.panel,.auth-card,.app,.employee-item,.account,.access-row,.notice,.cloud-shortcut,.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,.rail-bottom)::after{background:none!important;box-shadow:none!important;opacity:0!important}
+/* Une seule sphère volumétrique rose/violette, derrière tous les cadres. */
+.holo-stage .holo-core{display:none!important}
+body>.holo-core.nuage-screen-traveller{
+ --orb-size:clamp(96px,13vw,156px)!important;display:grid!important;place-items:center!important;
+ position:fixed!important;z-index:1!important;visibility:visible!important;opacity:1!important;
+ width:var(--orb-size)!important;height:var(--orb-size)!important;min-width:var(--orb-size)!important;min-height:var(--orb-size)!important;
+ margin:0!important;left:2vw;top:3vh;border:1px solid rgba(255,235,255,.9)!important;border-radius:50%!important;
+ background:radial-gradient(circle at 34% 27%,#fff 0%,#fff8ff 7%,#f5c7f1 18%,#d89ae6 34%,#a76bca 53%,#71469e 70%,#39245e 84%,#1a102b 100%)!important;
+ box-shadow:0 0 12px rgba(255,255,255,.95),0 0 34px rgba(242,157,255,.9),0 0 75px rgba(176,91,255,.75),0 0 130px rgba(255,77,205,.36),inset -17px -17px 30px rgba(28,9,47,.65),inset 10px 8px 24px rgba(255,255,255,.72)!important;
+ overflow:visible!important;pointer-events:none!important;animation:nuageScreenFlight 54s ease-in-out infinite alternate!important;will-change:left,top!important;
+}
+body>.holo-core.nuage-screen-traveller::before,body>.holo-core.nuage-screen-traveller::after{display:none!important;content:none!important}
+body::before,body::after{content:none!important;display:none!important}
+@keyframes nuageScreenFlight{
+ 0%{left:2vw;top:3vh}13%{left:calc(100vw - var(--orb-size) - 18px);top:7vh}
+ 27%{left:calc(100vw - var(--orb-size) - 18px);top:calc(100dvh - var(--orb-size) - 18px)}
+ 41%{left:5vw;top:calc(100dvh - var(--orb-size) - 18px)}55%{left:43vw;top:15vh}
+ 69%{left:12vw;top:48vh}83%{left:calc(100vw - var(--orb-size) - 18px);top:55vh}100%{left:48vw;top:4vh}
+}
+@media(max-width:700px){html,body{background-attachment:scroll!important}body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)!important}}
+</style>
+
 </body>
 </html>
