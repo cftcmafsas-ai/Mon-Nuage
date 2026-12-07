@@ -1224,8 +1224,44 @@ body::before,body::after{display:none!important;content:none!important}
  body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)!important}
 }
 </style>
+
+<style id="nuage-sphere-overlay-fix-20261207">
+/* Correctif de la vraie page d'entrée index.html : sphère indépendante des anciennes scènes masquées. */
+#nuage-sphere-overlay{
+ position:fixed!important;z-index:1!important;display:block!important;visibility:visible!important;
+ width:clamp(112px,17vw,190px)!important;height:auto!important;aspect-ratio:1!important;
+ left:4vw;top:8vh;margin:0!important;padding:0!important;
+ border:1px solid rgba(255,235,255,.92)!important;border-radius:50%!important;
+ pointer-events:none!important;opacity:1!important;
+ background:
+  radial-gradient(circle at 29% 23%,rgba(255,255,255,.98) 0 2%,rgba(255,231,255,.94) 7%,rgba(255,173,235,.86) 15%,transparent 31%),
+  radial-gradient(circle at 34% 30%,#ffc1f0 0%,#ed78df 25%,#bd5bd7 48%,#8141b7 68%,#49266f 84%,#21132f 100%)!important;
+ box-shadow:inset -22px -20px 34px rgba(27,8,48,.58),inset 12px 10px 24px rgba(255,255,255,.48),
+  0 0 18px rgba(255,208,255,.8),0 0 52px rgba(230,107,255,.68),0 0 100px rgba(255,74,207,.32)!important;
+ animation:nuage-overlay-flight 42s ease-in-out infinite alternate!important;
+ will-change:transform,left,top!important;
+}
+@keyframes nuage-overlay-flight{
+ 0%{left:4vw;top:8vh;transform:scale(.94)}
+ 22%{left:calc(100vw - clamp(112px,17vw,190px) - 4vw);top:13vh;transform:scale(1.04)}
+ 48%{left:62vw;top:calc(100vh - clamp(112px,17vw,190px) - 7vh);transform:scale(.9)}
+ 73%{left:12vw;top:58vh;transform:scale(1.08)}
+ 100%{left:48vw;top:5vh;transform:scale(1)}
+}
+@media(max-width:700px){#nuage-sphere-overlay{width:clamp(100px,29vw,140px)!important}}
+@media(prefers-reduced-motion:reduce){#nuage-sphere-overlay{animation:none!important}}
+/* Cadres réellement transparents : l'image exacte reste visible dans les panneaux. */
+body .control-shell,body .control-rail,body .control-main,body .command-bar,
+body .command-hero,body .dash-grid,body .dash-widget,body .panel,
+body .holo-stage,body .hero-kpi,body .nav{
+ background:transparent!important;background-color:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+</style>
+
 </head>
 <body>
+<div id="nuage-sphere-overlay" aria-hidden="true"></div>
 <main class="shell">
 <header class="top">
  <div class="brand"><img class="brand-logo" src="assets/rodolphe_torres_tirado_arrondi.png" alt="Logo R de Rodolphe Torres Tirado"><div><strong>Mon Nuage</strong><small>Votre univers personnel de stockage céleste</small></div></div>
