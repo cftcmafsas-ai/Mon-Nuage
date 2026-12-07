@@ -1261,6 +1261,7 @@ body .holo-stage,body .hero-kpi,body .nav{
 
 </head>
 <body>
+<div id="nuage-wallpaper" aria-hidden="true"></div>
 <div id="nuage-sphere-overlay" aria-hidden="true"></div>
 <main class="shell">
 <header class="top">
@@ -1544,6 +1545,61 @@ body::before,body::after{display:none!important;content:none!important}
  html,body{background-attachment:scroll!important}
  body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)!important}
 }
+</style>
+
+
+<!-- CORRECTION VISUELLE MON NUAGE — fond exact + cadres électriques -->
+<style id="mon-nuage-fond-et-cadres-correction">
+/* Image exacte du dépôt, sur un calque indépendant sous la sphère et les contenus. */
+html{background:#08050b!important}
+body{background:transparent!important;background-image:none!important;isolation:isolate!important}
+#nuage-wallpaper{
+ position:fixed!important;inset:0!important;z-index:0!important;display:block!important;
+ pointer-events:none!important;opacity:1!important;visibility:visible!important;
+ background-color:#08050b!important;
+ background-image:
+  url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG"),
+  url("https://raw.githubusercontent.com/cftcmafsas-ai/Mon-Nuage/main/Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG")!important;
+ background-position:center center!important;background-size:cover!important;
+ background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+#nuage-sphere-overlay{z-index:1!important}
+body>.shell,.shell{position:relative!important;z-index:2!important;background:transparent!important}
+/* Tous les panneaux et cartes : intérieur vide, uniquement un contour électrique. */
+body :is(.top,.profile,.nav,.control-shell,.control-rail,.control-main,
+.command-bar,.command-hero,.hero-copy,.hero-kpis,.hero-kpi,.dash-grid,.dash-widget,
+.widget-head,.panel,.grid-two,.auth-layout,.auth-card,.apps,.app,.employee-grid,
+.employee-item,.account-grid,.account,.access-row,.notice,.quick-access,
+.cloud-shortcut,.storage-universe,.contact-zone,.rail-bottom,.contact-cta,
+.folder,.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,
+.holo-stage,.widget-symbol){
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+body :is(.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,
+.panel,.auth-card,.app,.employee-item,.account,.notice,.cloud-shortcut,
+.storage-universe,.contact-zone,.rail-bottom,.nav,.profile,.folder,
+.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,
+.holo-stage,.widget-symbol){
+ border:1.5px solid rgba(111,225,255,.92)!important;
+ border-radius:17px!important;
+ box-shadow:0 0 7px rgba(65,218,255,.72),0 0 18px rgba(119,91,255,.42)!important;
+}
+body :is(.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,
+.panel,.auth-card,.app,.employee-item,.account,.notice,.cloud-shortcut,
+.storage-universe,.contact-zone,.rail-bottom,.nav,.profile,.folder,
+.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,
+.holo-stage,.widget-symbol)::before,
+body :is(.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,
+.panel,.auth-card,.app,.employee-item,.account,.notice,.cloud-shortcut,
+.storage-universe,.contact-zone,.rail-bottom,.nav,.profile,.folder,
+.folder-card,.file,.file-card,.file-item,.photo-card,.widget-link,
+.holo-stage,.widget-symbol)::after{
+ background:none!important;background-color:transparent!important;
+ background-image:none!important;box-shadow:none!important;
+}
+@media(max-width:700px){#nuage-wallpaper{background-attachment:scroll!important}}
 </style>
 
 </body>
