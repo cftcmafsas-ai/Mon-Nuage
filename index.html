@@ -1737,5 +1737,27 @@ html body .contact-cta{
  -webkit-text-fill-color:#fff!important;
 }
 </style>
+
+<!-- MON-NUAGE-KPI-PETITS-CADRES-ROSE-20261207 -->
+<style id="mon-nuage-kpi-cadres-roses">
+/* La rangée des trois indicateurs ne doit plus former un grand cadre. */
+html body .hero-kpis{
+  display:flex!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:0!important;
+}
+/* Seuls les trois petits cadres individuels restent visibles, en rose. */
+html body .hero-kpis > .hero-kpi{
+  border:1.5px solid #ff8fc7!important;
+  border-radius:14px!important;
+  background:rgba(255,143,199,.09)!important;
+  box-shadow:0 0 9px rgba(255,105,180,.35),inset 0 0 8px rgba(255,143,199,.08)!important;
+}
+</style>
+
 </body>
 </html>
