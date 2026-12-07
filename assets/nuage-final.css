@@ -190,3 +190,63 @@ body{margin:0!important;background:radial-gradient(ellipse at 12% 0%,rgba(144,25
 @media(max-width:900px){.control-shell{grid-template-columns:1fr!important}.control-rail{display:block!important}.command-hero{grid-template-columns:1fr!important}.holo-stage.cloud-photo-stage{height:390px!important;min-height:390px!important}}
 @media(max-width:650px){.shell{width:100%!important;padding:12px 10px 36px!important}.top{min-height:0!important;flex-direction:column!important;align-items:stretch!important;padding:12px!important}.top .brand{gap:12px!important;padding:12px!important}.top .brand-logo{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important}.top .brand strong{font-size:30px!important}.top .brand small{font-size:12px!important}.top .profile{max-width:none!important;text-align:center!important}.command-hero{padding:22px 16px!important;min-height:0!important}.holo-stage.cloud-photo-stage{height:300px!important;min-height:300px!important}.holo-core{width:190px!important;height:190px!important}.dash-widget,.dash-widget.wide,.dash-widget.full{grid-column:span 12!important}}
 @media(prefers-reduced-motion:reduce){.holo-core,.seven-planets .planet{animation:none!important}}
+
+
+/* CORRECTION SOURCE DES CADRES — Mon Nuage 2026-12-07 */
+/* En-tête : un seul contour rose autour du logo et du titre. */
+html body .shell > .top{
+  border:2px solid #ff8fc7!important;
+  outline:0!important;
+  box-shadow:0 0 14px rgba(255,105,180,.42),inset 0 0 10px rgba(255,143,199,.10)!important;
+}
+html body .shell > .top > .brand{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  padding:0!important;
+  border-radius:0!important;
+}
+html body .shell > .top .brand-logo{
+  border:0!important;
+  outline:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+/* Grand cadre du bloc d'accueil supprimé : le texte et la sphère restent en place. */
+html body .control-main > .command-hero{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Le groupe des trois indicateurs n'a aucun cadre extérieur. */
+html body .command-hero .hero-kpis{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+html body .command-hero .hero-kpis::before,
+html body .command-hero .hero-kpis::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+/* Seuls les trois petits cadres arrondis restent, avec leur contour rose. */
+html body .command-hero .hero-kpis > .hero-kpi{
+  border:1.5px solid #ff8fc7!important;
+  outline:0!important;
+  border-radius:14px!important;
+  background:rgba(255,143,199,.09)!important;
+  box-shadow:0 0 9px rgba(255,105,180,.38),inset 0 0 8px rgba(255,143,199,.08)!important;
+}
+
