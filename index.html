@@ -1137,6 +1137,51 @@ body::after{
 }
 </style>
 
+
+<!-- MON-NUAGE-FOND-ET-TRANSPARENCE-FINALE-20261207 -->
+<style id="mon-nuage-fond-et-transparence-finale">
+/* L'image exacte déposée à la racine du dépôt devient le fond permanent. */
+html,body{min-height:100%;background-color:#050307!important}
+body{
+ background-image:url("./Fond%20d%E2%80%99e%CC%81cran%20mon%20nuage.JPG")!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+ isolation:isolate!important;
+}
+/* Aucun décor fixe supplémentaire : on conserve la sphère mobile du script. */
+body::before,body::after{content:none!important;display:none!important}
+.holo-stage .holo-core{display:none!important}
+body>.holo-core.nuage-screen-traveller{
+ display:grid!important;position:fixed!important;z-index:0!important;
+ visibility:visible!important;opacity:1!important;pointer-events:none!important;
+}
+/* Les cadres restent dessinés, mais leur intérieur ne porte aucune couleur. */
+body :is(.top,.profile,.nav,.hero,#presentation,#accueil,.command-hero,
+.control-shell,.control-rail,.control-main,.command-bar,.rail-bottom,
+.dash-grid,.dash-widget,.grid-two,.panel,.auth-layout,.auth-card,
+.apps,.app,.employee-grid,.employee-item,.account-grid,.account,
+.access-row,.notice,.hero-kpi,.hero-kpis,.quick-access,
+.cloud-shortcut,.storage-universe,.contact-zone,.folder,.folder-card,
+.file,.file-card,.file-item,.photo-card,.widget-link,.holo-stage){
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ box-shadow:none!important;
+}
+/* Supprimer les nappes décoratives à l'intérieur des cadres sans toucher aux textes. */
+body :is(.top,#presentation,#accueil,.command-hero,.control-rail,.command-bar,
+.dash-widget,.panel,.auth-card,.app,.employee-item,.account,.holo-stage)::before,
+body :is(.top,#presentation,#accueil,.command-hero,.control-rail,.command-bar,
+.dash-widget,.panel,.auth-card,.app,.employee-item,.account,.holo-stage)::after{
+ background:none!important;box-shadow:none!important;
+}
+.cloud-frame-photo{display:none!important}
+</style>
+
 </head>
 <body>
 <main class="shell">
