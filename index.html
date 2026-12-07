@@ -1602,5 +1602,26 @@ body :is(.control-rail,.command-bar,.command-hero,.hero-kpi,.dash-widget,
 @media(max-width:700px){#nuage-wallpaper{background-attachment:scroll!important}}
 </style>
 
+
+<!-- SUPPRESSION DE LA SPHERE FIXE — conservation de la sphere animee -->
+<style id="mon-nuage-suppression-sphere-fixe">
+/* Retirer les anciennes sphères holo fixes ou résiduelles. */
+body>.holo-core.nuage-screen-traveller,
+.holo-stage .holo-core,
+.holo-stage .holo-orbit,
+.holo-stage .seven-planets,
+.holo-stage .holo-point,
+.holo-stage .planet,
+.holo-stage .holo-caption{
+ display:none!important;visibility:hidden!important;opacity:0!important;
+ animation:none!important;content:none!important;
+}
+/* La seule sphère conservée est celle qui se déplace sur le fond. */
+#nuage-sphere-overlay{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ animation:nuage-overlay-flight 42s ease-in-out infinite alternate!important;
+}
+</style>
+
 </body>
 </html>
