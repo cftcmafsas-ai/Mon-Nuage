@@ -1288,7 +1288,7 @@ body .holo-stage,body .hero-kpi,body .nav{
    <div class="hero-copy"><h1>Votre univers personnel</h1><p>Un espace lumineux pour retrouver vos fichiers, organiser vos dossiers et garder vos souvenirs à portée de main.</p>
     <div class="hero-kpis"><div class="hero-kpi"><strong>☁</strong><span>Un espace à vous</span></div><div class="hero-kpi"><strong>∞</strong><span>Vos souvenirs réunis</span></div><div class="hero-kpi"><strong>✧</strong><span>Accessible partout</span></div></div>
    </div>
-   <div class="holo-stage cloud-photo-stage" aria-label="Votre sphère lumineuse Mon Nuage"><div class="cloud-frame-photo" aria-hidden="true"></div><div class="seven-planets" aria-hidden="true"><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i><i class="planet p4"></i><i class="planet p5"></i><i class="planet p6"></i><i class="planet p7"></i></div><div class="holo-core" aria-hidden="true"><span class="core-white"></span></div><div class="holo-orbit"></div><div class="holo-orbit two"></div><div class="holo-caption">Votre univers personnel</div></div>
+   <div class="holo-stage cloud-photo-stage" aria-label="Votre sphère lumineuse Mon Nuage"><div class="cloud-frame-photo" aria-hidden="true"></div><div class="seven-planets" aria-hidden="true"><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i><i class="planet p4"></i><i class="planet p5"></i><i class="planet p6"></i><i class="planet p7"></i></div><div class="holo-orbit"></div><div class="holo-orbit two"></div><div class="holo-caption">Votre univers personnel</div></div>
   </section>
   <section class="dash-grid" aria-label="Les espaces de Mon Nuage">
    <article class="dash-widget wide"><div class="widget-head"><span>Votre bibliothèque céleste</span><div class="widget-symbol">☁</div></div><div class="widget-number">Tout est à sa place</div><div class="widget-desc">Un espace unique pour vos photos, documents, vidéos, musiques et fichiers personnels.</div></article>
@@ -1620,6 +1620,18 @@ body>.holo-core.nuage-screen-traveller,
 #nuage-sphere-overlay{
  display:block!important;visibility:visible!important;opacity:1!important;
  animation:nuage-overlay-flight 42s ease-in-out infinite alternate!important;
+}
+</style>
+
+
+<!-- RETRAIT A LA SOURCE DE LA SPHERE HOLOGRAPHIQUE FIXE -->
+<style id="mon-nuage-retrait-sphere-holographique">
+/* La sphère fixe n'existe plus dans le HTML; neutraliser aussi ses anneaux décoratifs. */
+.holo-stage .holo-core,.holo-stage .holo-orbit,
+.holo-stage .seven-planets,.holo-stage .holo-caption,
+.holo-stage:before,.holo-stage:after{
+ display:none!important;visibility:hidden!important;opacity:0!important;
+ animation:none!important;content:none!important;
 }
 </style>
 
