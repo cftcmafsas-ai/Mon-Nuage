@@ -1768,5 +1768,38 @@ html body .hero-kpis > .hero-kpi{
 }
 </style>
 
+
+<!-- MON-NUAGE-CORRECTION-ROSE-REELLE-20261207 -->
+<style id="mon-nuage-correction-rose-finale">
+/* Cadre unique de l'en-tête : contour rose, sans second cadre autour du logo. */
+html body .shell > header.top{
+  border:2px solid #ff8fc7!important;
+  outline:0!important;
+  box-shadow:0 0 14px rgba(255,105,180,.42),inset 0 0 10px rgba(255,143,199,.10)!important;
+}
+html body .shell > header.top .brand-logo{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+/* Rangée des trois indicateurs : aucun grand cadre autour du groupe. */
+html body .command-hero .hero-copy .hero-kpis,
+html body .command-hero .hero-kpis{
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+  background-color:transparent!important;padding:0!important;
+}
+html body .command-hero .hero-kpis::before,
+html body .command-hero .hero-kpis::after{
+  content:none!important;display:none!important;border:0!important;
+  box-shadow:none!important;background:none!important;
+}
+/* Trois petits cadres individuels conservés avec contour rose. */
+html body .command-hero .hero-kpis > .hero-kpi{
+  border:1.5px solid #ff8fc7!important;
+  outline:0!important;border-radius:14px!important;
+  background:rgba(255,143,199,.09)!important;
+  box-shadow:0 0 9px rgba(255,105,180,.38),inset 0 0 8px rgba(255,143,199,.08)!important;
+}
+</style>
+
 </body>
 </html>
