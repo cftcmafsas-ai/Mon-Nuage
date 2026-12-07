@@ -1270,6 +1270,10 @@ body.dashboard-v2 .company-logo img {
   clip-path:inset(0 round 24px)!important;
 }
 </style>
+
+/* Logo : masque les coins blancs carrés intégrés au JPG en respectant son contour arrondi. */
+.brand-logo{width:54px!important;height:61px!important;object-fit:contain!important;object-position:center!important;border-radius:11% / 10%!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:hidden!important}
+@media(max-width:540px){.brand-logo{width:46px!important;height:52px!important}}
 </head>
 <body>
 <div id="nuage-wallpaper" aria-hidden="true"></div>
