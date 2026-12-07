@@ -1801,5 +1801,49 @@ html body .command-hero .hero-kpis > .hero-kpi{
 }
 </style>
 
+
+
+<!-- MON-NUAGE-RECTANGLES-ROSES-FINAL-20261207 -->
+<style id="mon-nuage-rectangles-roses-final">
+/* En-tête : un seul cadre rose autour du logo et du nom. */
+html body main.shell > header.top{
+  border:2px solid #ff8fc7!important;
+  outline:0!important;
+  border-radius:24px!important;
+  box-shadow:0 0 16px rgba(255,105,180,.38),inset 0 0 10px rgba(255,143,199,.10)!important;
+}
+html body main.shell > header.top > .brand{
+  border:0!important;outline:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-radius:0!important;
+  padding:0!important;
+}
+html body main.shell > header.top > .brand > .brand-logo{
+  border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  border-radius:0!important;padding:0!important;
+}
+/* Les trois indicateurs : aucun grand cadre autour du groupe. */
+html body #cockpit .control-main .command-hero .hero-copy > .hero-kpis{
+  display:flex!important;flex-wrap:wrap!important;gap:10px!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;padding:0!important;
+}
+html body #cockpit .control-main .command-hero .hero-copy > .hero-kpis::before,
+html body #cockpit .control-main .command-hero .hero-copy > .hero-kpis::after{
+  content:none!important;display:none!important;border:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+/* Seuls les trois petits rectangles individuels sont roses. */
+html body #cockpit .control-main .command-hero .hero-copy > .hero-kpis > .hero-kpi{
+  border:1.5px solid #ff8fc7!important;
+  outline:0!important;border-radius:14px!important;
+  background:rgba(255,143,199,.09)!important;
+  background-image:none!important;
+  box-shadow:0 0 9px rgba(255,105,180,.35),inset 0 0 8px rgba(255,143,199,.08)!important;
+}
+</style>
+
 </body>
 </html>
