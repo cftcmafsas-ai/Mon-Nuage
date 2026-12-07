@@ -1334,22 +1334,7 @@ body.dashboard-v2 .company-logo img {
 <footer class="footer">Mon Nuage · Votre espace de stockage dans les nuages</footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script type="module">
-import { centralAuth, ssoReady } from './assets/central-auth.js?v=8';
-try {
- await ssoReady;
- const { data: { session } } = await centralAuth.auth.getSession();
- if (session?.user) {
-  const actions=document.querySelector('.command-actions');
-  if(actions) actions.innerHTML='<a class="cockpit-btn" href="home.html" style="text-decoration:none">Entrer dans mon nuage ↗</a>';
- }
-} catch (error) {
- const notice=document.createElement('p');
- notice.className='notice';
- notice.textContent='Connexion Mon Univers impossible : '+error.message;
- document.querySelector('.shell')?.prepend(notice);
-}
-</script>
+<!-- Les boutons de connexion et de création ont été retirés de l'accueil. -->
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-14" defer></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/window-manager.js?v=20261206-4" defer></script>
 
@@ -1655,5 +1640,10 @@ body > .holo-core.nuage-screen-traveller,
 }
 </style>
 
+
+<style id="mon-nuage-accueil-sans-connexion-20261207">
+/* Aucun badge privé ni bouton de connexion/création sur la page d'accueil. */
+.profile,.command-actions{display:none!important;visibility:hidden!important}
+</style>
 </body>
 </html>
