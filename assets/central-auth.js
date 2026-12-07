@@ -51,3 +51,9 @@ export async function requireMonNuageUser({ redirect = true } = {}) {
 }
 
 export { centralAuth, ssoReady };
+
+window.addEventListener('message', async event => {
+  if (event.origin !== 'https://mon-univers.rodolphetorrestirado.com' || event.source !== window.parent || event.data?.type !== 'MU_CENTRAL_SIGNOUT') return;
+  await centralAuth.auth.signOut({ scope: 'local' });
+  location.replace('login.html');
+});
