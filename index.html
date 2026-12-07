@@ -1104,38 +1104,7 @@ body > .holo-core.nuage-screen-traveller::after,
 </style>
 
 
-<!-- MON-NUAGE-SPHERE-INDEPENDANTE-20261206 -->
-<style id="mon-nuage-sphere-independante">
-/* Sphère indépendante du HTML et des scripts de la scène d'accueil. */
-body::after{
- content:""!important;
- display:block!important;
- position:fixed!important;
- width:clamp(104px,14vw,158px)!important;
- height:clamp(104px,14vw,158px)!important;
- left:calc(50vw - clamp(52px,7vw,79px))!important;
- top:calc(50vh - clamp(52px,7vw,79px))!important;
- z-index:0!important;
- pointer-events:none!important;
- border:1px solid rgba(255,238,255,.95)!important;
- border-radius:50%!important;
- background:radial-gradient(circle at 32% 26%,#fff 0%,#fffaff 7%,#f9dafa 17%,#e7b0ed 31%,#c486dc 49%,#9860bf 67%,#633b8d 82%,#29183f 100%)!important;
- box-shadow:0 0 14px rgba(255,255,255,.95),0 0 38px rgba(242,157,255,.9),0 0 82px rgba(176,91,255,.75),0 0 135px rgba(255,77,205,.38),inset -18px -18px 30px rgba(28,9,47,.62),inset 10px 8px 24px rgba(255,255,255,.78)!important;
- animation:nuageIndependentOrb 26s ease-in-out infinite alternate!important;
- visibility:visible!important;
- opacity:1!important;
-}
-@keyframes nuageIndependentOrb{
- 0%{transform:translate(-34vw,-27vh) scale(.92)}
- 25%{transform:translate(31vw,-25vh) scale(1)}
- 50%{transform:translate(30vw,27vh) scale(.96)}
- 75%{transform:translate(-32vw,26vh) scale(1.04)}
- 100%{transform:translate(0,0) scale(.98)}
-}
-@media(max-width:700px){
- body::after{width:clamp(92px,25vw,128px)!important;height:clamp(92px,25vw,128px)!important;left:calc(50vw - clamp(46px,12.5vw,64px))!important;top:calc(50dvh - clamp(46px,12.5vw,64px))!important}
-}
-</style>
+/* Ancienne sphère fixe indépendante supprimée : aucun pseudo-élément ne la recrée. */
 
 
 <!-- MON-NUAGE-FOND-ET-TRANSPARENCE-FINALE-20261207 -->
@@ -1289,25 +1258,52 @@ try {
 </script>
 
 
-<!-- MON-NUAGE-CORRECTION-SPHERE-MOBILE-SEULE-20261207 -->
-<style id="mon-nuage-correction-sphere-mobile-seule">
-/* Suppression de la sphère fixe indépendante ajoutée avec body::after. */
+<!-- MON-NUAGE-REGLES-FINALES-20261207 -->
+<style id="mon-nuage-regles-finales">
+/* Une seule sphère : l'élément .holo-core d'origine, déplacé par le script. */
 body::after{content:none!important;display:none!important;animation:none!important}
-/* La sphère d'origine déplacée par le script est la seule sphère conservée. */
+.holo-stage .holo-core{display:none!important}
 body>.holo-core.nuage-screen-traveller{
+ --orb-size:clamp(96px,13vw,156px)!important;
  display:grid!important;
+ place-items:center!important;
  visibility:visible!important;
  opacity:1!important;
  position:fixed!important;
- z-index:1!important;
+ z-index:0!important;
+ width:var(--orb-size)!important;
+ height:var(--orb-size)!important;
+ min-width:var(--orb-size)!important;
+ min-height:var(--orb-size)!important;
+ margin:0!important;
+ border:1px solid rgba(255,235,255,.9)!important;
+ border-radius:50%!important;
+ background:radial-gradient(circle at 34% 27%,#fff 0%,#fff8ff 7%,#f5c7f1 18%,#d89ae6 34%,#a76bca 53%,#71469e 70%,#39245e 84%,#1a102b 100%)!important;
+ box-shadow:0 0 12px rgba(255,255,255,.95),0 0 34px rgba(242,157,255,.9),0 0 75px rgba(176,91,255,.75),0 0 130px rgba(255,77,205,.36),inset -17px -17px 30px rgba(28,9,47,.65),inset 10px 8px 24px rgba(255,255,255,.72)!important;
+ overflow:visible!important;
  pointer-events:none!important;
  animation:nuageScreenFlight 54s ease-in-out infinite alternate!important;
+ will-change:left,top!important;
 }
-/* Aucun pseudo-élément sphérique fixe sur la sphère mobile. */
 body>.holo-core.nuage-screen-traveller::before,
-body>.holo-core.nuage-screen-traveller::after{content:none!important;display:none!important}
-/* Le script déplace la sphère d'origine hors de cette scène. */
-.holo-stage .holo-core{display:none!important}
+body>.holo-core.nuage-screen-traveller::after,
+.holo-stage .holo-orbit,.holo-stage .seven-planets,
+.holo-stage .holo-point,.holo-stage .planet,.holo-stage .holo-caption{
+ display:none!important;content:none!important;animation:none!important;
+}
+@keyframes nuageScreenFlight{
+ 0%{left:2vw;top:3vh}
+ 13%{left:calc(100vw - var(--orb-size) - 18px);top:7vh}
+ 27%{left:calc(100vw - var(--orb-size) - 18px);top:calc(100dvh - var(--orb-size) - 18px)}
+ 41%{left:5vw;top:calc(100dvh - var(--orb-size) - 18px)}
+ 55%{left:43vw;top:15vh}
+ 69%{left:12vw;top:48vh}
+ 83%{left:calc(100vw - var(--orb-size) - 18px);top:55vh}
+ 100%{left:48vw;top:4vh}
+}
+@media(max-width:700px){
+ body>.holo-core.nuage-screen-traveller{--orb-size:clamp(92px,25vw,132px)!important}
+}
 </style>
 
 </body>
