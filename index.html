@@ -1288,5 +1288,27 @@ try {
 })();
 </script>
 
+
+<!-- MON-NUAGE-CORRECTION-SPHERE-MOBILE-SEULE-20261207 -->
+<style id="mon-nuage-correction-sphere-mobile-seule">
+/* Suppression de la sphère fixe indépendante ajoutée avec body::after. */
+body::after{content:none!important;display:none!important;animation:none!important}
+/* La sphère d'origine déplacée par le script est la seule sphère conservée. */
+body>.holo-core.nuage-screen-traveller{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:fixed!important;
+ z-index:1!important;
+ pointer-events:none!important;
+ animation:nuageScreenFlight 54s ease-in-out infinite alternate!important;
+}
+/* Aucun pseudo-élément sphérique fixe sur la sphère mobile. */
+body>.holo-core.nuage-screen-traveller::before,
+body>.holo-core.nuage-screen-traveller::after{content:none!important;display:none!important}
+/* Le script déplace la sphère d'origine hors de cette scène. */
+.holo-stage .holo-core{display:none!important}
+</style>
+
 </body>
 </html>
