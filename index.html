@@ -1274,6 +1274,19 @@ body.dashboard-v2 .company-logo img {
 /* Logo : masque les coins blancs carrés intégrés au JPG en respectant son contour arrondi. */
 .brand-logo{width:54px!important;height:61px!important;object-fit:contain!important;object-position:center!important;border-radius:11% / 10%!important;background:transparent!important;box-shadow:none!important;padding:0!important;overflow:hidden!important}
 @media(max-width:540px){.brand-logo{width:46px!important;height:52px!important}}
+
+<style id="mon-nuage-entete-rose-et-footer-supprime">
+/* Identité de Mon Nuage en haut de page, dans un seul rectangle rose arrondi. */
+.shell{padding-top:12px!important}
+.top{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ min-height:82px!important;margin:0 0 18px!important;padding:12px 20px!important;
+ border:1.5px solid rgba(255,190,224,.95)!important;border-radius:22px!important;
+ background:rgba(255,190,224,.13)!important;
+ box-shadow:0 0 18px rgba(255,143,199,.22),inset 0 0 16px rgba(255,190,224,.08)!important;
+}
+.top .brand{gap:14px!important}
+</style>
 </head>
 <body>
 <div id="nuage-wallpaper" aria-hidden="true"></div>
@@ -1331,7 +1344,7 @@ body.dashboard-v2 .company-logo img {
  </div>
 </section>
 <section class="contact-zone" id="contact"><div><span class="contact-kicker">Restons en lien</span><h2>Un renseignement ? Besoin d’aide ?</h2><p>Retrouvez votre espace Contacts et vos informations de contact.</p></div><a href="contacts.html" class="contact-cta">Ouvrir mes contacts ↗</a></section>
-<footer class="footer">Mon Nuage · Votre espace de stockage dans les nuages</footer>
+<!-- Cadre de pied de page « Mon Nuage · Votre espace de stockage » retiré à la demande. -->
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <!-- Les boutons de connexion et de création ont été retirés de l'accueil. -->
