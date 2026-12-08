@@ -1,0 +1,38 @@
+name: Validate folder customization
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/folder-customization.js"
+      - "assets/files.js"
+      - "assets/folder-customization.css"
+      - "files.html"
+      - ".github/workflows/validate-folder-customization.yml"
+  push:
+    branches: ["fifou/**"]
+    paths:
+      - "assets/folder-customization.js"
+      - "assets/files.js"
+      - "assets/folder-customization.css"
+      - "files.html"
+      - ".github/workflows/validate-folder-customization.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/folder-customization.js
+          node --check assets/files.js
+      - name: Check page references
+        run: |
+          grep -q 'assets/folder-customization.js' files.html
+          grep -q 'assets/folder-customization.css' files.html
+          ! grep -q 'assets/folder-covers.js' files.html
+          ! grep -q 'assets/folder-symbols.js' files.html
