@@ -44,3 +44,14 @@ Mon Univers est le centre unique de connexion, d'autorisation, de gestion et de 
 Cette application conserve sa propre identité et son interface, mais travaille sur son espace logique cloisonné dans les données centrales communes. Les créations et modifications autorisées doivent être visibles depuis cette application et depuis Mon Univers, sans stockage métier parallèle ni copie indépendante. Les secrets et jetons restent côté serveur. Aucun nouveau bucket, projet Supabase ou système de connexion autonome ne doit être créé.
 
 Avant de coder, inspecter les services centraux existants et vérifier ce qui fonctionne réellement. Ne jamais annoncer une intégration ou une synchronisation comme terminée sans test concluant.
+
+
+## Dossiers en mosaïque et personnalisation centralisée
+
+La page Fichiers présente les dossiers en mosaïque responsive. Chaque tuile affiche le nom du dossier et, à droite, un médaillon circulaire personnalisable. Le médaillon accepte un symbole/émoticône libre ou l'import d'un fichier de tout type ; les formats image disposent d'un aperçu, les autres formats affichent un pictogramme de type de fichier. L'interface et les tuiles restent entièrement transparentes : aucun fond opaque ni effet de verre dépoli ne doit masquer l'arrière-plan.
+
+Les personnalisations sont indexées par l'identifiant stable du dossier, jamais par son nom. Les métadonnées sont conservées dans `public.app_preferences` avec `owner_id`, `app_slug='mon-nuage'` et la clé `folder-customizations-v1`. Les fichiers importés sont stockés dans le bucket privé central `mon-univers`, sous le chemin cloisonné `{user_id}/mon-nuage/folder-customizations/`, vérifiés après envoi, puis indexés via les services centraux de stockage (`storage_file_index` et `storage_file_replicas`).
+
+Aucune personnalisation durable ne doit dépendre de `localStorage`. Les anciennes fonctions locales `folder-covers.js` et `folder-symbols.js` ne sont plus chargées par la page Fichiers dans cette branche ; leurs données locales historiques ne sont pas automatiquement supprimées ni considérées comme migrées. Le remplacement ne supprime pas les anciens objets de stockage. Toute opération de nettoyage ultérieure devra inventorier les références et utiliser l'API Storage officielle.
+
+Les formats non image sont acceptés comme pièces jointes de personnalisation, mais ne sont pas exécutés dans la page. Les formats 3D, audio, vidéo, documents et fichiers inconnus reçoivent un pictogramme adapté ; aucun contenu HTML ou script importé n'est exécuté.
