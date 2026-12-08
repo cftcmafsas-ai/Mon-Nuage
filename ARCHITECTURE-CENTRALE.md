@@ -55,3 +55,14 @@ Les personnalisations sont indexées par l'identifiant stable du dossier, jamais
 Aucune personnalisation durable ne doit dépendre de `localStorage`. Les anciennes fonctions locales `folder-covers.js` et `folder-symbols.js` ne sont plus chargées par la page Fichiers dans cette branche ; leurs données locales historiques ne sont pas automatiquement supprimées ni considérées comme migrées. Le remplacement ne supprime pas les anciens objets de stockage. Toute opération de nettoyage ultérieure devra inventorier les références et utiliser l'API Storage officielle.
 
 Les formats non image sont acceptés comme pièces jointes de personnalisation, mais ne sont pas exécutés dans la page. Les formats 3D, audio, vidéo, documents et fichiers inconnus reçoivent un pictogramme adapté ; aucun contenu HTML ou script importé n'est exécuté.
+
+
+## Composant universel de dossiers Mon Univers / FIFOU
+
+La page Fichiers utilise maintenant le composant commun `MonUniversFolderMosaic`, dont la source de référence est `Mon-Univers/shared/folder-mosaic.js` et `Mon-Univers/shared/folder-mosaic.css`. Le code est embarqué dans ce dépôt sous `assets/folder-mosaic.*` pour permettre le chargement depuis le domaine Mon Nuage.
+
+Chaque dossier conserve son identifiant central stable et reçoit un médaillon circulaire personnalisable à droite du nom. Les anciennes personnalisations de la clé `folder-customizations-v1` restent compatibles. Les préférences sont dans `app_preferences` avec `app_slug='mon-nuage'`; les nouveaux médias sont enregistrés dans le bucket central privé `mon-univers`, cloisonnés sous `{user_id}/mon-nuage/folder-customizations/{folder_id}/...`, vérifiés par taille et SHA-256 et inscrits dans l'index central et les réplicas.
+
+Les fichiers importés de tout type sont conservés comme ressources de personnalisation ; seuls les formats image sont affichés en aperçu, les autres reçoivent un pictogramme. Aucun fichier importé n'est exécuté. Les tuiles et médaillons sont entièrement transparents et conservent l'identité rose/violette de Mon Nuage.
+
+L'ancien script `folder-customization.js` n'est plus chargé par la page Fichiers ; le fichier source est conservé dans le dépôt pour l'instant et n'est pas exécuté. Les anciens objets de stockage ne sont pas supprimés automatiquement.
