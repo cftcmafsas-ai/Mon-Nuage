@@ -27,6 +27,19 @@ async function persist() {
   if (error || !data?.id) throw error || new Error('Enregistrement central non confirmé.');
 }
 
+async function saveCustomization(folderId, value) {
+  const previous = customizations[folderId];
+  if (value === null) delete customizations[folderId];
+  else customizations[folderId] = value;
+  try {
+    await persist();
+  } catch (error) {
+    if (previous === undefined) delete customizations[folderId];
+    else customizations[folderId] = previous;
+    throw error;
+  }
+}
+
 function glyphFor(item) {
   if (!item) return '📁';
   if (item.kind === 'symbol') return item.value || '📁';
@@ -152,8 +165,7 @@ function openChooser(folderId, folderName) {
   clear.onclick = async () => {
     clear.disabled = true;
     try {
-      delete customizations[folderId];
-      await persist();
+      await saveCustomization(folderId, null);
       refresh();
       closeDialog(dialog);
     } catch (error) {
@@ -170,8 +182,7 @@ function openChooser(folderId, folderName) {
     }
     save.disabled = true;
     try {
-      customizations[folderId] = { kind: 'symbol', value, updatedAt: new Date().toISOString() };
-      await persist();
+      await saveCustomization(folderId, { kind: 'symbol', value, updatedAt: new Date().toISOString() });
       refresh();
       closeDialog(dialog);
     } catch (error) {
@@ -193,15 +204,14 @@ function openChooser(folderId, folderName) {
       const path = user.id + '/mon-nuage/folder-customizations/' + crypto.randomUUID() + '-' + safeName;
       await uploadStoredVerified(path, file, db);
       await catalogMonNuageFile(file, path, file.size, db);
-      customizations[folderId] = {
+      await saveCustomization(folderId, {
         kind: 'file',
         path,
         name: file.name || safeName,
         mimeType: file.type || 'application/octet-stream',
         size: Number(file.size) || 0,
         updatedAt: new Date().toISOString()
-      };
-      await persist();
+      });
       refresh();
       status.textContent = 'Fichier vérifié et personnalisation enregistrée dans Mon Univers.';
       closeDialog(dialog);
