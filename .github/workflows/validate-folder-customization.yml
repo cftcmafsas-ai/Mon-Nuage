@@ -32,7 +32,8 @@ jobs:
           node --check assets/files.js
       - name: Check page references
         run: |
-          grep -q 'assets/folder-mosaic.js' assets/files.js
+          grep -q 'folder-mosaic.js' assets/files.js
           grep -q 'assets/folder-mosaic.css' files.html
+          grep -q 'data-folder-medallion-slot' assets/files.js
           ! grep -q 'assets/folder-covers.js' files.html
           ! grep -q 'assets/folder-customization.js' files.html
