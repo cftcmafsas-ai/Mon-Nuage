@@ -4,17 +4,17 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "assets/folder-customization.js"
+      - "assets/folder-mosaic.js"
       - "assets/files.js"
-      - "assets/folder-customization.css"
+      - "assets/folder-mosaic.css"
       - "files.html"
       - ".github/workflows/validate-folder-customization.yml"
   push:
     branches: ["fifou/**"]
     paths:
-      - "assets/folder-customization.js"
+      - "assets/folder-mosaic.js"
       - "assets/files.js"
-      - "assets/folder-customization.css"
+      - "assets/folder-mosaic.css"
       - "files.html"
       - ".github/workflows/validate-folder-customization.yml"
 
@@ -28,11 +28,11 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: |
-          node --check assets/folder-customization.js
+          node --check assets/folder-mosaic.js
           node --check assets/files.js
       - name: Check page references
         run: |
-          grep -q 'assets/folder-customization.js' files.html
-          grep -q 'assets/folder-customization.css' files.html
+          grep -q 'assets/folder-mosaic.js' assets/files.js
+          grep -q 'assets/folder-mosaic.css' files.html
           ! grep -q 'assets/folder-covers.js' files.html
-          ! grep -q 'assets/folder-symbols.js' files.html
+          ! grep -q 'assets/folder-customization.js' files.html
