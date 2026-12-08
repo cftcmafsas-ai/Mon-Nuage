@@ -1,0 +1,39 @@
+name: Validate folder customization
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "assets/folder-mosaic.js"
+      - "assets/files.js"
+      - "assets/folder-mosaic.css"
+      - "files.html"
+      - ".github/workflows/validate-folder-customization.yml"
+  push:
+    branches: ["fifou/**"]
+    paths:
+      - "assets/folder-mosaic.js"
+      - "assets/files.js"
+      - "assets/folder-mosaic.css"
+      - "files.html"
+      - ".github/workflows/validate-folder-customization.yml"
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/folder-mosaic.js
+          node --check assets/files.js
+      - name: Check page references
+        run: |
+          grep -q 'folder-mosaic.js' assets/files.js
+          grep -q 'assets/folder-mosaic.css' files.html
+          grep -q 'data-folder-medallion-slot' assets/files.js
+          ! grep -q 'assets/folder-covers.js' files.html
+          ! grep -q 'assets/folder-customization.js' files.html
