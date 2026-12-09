@@ -1,4 +1,4 @@
-import {centralAuth} from './central-auth.js?v=4';
+import {centralAuth} from './central-auth.js?v=8';
 const supabase=centralAuth;
 const auth=await supabase.auth.getUser();if(!auth.data.user){location.replace('index.html');throw Error('Connexion requise');}
 const uid=auth.data.user.id;const KEY='folder-covers-v1:'+uid;
