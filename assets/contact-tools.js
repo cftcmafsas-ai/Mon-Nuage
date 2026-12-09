@@ -1,5 +1,5 @@
-import {centralAuth} from './central-auth.js?v=4';
-import {requireMonNuageUser} from './central-auth.js?v=1';
+import {centralAuth} from './central-auth.js?v=8';
+import {requireMonNuageUser} from './central-auth.js?v=8';
 import {createProfileLinksSection} from './contact-profile-links.js?v=refresh22';
 import {readContacts} from './contact-retry.js?v=refresh22';
 const db=centralAuth;
