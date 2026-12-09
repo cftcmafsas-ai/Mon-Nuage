@@ -20,7 +20,7 @@
 <div id="mu-cloud-app-viewer" role="dialog" aria-modal="true" aria-label="Application dans Mon Nuage"><div class="cloud-viewer-head"><strong id="mu-cloud-app-title">Application</strong><button id="mu-cloud-app-close" type="button">Fermer ✕</button></div><p id="mu-cloud-app-status" class="cloud-viewer-status">Ouverture…</p><iframe id="mu-cloud-app-frame" title="Application intégrée dans Mon Nuage" allow="clipboard-read; clipboard-write; microphone; camera; fullscreen; autoplay"></iframe></div>
 <nav class="bottomnav" aria-label="Navigation principale"><a href="home.html">Accueil</a><a href="files.html">Fichiers</a><a href="add.html">Ajouter</a><a href="home.html#favorites">Favoris</a><a href="apps.html" class="active" aria-current="page">Mes applications</a><a href="settings.html">Paramètres</a></nav>
 <script type="module">
-import {centralAuth,requireMonNuageUser} from './assets/central-auth.js?v=7';
+import {centralAuth,requireMonNuageUser} from './assets/central-auth.js?v=8';
 const viewer=document.getElementById('mu-cloud-app-viewer'),frame=document.getElementById('mu-cloud-app-frame'),status=document.getElementById('mu-cloud-app-status'),title=document.getElementById('mu-cloud-app-title');
 let current='';
 function close(){viewer.classList.remove('open');frame.src='about:blank';document.body.style.overflow='';}
