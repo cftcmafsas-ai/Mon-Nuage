@@ -1,4 +1,4 @@
-import { centralAuth, requireMonNuageUser } from './central-auth.js?v=6';
+import { centralAuth, requireMonNuageUser } from './central-auth.js?v=8';
 import { uploadStoredVerified, catalogMonNuageFile, fileUrl } from './central-storage.js?v=9';
 
 const user = await requireMonNuageUser();
