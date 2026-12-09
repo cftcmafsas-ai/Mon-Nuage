@@ -1,4 +1,4 @@
-import {centralAuth} from './central-auth.js?v=4';
+import {centralAuth} from './central-auth.js?v=8';
 import {uploadStoredVerified,catalogFileId} from './storage-drive.js?v=content26';
 
 const db=centralAuth;
