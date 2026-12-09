@@ -1,4 +1,4 @@
-import {centralAuth} from './central-auth.js?v=4';
+import {centralAuth} from './central-auth.js?v=8';
 import {storageLink,bindMedia,fileUrl,providerControl,uploadDrive,copyStored,removeStored,ensureStorageAccess} from './storage-drive.js?v=content24';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh22';
 const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
