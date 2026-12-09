@@ -4,8 +4,8 @@ const displayError = error => {
  if (/[àâçéèêëîïôùûüÿœæ]/i.test(message) || /\b(impossible|indisponible|introuvable|invalide|interrompu|interrompue|annulé|annulée|non confirmé|non confirmée|enregistré|enregistrée|connexion|autorisation|sélection|fichier|dossier|accès|erreur|délai|expiré|expirée|différente)\b/i.test(message)) return message;
  return 'Une erreur technique est survenue. Vérifie ta connexion et tes autorisations, puis réessaie.';
 };
-import {centralAuth} from './central-auth.js?v=7';
-import {requireMonNuageUser} from './central-auth.js?v=7';
+import {centralAuth} from './central-auth.js?v=8';
+import {requireMonNuageUser} from './central-auth.js?v=8';
 import {openDuplicateResolution} from './duplicate-resolution.js?v=refresh23';
 import {readContacts} from './contact-retry.js?v=refresh22';
 import {loadCentralPreferences,saveCentralPreference} from './central-preferences.js?v=1';
