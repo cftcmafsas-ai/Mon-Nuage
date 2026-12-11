@@ -6,10 +6,26 @@ const bucket = 'mon-univers';
 const db = centralAuth;
 
 function assertOwnedPath(path) {
-  if (typeof path !== 'string' || !path.startsWith(uid + '/mon-nuage/') || path.startsWith(uid + '//')) {
-    throw new Error('Chemin de stockage non autorisé.');
+  if (typeof path !== 'string') throw new Error('Chemin de stockage non autorisé.');
+  const parts = path.replace(/^\\/+/, '').split('/');
+  if (parts.length < 3 || parts[0] !== uid || parts.some(part => !part || part === '.' || part === '..') || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(parts[1])) {
+    throw new Error('Chemin de stockage central non autorisé.');
   }
-  return path;
+  return path.replace(/^\\/+/, '');
+}
+async function assertAppAccess(path, source = db) {
+  const clean = assertOwnedPath(path);
+  const appSlug = clean.split('/')[1];
+  const { data, error } = await source.from('app_access')
+    .select('access_level,managed_apps!inner(slug)')
+    .eq('user_id', uid)
+    .eq('managed_apps.slug', appSlug)
+    .maybeSingle();
+  if (error) throw error;
+  if (!data || !['admin', 'user', 'viewer'].includes(data.access_level)) {
+    throw new Error('Cette application ne vous a pas accordé l’accès à ce fichier dans Mon Univers.');
+  }
+  return clean;
 }
 function rejectLegacyPath(path) {
   if (String(path || '').startsWith('gdrive/')) {
@@ -21,7 +37,7 @@ export function storageLink(path) {
   return '#';
 }
 export async function fileUrl(path, source = db) {
-  rejectLegacyPath(path); assertOwnedPath(path);
+  rejectLegacyPath(path); path = await assertAppAccess(path, source);
   const { data, error } = await source.storage.from(bucket).createSignedUrl(path, 3600);
   if (error) throw error;
   if (!data?.signedUrl) throw new Error('Lien temporaire de lecture absent.');
@@ -51,7 +67,7 @@ export async function ensureStorageAccess(paths) {
 export async function removeStored(paths, source = db) {
   try {
     const clean = [...new Set((paths || []).filter(Boolean))];
-    for (const path of clean) { rejectLegacyPath(path); assertOwnedPath(path); }
+    for (let i = 0; i < clean.length; i++) { rejectLegacyPath(clean[i]); clean[i] = await assertAppAccess(clean[i], source); }
     if (clean.length) {
       const { error } = await source.storage.from(bucket).remove(clean);
       if (error) throw error;
@@ -60,7 +76,7 @@ export async function removeStored(paths, source = db) {
   } catch (error) { return { error }; }
 }
 export async function copyStored(path, newPath, name, source = db) {
-  rejectLegacyPath(path); assertOwnedPath(path); assertOwnedPath(newPath);
+  rejectLegacyPath(path); path = await assertAppAccess(path, source); newPath = await assertAppAccess(newPath, source);
   const { error } = await source.storage.from(bucket).copy(path, newPath);
   if (error) throw error;
   return newPath;
